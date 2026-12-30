@@ -17,6 +17,8 @@ Use a Flutter app on Android or iOS to compare two portraits and see how the sim
 
 **Startup check.** For Windows development, keep the supplied path settings. If a build tool or native SDK cannot open a path containing non-ASCII characters, retry from a short folder such as `C:\Identixia`. For a desktop build, install the Windows runtime before requesting a machine code. Mobile builds use the final application identifier.
 
+**Flutter desktop.** On Windows, Flutter plugins need symbolic link support. If Flutter reports a symlink error, enable Developer Mode in Windows Settings or use a build machine that supports symlinks. From the project folder, run `python3 scripts/fetch_sdk.py` on the target computer. Keep the models and `catalog.ixm` together in `models/`. Put the desktop `license.txt` and `grant.json` in `assets/runtime/windows/`, `assets/runtime/linux/` or `assets/runtime/macos/`. Run `flutter pub get` and then `flutter run -d windows` or `flutter run -d linux`. For macOS, build with `flutter build macos`, then run `bash macos/bundle_sdk.sh "/path/to/built.app"` with the actual app path before opening it.
+
 **What you need** — Flutter with Dart 3.6+, plus JDK 17 and Android SDK 35 for Android or macOS, Xcode and CocoaPods for iOS. Use Python 3.9+ for setup scripts. On Windows, replace `python3` with `py -3` if needed.
 
 ### 1. Prepare the project

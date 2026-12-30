@@ -4,7 +4,7 @@
 
 Try face verification, passive selfie checks and active camera challenges with a working sample before you integrate the SDK.
 
-Use the current 2.0.4 revision 4 downloads for Windows startup fixes. Keep the desktop terminal open while using an external browser. Press Ctrl+C to stop it.
+Use the current 2.0.4 revision 5 downloads for Windows startup fixes. Keep the desktop terminal open while using an external browser. Press Ctrl+C to stop it.
 
 ## Get your license identifier
 
