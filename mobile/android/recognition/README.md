@@ -15,6 +15,8 @@ Use an Android app built with Kotlin and Jetpack Compose to compare two portrait
 
 ## Quick start
 
+**Startup check.** On Windows, keep the Gradle settings supplied with this sample for localized paths. If an external build tool rejects the path, extract the project under `C:\Identixia` and sync Gradle again. Confirm the configured application ID matches your license before testing.
+
 **What you need** — Android Studio, JDK 17, Android SDK 35 and a connected Android device. Use a physical device for camera tests. Use Python 3.9+ for setup scripts. On Windows, replace `python3` with `py -3` if needed.
 
 ### 1. Prepare the project

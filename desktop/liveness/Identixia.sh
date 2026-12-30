@@ -6,8 +6,7 @@ case "$(uname -m)" in
 esac
 APP=bin/$LIB/Identixia
 if [ ! -x "$APP" ]; then
-  echo "This desktop product opens $APP." >&2
-  exit 1
+  exec python3 app.py "$@"
 fi
 export LD_LIBRARY_PATH="$PWD/sdk/deps/$LIB:$PWD/sdk/lib/$LIB${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 exec "./$APP" "$@"

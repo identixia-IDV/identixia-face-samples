@@ -211,6 +211,27 @@ std::string ExecuteContext(void *ctx, const std::string &requestText, const JSVa
   return TakeResult(result);
 }
 
+// FaceSDK 2.0.4 on Windows needs an ASCII alias for non-ASCII file paths.
+std::string SdkPath(const std::wstring& path) {
+  std::wstring name = path;
+  bool ascii = true;
+  for (auto ch : name) if (ch > 127) ascii = false;
+  if (!ascii) {
+    const DWORD count = GetShortPathNameW(path.c_str(), nullptr, 0);
+    if (count) {
+      std::wstring alias(count, L'\0');
+      const DWORD length = GetShortPathNameW(path.c_str(), alias.data(), count);
+      if (length > 0 && length < count) name.assign(alias.data(), length);
+    }
+  }
+  const int n = WideCharToMultiByte(CP_UTF8, 0, name.c_str(), -1, nullptr, 0, nullptr, nullptr);
+  if (n <= 1) return {};
+  std::string utf8(n, '\0');
+  if (!WideCharToMultiByte(CP_UTF8, 0, name.c_str(), -1, utf8.data(), n, nullptr, nullptr)) return {};
+  utf8.resize(n - 1);
+  return utf8;
+}
+
 JSValueObject SetupSdk(const std::string &grant) {
   gDesktop = DesktopRoot();
   fs::path models = gDesktop / "models";
@@ -228,8 +249,8 @@ JSValueObject SetupSdk(const std::string &grant) {
   else WriteFile(gGrantPath, grant);
   LoadLibraryAt(library);
   JSValueObject info;
-  info["modelRoot"] = models.string();
-  info["grantPath"] = gGrantPath.string();
+  info["modelRoot"] = SdkPath(models.wstring());
+  info["grantPath"] = SdkPath(gGrantPath.wstring());
   info["platform"] = "windows";
   return info;
 }

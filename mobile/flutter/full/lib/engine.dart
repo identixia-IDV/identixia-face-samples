@@ -169,7 +169,11 @@ class Engine {
         await File('${_data!.path}/grant.json').writeAsBytes(grant.buffer.asUint8List(grant.offsetInBytes, grant.lengthInBytes));
       }
       _pipeline = null;
-      await _sdk.open({'pipeline': pipeline, 'modelRoot': _modelRoot, 'licenseRef': '${_data!.path}/grant.json'});
+      final grantFile = File('${_data!.path}/grant.json').absolute.path;
+      final grantPath = Platform.isWindows
+          ? await _runtime.invokeMethod<String>('sdkPath', grantFile)
+          : grantFile;
+      await _sdk.open({'pipeline': pipeline, 'modelRoot': _modelRoot, 'licenseRef': grantPath});
       _pipeline = pipeline;
       if (!_activated) {
         _activated = true;

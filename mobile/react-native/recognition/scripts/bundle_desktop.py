@@ -18,7 +18,7 @@ def main() -> None:
     if destination.exists():
         shutil.rmtree(destination)
     shutil.copytree(source, destination)
-    print(f"bundled desktop/{platform} into {destination}")
+    print(f"bundled desktop/{platform}")
 
 
 if __name__ == "__main__":

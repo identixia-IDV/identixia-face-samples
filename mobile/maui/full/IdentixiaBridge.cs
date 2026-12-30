@@ -133,6 +133,25 @@ public sealed class IdentixiaBridge
     private static InvalidOperationException NoModels() =>
         new("The app has no Identixia models. Bundle catalog.ixm and the licensed model files as identixia/models in the app's assets.");
 
+#if WINDOWS
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+    private static extern uint GetShortPathNameW(string path, StringBuilder output, uint size);
+#endif
+    private static string SdkPath(string path)
+    {
+#if WINDOWS
+        foreach (char ch in path)
+        {
+            if (ch <= 127) continue;
+            var output = new StringBuilder(32768);
+            var length = GetShortPathNameW(path, output, (uint)output.Capacity);
+            if (length > 0 && length < output.Capacity) return output.ToString();
+            break;
+        }
+#endif
+        return path;
+    }
+
     private static JsonObject Setup(string grant)
     {
         var root = Path.Combine(FileSystem.AppDataDirectory, "identixia");
@@ -144,7 +163,7 @@ public sealed class IdentixiaBridge
             File.Copy(Path.Combine(desktop, "grant.json"), grantPath, true);
             var desktopModels = Path.Combine(desktop, "models");
             if (!File.Exists(Path.Combine(desktopModels, "catalog.ixm"))) throw NoModels();
-            return new JsonObject { ["modelRoot"] = desktopModels, ["grantPath"] = grantPath, ["platform"] = DesktopPlatform() };
+            return new JsonObject { ["modelRoot"] = SdkPath(desktopModels), ["grantPath"] = SdkPath(grantPath), ["platform"] = DesktopPlatform() };
         }
         File.WriteAllText(grantPath, grant);
 #if ANDROID

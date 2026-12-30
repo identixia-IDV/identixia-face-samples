@@ -217,13 +217,35 @@ def license_text(request: dict) -> str:
     return text.strip() if isinstance(text, str) else ""
 
 
+def sdk_path(path):
+    """The Windows 2.0.4 native loader needs an ASCII path for local files."""
+    value = str(path)
+    if sys.platform != "win32" or value.isascii():
+        return value
+    import ctypes
+    from ctypes import wintypes
+    short_path = ctypes.WinDLL("kernel32").GetShortPathNameW
+    short_path.argtypes = [wintypes.LPCWSTR, wintypes.LPWSTR, wintypes.DWORD]
+    short_path.restype = wintypes.DWORD
+    buffer = ctypes.create_unicode_buffer(32768)
+    length = short_path(value, buffer, len(buffer))
+    if 0 < length < len(buffer) and buffer.value.isascii():
+        return buffer.value
+    # Some NTFS volumes have 8.3 filenames disabled.
+    try:
+        relative = os.path.relpath(value)
+    except ValueError:  # The working directory is on another drive.
+        return value
+    return relative if relative.isascii() else value
+
+
 def context(product):
     if product not in CONTEXTS:
         first = not CONTEXTS
         runtime = read_section(SETTINGS, "runtime")
         CONTEXTS[product] = SDK.open({
-            "pipeline": product, "modelRoot": str(MODELS),
-            "licenseRef": str(GRANT), "threads": int(runtime.get("threads", 2)), "device": runtime.get("device", "cpu") or "cpu"})
+            "pipeline": product, "modelRoot": sdk_path(MODELS),
+            "licenseRef": sdk_path(GRANT), "threads": int(runtime.get("threads", 2)), "device": runtime.get("device", "cpu") or "cpu"})
         if first:
             activate_saved()
     return CONTEXTS[product]
@@ -261,6 +283,9 @@ def execute(request, binding=""):
             result = SDK.execute(ctx, request)
         if operation == "activateLicense" and result.get("metadata", {}).get("status") == 0:
             LICENSE.write_text(license_text(request) + "\n")
+            if READY.get("ready") and not READY.get("modelsReady"):
+                READY.update(ready=False, progress=0, message="Loading models")
+                warmup()
         return result
     if operation not in CONFIG["operations"]:
         raise ValueError("Operation is outside this product")
@@ -276,13 +301,15 @@ def execute(request, binding=""):
 # Gray JPEG used only to load tracking models before the first camera frame.
 WARMUP_FILE = ROOT / "warmup.jpg"
 WARMUP_JPEG = WARMUP_FILE.read_bytes() if WARMUP_FILE.is_file() else base64.b64decode(
-    "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/"
-    "2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAABAAEDASIAAhEBAxEB/"
-    "8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2Jygg"
-    "kKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMX"
-    "Gx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAEC"
-    "AxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOE"
-    "hYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwC/gAD/2Q=="
+    "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgy"
+    "PC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCADwAUAD"
+    "ASIAAhEBAxEB/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAAAAAAAAAAAAAAAAAAAAD/xAAUAQEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAA"
+    "AAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/9k="
 )
 
 
@@ -296,12 +323,23 @@ def warmup():
             name = pipeline(operation, {"options": {}})
             if name not in pipes:
                 pipes.append(name)
+        failures = []
         for index, name in enumerate(pipes):
             READY.update(progress=(index + 1) / (len(pipes) + 2), message=f"Loading models {index + 1} of {len(pipes)}")
             try:
-                context(name)
-            except Exception:
-                pass
+                with LOCK:
+                    context(name)
+            except Exception as error:
+                failures.append(f"{name}: {error}")
+        if failures:
+            raise RuntimeError(failures[0])
+        status = execute({"schema": "ix.face/1", "operation": "getLicenseStatus", "input": {}})
+        state = status.get("result") or {}
+        if not state.get("active"):
+            reason = state.get("reason") or "inactive"
+            READY.update(ready=True, modelsReady=False, progress=1, message="License required")
+            print(f"License inactive ({reason}). Check the matching license and grant in the License tab.", flush=True)
+            return
         if "startSession" in operations and "submitFrame" in operations:
             started = execute({"schema": "ix.face/1", "operation": "startSession",
                                "input": {"kind": "capture", "eventFields": ["faces.boundingBox", "faces.quality.bestShot"],
@@ -350,11 +388,11 @@ def warmup():
                              "options": {"faceSelection": "largest"}})
             except Exception:
                 context("mobile.verify.v1" if MOBILE else f"face.identity.method{METHODS['recognition']}.v1")
-        READY.update(ready=True, progress=1, message="Ready")
+        READY.update(ready=True, modelsReady=True, progress=1, message="Ready")
         print("Models are ready.", flush=True)
     except Exception as error:
-        READY.update(ready=True, progress=1, message="Ready")
-        print(f"Models will load on the first request ({error}).", flush=True)
+        READY.update(ready=True, modelsReady=False, progress=1, message="Model initialization failed")
+        print(f"Model initialization failed ({error}). Check the model catalog, grant and SDK paths.", flush=True)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -454,13 +492,13 @@ def native_macos_app():
     return None
 
 
-def open_window(url):
-    """Opens the desktop workspace as an application window, not a browser tab."""
+def open_window(url) -> bool:
+    """Return True when an embedded window closed, False for an external browser."""
     try:
         import webview
         webview.create_window(CONFIG.get("name") or "Identixia", url, width=1280, height=860, min_size=(960, 680))
         webview.start()
-        return
+        return True
     except Exception:
         pass
     candidates = {
@@ -472,10 +510,14 @@ def open_window(url):
     profile = Path.home() / ".identixia" / "window"
     for browser in candidates:
         if browser and Path(browser).is_file():
-            subprocess.Popen([browser, f"--app={url}", f"--user-data-dir={profile}", "--window-size=1360,880", "--no-first-run"],
+            try:
+                subprocess.Popen([browser, f"--app={url}", f"--user-data-dir={profile}", "--window-size=1360,880", "--no-first-run"],
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            return
+            except OSError:
+                continue
+            return False
     webbrowser.open(url)
+    return False
 
 
 if __name__ == "__main__":
@@ -484,6 +526,9 @@ if __name__ == "__main__":
     parser.add_argument("--host", default=SERVER.get("host", "127.0.0.1"), help="0.0.0.0 serves other devices on the network; set a token then")
     parser.add_argument("--no-window", action="store_true", help="desktop products: do not open the app window")
     args = parser.parse_args()
+    if sys.platform == "win32" and not str(ROOT).isascii():
+        # Keep relative SDK paths usable even when launched from another directory.
+        os.chdir(ROOT)
     if KIND == "desktop" and sys.platform == "darwin" and not args.no_window:
         native = native_macos_app()
         if native is not None:
@@ -504,16 +549,31 @@ if __name__ == "__main__":
         print(f"Open {url}/#token={TOKEN} to use the workspace.", flush=True)
     else:
         print("The workspace asks for the access token: server.token in config.yaml, or FACE_TOKEN.", flush=True)
-    print("Loading models…", flush=True)
+    print("Loading models...", flush=True)
     warm = threading.Thread(target=warmup, daemon=True)
     warm.start()
     try:
         if KIND == "desktop" and not args.no_window:
-            threading.Thread(target=server.serve_forever, daemon=True).start()
-            warm.join()
-            open_window(f"{url}/#token={TOKEN}")
+            worker = threading.Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                warm.join()
+                if not open_window(f"{url}/#token={TOKEN}"):
+                    # Edge and Chrome can hand the window to an existing process.
+                    # The lifetime of the launching process is unrelated to the tab.
+                    print(f"Workspace running at {url}. Keep this terminal open. Press Ctrl+C to stop.", flush=True)
+                    while worker.is_alive():
+                        worker.join(timeout=0.5)
+            finally:
+                server.shutdown()
+                worker.join()
         else:
             server.serve_forever()
+    except KeyboardInterrupt:
+        print("Stopping workspace.", flush=True)
     finally:
-        for opened in CONTEXTS.values():
-            SDK.close(opened)
+        server.server_close()
+        warm.join()
+        with LOCK:
+            for opened in CONTEXTS.values():
+                SDK.close(opened)

@@ -15,6 +15,8 @@ Use a JavaScript app in your browser using WebAssembly to compare a live selfie 
 
 ## Quick start
 
+**Startup check.** Start the local server and keep its terminal open. Open the licensed hostname in the browser, usually `localhost`. If startup stalls, check that the browser can load `/identixia/face-kit/src/index.js`, `/models/catalog.ixm` and the matching credentials from this server.
+
 **What you need** — Python 3.9+ and a modern browser. A source checkout also needs Node.js and npm. On Windows, replace `python3` with `py -3` if needed.
 
 ### 1. Prepare the project

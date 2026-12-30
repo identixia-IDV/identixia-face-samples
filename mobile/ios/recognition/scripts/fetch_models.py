@@ -73,6 +73,9 @@ def download(url: str, target: Path, entry: dict) -> None:
 
 
 def main() -> None:
+    # Legacy Windows consoles and redirected output may use an ANSI code page.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--base", default=os.environ.get("IDENTIXIA_DOWNLOADS") or f"{DOWNLOADS}/{release_version()}")
     parser.add_argument("--models", type=Path, default=ROOT / "models")

@@ -15,6 +15,8 @@ Use a Capacitor app with a native camera bridge to compare two portraits and che
 
 ## Quick start
 
+**Startup check.** For Windows development, keep the supplied path settings. If a build tool or native SDK cannot open a path containing non-ASCII characters, retry from a short folder such as `C:\Identixia`. For a desktop build, install the Windows runtime before requesting a machine code. Mobile builds use the final application identifier.
+
 **What you need** — Node.js, npm and the Android toolchain, or macOS and Xcode for iOS. Use Python 3.9+ for setup scripts. On Windows, replace `python3` with `py -3` if needed.
 
 ### 1. Prepare the project

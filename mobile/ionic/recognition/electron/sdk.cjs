@@ -13,6 +13,15 @@ const Request = koffi.struct("ix_face_request", {
   part_count: "size_t",
 });
 
+// Pass an existing Windows short name to the 2.0.4 native file loader.
+function sdkPath(filename) {
+  if (process.platform !== "win32" || /^[\x00-\x7f]+$/.test(filename)) return filename;
+  const shortName = koffi.load("kernel32.dll").func("uint32_t __stdcall GetShortPathNameW(const char16_t *path, void *output, uint32_t size)");
+  const output = Buffer.alloc(32768 * 2);
+  const length = shortName(filename, output, 32768);
+  return length > 0 && length < 32768 ? output.toString("utf16le", 0, length * 2) : filename;
+}
+
 function hostPlatform() {
   if (process.platform === "darwin") return "macos";
   if (process.platform === "win32") return "windows";
@@ -112,7 +121,7 @@ class DesktopSdk {
     fs.mkdirSync(data, { recursive: true });
     const grantPath = path.join(data, "grant.json");
     fs.copyFileSync(grant, grantPath);
-    return { modelRoot: models, grantPath, platform: hostPlatform(), license: fs.readFileSync(path.join(root, "license.txt"), "utf8").trim() };
+    return { modelRoot: sdkPath(models), grantPath: sdkPath(grantPath), platform: hostPlatform(), license: fs.readFileSync(path.join(root, "license.txt"), "utf8").trim() };
   }
 
   activate(license) {

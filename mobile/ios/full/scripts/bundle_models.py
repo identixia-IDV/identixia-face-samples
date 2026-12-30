@@ -60,7 +60,7 @@ def main() -> None:
             path.unlink()
         elif path.is_dir() and not any(path.iterdir()):
             path.rmdir()
-    print(f"bundled {len(keep)} model files from {source}")
+    print(f"bundled {len(keep)} model files")
 
 
 if __name__ == "__main__":

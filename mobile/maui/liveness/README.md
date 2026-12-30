@@ -15,6 +15,8 @@ Use a C# app built with .NET MAUI to compare a live selfie with a printed portra
 
 ## Quick start
 
+**Startup check.** For Windows development, keep the supplied path settings. If a build tool or native SDK cannot open a path containing non-ASCII characters, retry from a short folder such as `C:\Identixia`. For a desktop build, install the Windows runtime before requesting a machine code. Mobile builds use the final application identifier.
+
 **What you need** — The .NET 10 SDK and MAUI workload. Use the Android toolchain or a Mac with Xcode for iOS. Use Python 3.9+ for setup scripts. On Windows, replace `python3` with `py -3` if needed.
 
 ### 1. Prepare the project

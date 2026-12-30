@@ -15,6 +15,8 @@ Use a Python HTTP service on your own computer to compare two portraits and chec
 
 ## Quick start
 
+**Startup check.** Check the startup message and the License tab before testing. An inactive license or locked grant means the workspace is reachable but inference is unavailable. Confirm the license is for this host and the grant matches the model catalog. On Windows, keep the model and grant files in the project or use a short ASCII-only folder if the native runtime cannot open custom paths.
+
 **What you need** — Python 3.9+ with pip and a compatible native runtime. Use a private terminal on the licensed machine. On Windows, replace `python3` with `py -3` if needed.
 
 ### 1. Prepare the project

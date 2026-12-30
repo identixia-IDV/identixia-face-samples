@@ -15,6 +15,8 @@ Use a local desktop application on Windows, Linux or macOS to compare a live sel
 
 ## Quick start
 
+**Startup check.** Keep the terminal open while you use the workspace in Edge, Chrome or another external browser. Press Ctrl+C to stop the server. If no window appears, run `python app.py --no-window` and open the complete private URL printed in the terminal. If the Windows SDK cannot read a custom models or grant path, use the default project folders or a short ASCII-only location such as `C:\Identixia`.
+
 **What you need** — Python 3.9+ with pip for the source app. Match the native runtime to your OS and CPU. On Windows, replace `python3` with `py -3` if needed.
 
 ### 1. Prepare the project

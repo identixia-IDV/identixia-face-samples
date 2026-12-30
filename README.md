@@ -4,6 +4,8 @@
 
 Try face verification, passive selfie checks and active camera challenges with a working sample before you integrate the SDK.
 
+Use the current 2.0.4 revision 4 downloads for Windows startup fixes. Keep the desktop terminal open while using an external browser. Press Ctrl+C to stop it.
+
 ## Get your license identifier
 
 From a sample folder, run `python3 scripts/get_machine_code.py` (Windows: `py -3 scripts/get_machine_code.py`). Desktop and server samples use the native SDK to print an `IXMC2.` code without loading models. Send it privately to Identixia. Mobile and browser samples show the configured app ID or hostnames. For hybrid desktop builds, add `--desktop`.

@@ -15,6 +15,8 @@ Use a native SwiftUI app on your Mac to compare a live selfie with a printed por
 
 ## Quick start
 
+**Startup check.** Before opening Xcode, run `python3 scripts/fetch_models.py --check` from this project. If the build cannot bundle models, confirm that `config.yaml` points to the folder containing `catalog.ixm` and all model files for this edition.
+
 **What you need** — A Mac with Xcode and a signing team. Install XcodeGen if you need to regenerate the project. Use Python 3.9+ for setup scripts. On Windows, replace `python3` with `py -3` if needed.
 
 ### 1. Prepare the project
