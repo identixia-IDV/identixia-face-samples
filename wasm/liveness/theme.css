@@ -1,0 +1,71 @@
+:root {
+  color-scheme: light;
+  --ink: #f4f8fe;
+  --surface: #fff;
+  --edge: #d6e3f1;
+  --paper: #102f51;
+  --subtle: #4d6681;
+  --signal: #064ac4;
+  font: 16px/1.5 "DM Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--paper); }
+header { border-bottom: 1px solid var(--edge); }
+header > div, main { max-width: 76rem; margin: auto; padding: 1rem clamp(1rem, 4vw, 4rem); }
+header > div { display: flex; align-items: center; gap: .8rem; }
+header { background: white; }
+.product { color: #395779; padding-left: 1rem; border-left: 1px solid var(--edge); }
+.local { margin-left: auto; color: #335578; font-size: .84rem; }
+.local::before { content: ""; display: inline-block; width: .45rem; height: .45rem; background: #009ab9; border-radius: 50%; margin-right: .45rem; }
+h1 { margin: 2rem 0 .4rem; font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1.05; letter-spacing: -.065em; font-weight: 580; }
+h2 { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 600; }
+.workspace { display: grid; grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); gap: 1rem; }
+.panel { padding: clamp(1rem, 2vw, 1.6rem); background: var(--surface); border: 1px solid var(--edge); border-radius: 1rem; min-width: 0; }
+.preview { min-height: 17rem; display: grid; place-items: center; background-color: #edf7ff; background-image: radial-gradient(#a9cce4 1px, transparent 1px), linear-gradient(120deg,#f1f8ff,#d6ebff 65%,#c7f5fc); background-size: 18px 18px, cover; border-radius: .6rem; color: var(--subtle); }
+canvas { display: block; max-width: 100%; max-height: 28rem; }
+[hidden] { display: none; }
+label { display: block; color: var(--subtle); }
+input { margin: .5rem 0 1.6rem; max-width: 100%; }
+button, ::file-selector-button { font: inherit; cursor: pointer; border-radius: .5rem; padding: .7rem 1rem; }
+button { width: 100%; margin: .4rem 0; border: 1px solid var(--edge); background: transparent; color: var(--paper); }
+button.primary { background: var(--signal); color: var(--ink); border-color: transparent; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+.results { margin: 1rem 0 3rem; }
+#table { overflow-x: auto; color: var(--subtle); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .65rem; text-align: left; border-bottom: 1px solid var(--edge); }
+@media(max-width: 640px) { .workspace { grid-template-columns: 1fr; } .preview { min-height: 12rem; } }
+
+.intro { margin: 0 0 1.6rem; color: var(--subtle); }
+#empty { display: grid; justify-items: center; gap: 1.25rem; font-size: .9rem; }
+#empty[hidden] { display: none; }
+.scan { width: 7rem; height: 7rem; display: grid; place-items: center; border: 1px solid #93cbef; border-radius: 1.7rem; background: linear-gradient(140deg,#fff,#ddf1ff); box-shadow: 0 10px 30px #2778be21, inset 0 0 0 5px #ffffff75; }
+.scan img { width: 3.8rem; }
+.panel { box-shadow: 0 6px 22px #12355b08; }
+button.primary { background: #094ac5; color: white; }
+button:enabled:hover { border-color: var(--signal); }
+::file-selector-button { color: #0642aa; border: 1px solid #c0d5f0; background: #edf5ff; margin-right: .6rem; }
+@media(max-width: 460px) { header img { width: 104px; } .product,.local { font-size: .75rem; } }
+@media (max-width: 640px) {
+  header > div { min-height: 64px; padding: 1rem 1.25rem; }
+  header img { width: 116px; height: auto; }
+  .product { padding-left: .7rem; }
+  .local { font-size: .7rem; }
+  main { padding: 0 1rem calc(1.5rem + env(safe-area-inset-bottom)); }
+  h1 { margin-top: 1.7rem; font-size: 2.35rem; letter-spacing: -.05em; }
+  .intro { margin: .7rem 0 1.4rem; font-size: .9rem; max-width: 23rem; }
+  .workspace { gap: .85rem; }
+  .panel { padding: 1.1rem; border-radius: 1.15rem; }
+  h2 { font-size: 1rem; margin-bottom: .9rem; }
+  .preview { min-height: 15rem; border-radius: .8rem; }
+  #empty { font-size: .8rem; gap: 1rem; }
+  .scan { height: 5rem; width: 5rem; border-radius: 1.35rem; }
+  .scan img { width: 2.8rem; }
+  label { font-size: .85rem; }
+  input { width: 100%; font-size: .8rem; margin-bottom: 1rem; }
+  ::file-selector-button { min-height: 44px; }
+  button { min-height: 50px; margin: .3rem 0; font-weight: 600; font-size: .9rem; }
+  .results { margin-top: .85rem; margin-bottom: 0; }
+  #table { font-size: .85rem; }
+}

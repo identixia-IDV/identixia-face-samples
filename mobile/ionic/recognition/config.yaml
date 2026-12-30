@@ -1,0 +1,36 @@
+# Identixia product configuration. Paths are relative to this file unless absolute.
+product:
+  name: Identixia Recognition
+  edition: recognition  # full | liveness | recognition
+  mode: standalone  # standalone runs on this device; service serves other apps over HTTP
+  platform: ionic
+  version: 2.0.4
+  bundleId: com.identixia.ionic.recognition
+models:
+  path: models  # this product's model folder, next to config.yaml
+  family: mobile  # mobile | server
+license:
+  key: license.txt
+  grant: grant.json
+runtime:
+  threads: 2
+  device: cpu
+detection:  # defaults for every request; the Settings screen can change them on the device
+  maxFaces: 10  # 1 to 50
+  minFaceSize: 40  # pixels; smaller faces are ignored
+  precision: 0.5  # 0 to 1; higher keeps only clearer faces
+  filterThreshold: 0.5  # 0 to 1; higher rejects more non-faces
+  autoOrient: true  # turn a photo with no upright face and search again
+  faceSelection: all  # all | largest
+recognition:
+  threshold: 0.7  # similarity that counts as the same person
+identity:
+  topK: 5  # candidates listed for each face
+  autoCaptureQuality: 0.6  # best-shot score that triggers auto capture
+  autoCaptureSeconds: 8  # longest auto capture before the best frame so far is used
+  minEnrollQuality: 0.4  # best-shot score a photo needs to be enrolled
+tracker:
+  attributes: [headPose, bestShot]  # any of headPose, bestShot, occlusion, age, gender, smile, eyesOpen, glasses, headwear
+  maxMissedFrames: 10  # frames without a face before its track ends
+  reidentify: true  # match each new track against people seen earlier, so a returning person keeps their person id
+  reidentifyThreshold: 0.7  # similarity that counts as the same person returning

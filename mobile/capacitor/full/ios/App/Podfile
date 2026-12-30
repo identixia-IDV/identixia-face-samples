@@ -1,0 +1,30 @@
+require_relative '../../node_modules/@capacitor/ios/scripts/pods_helpers'
+
+platform :ios, '16.4'
+use_frameworks!
+
+# workaround to avoid Xcode caching of Pods that requires
+# Product -> Clean Build Folder after new Cordova plugins installed
+# Requires CocoaPods 1.6 or newer
+install! 'cocoapods', :disable_input_output_paths => true
+
+def capacitor_pods
+  pod 'Capacitor', :path => '../../node_modules/@capacitor/ios'
+  pod 'CapacitorCordova', :path => '../../node_modules/@capacitor/ios'
+  pod 'CapacitorStatusBar', :path => '../../node_modules/@capacitor/status-bar'
+  pod 'IdentixiaCapacitorFaceSdk', :path => '../../node_modules/@identixia/capacitor-face-sdk'
+end
+
+target 'App' do
+
+  script_phase :name => 'Bundle Identixia models',
+               :execution_position => :any,
+               :shell_path => '/bin/sh',
+               :script => 'python3 "$PROJECT_DIR/../../scripts/bundle_models.py" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/identixia/models"'
+  capacitor_pods
+  # Add your Pods here
+end
+
+post_install do |installer|
+  assertDeploymentTarget(installer)
+end

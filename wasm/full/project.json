@@ -1,0 +1,90 @@
+{
+  "name": "Identixia Face Suite",
+  "target": "Browser \u00b7 WebAssembly",
+  "kind": "wasm",
+  "feature": "full",
+  "intro": "Detection, tracking with re-identification, quality, attributes, verification, identification, and active and passive liveness in one product.",
+  "tier": "full",
+  "operations": [
+    "detectFaces",
+    "estimateHeadPose",
+    "getFaceAttributes",
+    "getFaceLandmarks",
+    "assessFaceQuality",
+    "detectPresentationAttack",
+    "compareFaces",
+    "verifyFace",
+    "extractFaceTemplate",
+    "estimateAge",
+    "startSession",
+    "submitFrame",
+    "readSessionEvents",
+    "getBestShot",
+    "finishSession",
+    "cancelSession",
+    "createGallery",
+    "getGalleryStatus",
+    "enrollFace",
+    "listEnrollments",
+    "removeEnrollment",
+    "deleteGallery",
+    "identifyFace",
+    "getMachineCode",
+    "getLicenseStatus",
+    "activateLicense"
+  ],
+  "modelFiles": [
+    "attributes/attributes-m1.ixm",
+    "attributes/attributes-m2.ixm",
+    "attributes/attributes-m3.ixm",
+    "detection/detection-m1.ixm",
+    "detection/detection-m2.ixm",
+    "detection/detection-m3.ixm",
+    "detection/detection-m4.ixm",
+    "eyes/eyes-m1.ixm",
+    "landmarks/landmarks-m1.ixm",
+    "landmarks/landmarks-m2.ixm",
+    "liveness/liveness-m1.ixm",
+    "liveness/liveness-m2.ixm",
+    "liveness/liveness-m3.ixm",
+    "liveness/liveness-m4.ixm",
+    "quality/quality-m1.ixm",
+    "quality/quality-m2.ixm",
+    "quality/quality-m3.ixm",
+    "recognition/recognition-m1.ixm",
+    "recognition/recognition-m2.ixm",
+    "recognition/recognition-m3.ixm"
+  ],
+  "defaults": {
+    "detection": {
+      "maxFaces": 10,
+      "minFaceSize": 40,
+      "precision": 0.5,
+      "filterThreshold": 0.5,
+      "autoOrient": true,
+      "faceSelection": "all"
+    },
+    "recognition": {
+      "threshold": 0.7
+    },
+    "identity": {
+      "topK": 5,
+      "autoCaptureQuality": 0.6,
+      "autoCaptureSeconds": 8,
+      "minEnrollQuality": 0.4
+    },
+    "tracker": {
+      "attributes": [
+        "headPose",
+        "bestShot"
+      ],
+      "maxMissedFrames": 10,
+      "reidentify": true,
+      "reidentifyThreshold": 0.7
+    },
+    "liveness": {
+      "threshold": 0.5,
+      "actions": 3
+    }
+  }
+}

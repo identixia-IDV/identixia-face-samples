@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Identixia Face SDK</title><link rel="icon" href="/favicon.png">
+<style>
+[hidden]{display:none!important}
+:root{--brand:#0B3FC4;--brand-deep:#072A8C;--cyan:#00D4FF;--night:#06143A;--night2:#0A2E8C;--ink:#0B1B3A;--ink-soft:#4A5B78;--ink-faint:#8592AA;
+  --canvas:#F3F6FC;--surface:#fff;--surface-alt:#F7F9FE;--line:#E1E7F2;--pass:#0E9F6E;--pass-bg:#E8F8F1;--fail:#E5484D;--fail-bg:#FDEDEE;--warn:#D9822B;--warn-bg:#FFF4E5;
+  --grad:linear-gradient(90deg,#0036F0,#00B8F0);--night-grad:linear-gradient(160deg,#06143A 0%,#0A2466 55%,#0A2E8C 100%);
+  --r-sm:10px;--r-md:14px;--r-lg:20px;--shadow:0 6px 24px rgba(11,27,58,.06);--side:268px;
+  color-scheme:light;font:15px/1.5 "Inter","SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow-x:hidden}body{background:var(--canvas)}
+button,input,select,textarea{font:inherit;color:inherit}
+h2{font-size:1.02rem;margin:0 0 .7rem;letter-spacing:-.01em}h3{font-size:.95rem;margin:0}
+a{color:var(--brand)}
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);height:100%}
+/* Sidebar */
+.side{background:var(--night-grad);color:#DCE6FF;display:flex;flex-direction:column;padding:22px 16px 16px;overflow-y:auto;position:relative}
+.side .brand img{height:30px;display:block;margin:2px 8px 22px}
+.prod{margin:0 4px 18px;padding:14px 14px 12px;border-radius:var(--r-md);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.prod b{display:block;color:#fff;font-size:1rem;letter-spacing:-.01em}.prod span{display:block;font-size:.78rem;color:#9FB3E0;margin-top:2px}
+.prod .type{display:inline-block;margin-top:8px;padding:2px 9px;border-radius:999px;background:rgba(0,212,255,.16);color:#7FE6FF;font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+#nav{display:flex;flex-direction:column;gap:2px;flex:1}
+#nav .group{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:#6F86BD;margin:14px 12px 6px}
+#nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:#C5D3F5;padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left;font-weight:550;font-size:.92rem;transition:background .15s,color .15s}
+#nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+#nav button[aria-selected=true]{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 3px 0 0 var(--cyan)}
+#nav svg{flex:none;opacity:.9}
+.lic{margin-top:14px;display:flex;gap:10px;align-items:center;width:100%;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#DCE6FF;border-radius:var(--r-md);padding:11px 12px;cursor:pointer;text-align:left}
+.lic i{width:9px;height:9px;border-radius:50%;background:#F5A524;flex:none;box-shadow:0 0 0 4px rgba(245,165,36,.18)}.lic.ok i{background:#22D39A;box-shadow:0 0 0 4px rgba(34,211,154,.18)}
+.lic b{display:block;font-size:.85rem;color:#fff}.lic span{font-size:.75rem;color:#9FB3E0}
+/* Main */
+.main{display:flex;flex-direction:column;min-width:0;height:100%;overflow:hidden}
+.top{display:flex;align-items:center;gap:16px;padding:22px clamp(18px,3vw,36px) 18px;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--grad);color:#fff;flex:none;box-shadow:0 8px 18px rgba(11,63,196,.25)}
+.top h1{margin:0;font-size:1.35rem;letter-spacing:-.02em}.top p{margin:2px 0 0;color:var(--ink-soft);font-size:.88rem}
+.top .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pill{font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--warn-bg);color:#8a5200;white-space:nowrap;cursor:pointer;border:0}
+.pill.ok{background:var(--pass-bg);color:#0c6b3d}
+#views{flex:1;overflow-y:auto;padding:22px clamp(18px,3vw,36px) 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.grid.even{grid-template-columns:1fr 1fr}
+.stack{display:grid;gap:20px}
+.card{background:var(--surface);border:1px solid rgba(225,231,242,.8);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow);min-width:0}
+.card.tight{padding:14px}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.card-head h2{margin:0}.card-head .sp{margin-left:auto}
+.muted{color:var(--ink-soft);font-size:.88rem}.faint{color:var(--ink-faint);font-size:.8rem}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:var(--r-md);padding:12px 18px;font-weight:600;cursor:pointer;transition:transform .1s,opacity .15s,background .15s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.primary{background:var(--grad);color:#fff;box-shadow:0 8px 18px rgba(11,63,196,.22)}
+.btn.soft{background:rgba(11,63,196,.08);color:var(--brand)}.btn.soft:hover{background:rgba(11,63,196,.13)}
+.btn.danger{background:var(--fail-bg);color:#b4232a}
+.btn.block{width:100%}.btn.sm{padding:7px 12px;font-size:.82rem;border-radius:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>.grow{flex:1 1 10rem}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:600;background:rgba(11,63,196,.08);color:var(--brand)}
+.chip.pass{background:var(--pass-bg);color:#0c6b3d}.chip.fail{background:var(--fail-bg);color:#b4232a}.chip.warn{background:var(--warn-bg);color:#8a5200}.chip.off{background:#EEF1F6;color:var(--ink-faint)}
+/* Inputs */
+label.field{display:block;font-size:.8rem;font-weight:600;color:var(--ink-soft);margin:12px 0 6px}
+input[type=text],input[type=number],input[type=password],input[type=url],select,textarea{display:block;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--surface-alt);outline:none;transition:border .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:#8FB0FF;box-shadow:0 0 0 4px rgba(11,63,196,.1);background:#fff}
+textarea{min-height:240px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.toggle:last-child{border-bottom:0}
+.toggle input{width:42px;height:24px;appearance:none;background:#D5DCEA;border-radius:999px;position:relative;cursor:pointer;transition:background .15s;flex:none}
+.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .15s}
+.toggle input:checked{background:var(--brand)}.toggle input:checked::after{left:21px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.checks label{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:.85rem;cursor:pointer;background:var(--surface-alt)}
+.checks input{accent-color:var(--brand)}
+/* Stage */
+.stage{position:relative;border-radius:var(--r-md);background:var(--surface-alt);border:1.5px dashed #C9D6EE;min-height:250px;display:grid;place-items:center;overflow:hidden;text-align:center;transition:border .15s,background .15s}
+.stage.drag{border-color:var(--brand);background:#EEF3FF}
+.stage.has{border-style:solid;border-color:var(--line);background:#0B1B3A}
+.stage canvas{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}
+.stage .empty{padding:28px;color:var(--ink-soft)}.stage .empty b{display:block;color:var(--ink);margin:10px 0 2px}
+.stage .empty .ico{width:52px;height:52px;border-radius:16px;margin:auto;display:grid;place-items:center;background:rgba(11,63,196,.08);color:var(--brand)}
+.stage-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.stage-actions>*{flex:1 1 8rem}
+.video{position:relative;border-radius:var(--r-lg);overflow:hidden;background:radial-gradient(120% 90% at 50% 10%,#0b2a6b,#06143a);aspect-ratio:3/4;width:min(100%,calc(72vh * 3 / 4));max-height:72vh;margin-inline:auto}
+.video.oval-stage,.video.track-stage{aspect-ratio:3/4;width:min(100%,calc(72vh * 3 / 4));max-height:72vh;margin:0 auto}
+.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video canvas{position:absolute;inset:0;width:100%;height:100%}
+.video .idle{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#CFE0FF;padding:24px}.video .idle b{display:block;color:#fff;font-size:1.15rem;margin:10px 0 4px}
+.mirror video{transform:scaleX(-1)}
+/* Results */
+.verdict{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--r-md);margin-bottom:14px;background:#EEF3FB;color:var(--ink)}
+.verdict .vi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.6);flex:none}
+.verdict b{font-size:1.08rem;display:block}.verdict .d{font-size:.84rem;opacity:.85}
+.verdict .big{margin-left:auto;font-size:1.6rem;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.verdict.pass{background:var(--pass-bg);color:#0b6b43}.verdict.fail{background:var(--fail-bg);color:#a3161c}.verdict.warn{background:var(--warn-bg);color:#8a5200}
+.cards,.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:0 0 12px}
+.stat{background:var(--surface-alt);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}.stat span{display:block;font-size:.7rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em}
+.stat b{font-size:1rem;overflow-wrap:anywhere}
+.face{border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;margin-bottom:10px;background:#fff}
+.face h3{display:flex;align-items:center;gap:8px;margin-bottom:10px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.bar{height:8px;border-radius:999px;background:#E6ECF6;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--grad);border-radius:999px}
+table{width:100%;border-collapse:collapse;font-size:.86rem;margin:6px 0 12px}td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--ink-soft);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+details{margin-top:10px}summary{cursor:pointer;color:var(--brand);font-weight:600;font-size:.86rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:460px;overflow:auto;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0B1B3A;color:#D6E4FF;padding:14px;border-radius:12px;margin:8px 0 0}
+.error{color:#a3161c;background:var(--fail-bg);padding:12px 14px;border-radius:12px;font-size:.9rem}
+.empty-note{padding:26px;text-align:center;color:var(--ink-soft);border:1.5px dashed var(--line);border-radius:var(--r-md);font-size:.9rem}
+/* Gallery and people */
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.person{border:1px solid var(--line);border-radius:var(--r-md);padding:8px;text-align:center;background:#fff;position:relative}
+.person img,.person .ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--surface-alt);display:block}
+.person b{display:block;font-size:.85rem;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.person span{font-size:.72rem;color:var(--ink-soft)}
+.person .x{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(11,27,58,.6);color:#fff;cursor:pointer;display:grid;place-items:center;font-size:14px;line-height:1}
+.feed{display:grid;gap:6px;max-height:320px;overflow-y:auto}
+.feed div{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--surface-alt);font-size:.84rem}
+.feed div i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--ink-faint)}.feed .new i{background:var(--brand)}.feed .back i{background:var(--pass)}.feed .end i{background:#C3CCDC}
+.feed small{margin-left:auto;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+/* License */
+.perm{display:flex;flex-wrap:wrap;gap:6px}
+.perm .chip svg{width:13px;height:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:.88rem}.kv span{color:var(--ink-soft)}.kv b{font-weight:600;overflow-wrap:anywhere}
+.code{font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;background:var(--surface-alt);border:1px solid var(--line);border-radius:12px;padding:12px;max-height:150px;overflow:auto}
+/* Active liveness (local) */
+.steps{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+.steps li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface-alt);border:1px solid var(--line);color:var(--ink-soft);font-weight:600;font-size:.9rem}
+.steps li span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#E3EAF6;font-size:.8rem;flex:none}
+.steps li.now{border-color:var(--brand);background:#EEF3FF;color:var(--ink)}.steps li.now span{background:var(--brand);color:#fff}
+.steps li.done{color:#0c6b3d;background:var(--pass-bg);border-color:#BDE8D3}.steps li.done span{background:var(--pass);color:#fff}
+.steps li.fail{color:#a3161c;background:var(--fail-bg);border-color:#F4C5C7}.steps li.fail span{background:var(--fail);color:#fff}
+.steps.how{margin:0}.steps.how li{align-items:flex-start;font-weight:500;color:var(--ink)}.steps.how li span{background:var(--brand);color:#fff;margin-top:1px}
+.prompt{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:rgba(6,20,58,.75);backdrop-filter:blur(8px);color:#fff;font-weight:650;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.prompt.ok{background:rgba(12,107,61,.85)}.prompt.warn{background:rgba(176,32,32,.82)}
+/* Camera dialog */
+dialog{border:0;border-radius:var(--r-lg);padding:0;width:min(720px,94vw);box-shadow:0 30px 80px rgba(6,20,58,.35)}
+dialog::backdrop{background:rgba(6,20,58,.55);backdrop-filter:blur(3px)}
+dialog .video{border-radius:0}dialog .row{padding:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:.88rem;z-index:60;box-shadow:0 10px 30px rgba(6,20,58,.3)}
+/* Narrow screens and mobile shells */
+@media(max-width:960px){
+  .shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .side{flex-direction:column;padding:12px 12px 8px;overflow:hidden;min-width:0;max-width:100%}
+  .side .brand{display:flex;align-items:center;gap:10px}.side .brand img{height:24px;margin:0 4px}
+  .prod,.lic{display:none}
+  #nav{flex-direction:row;overflow-x:auto;gap:6px;margin-top:10px;scrollbar-width:none;min-width:0;max-width:100%;width:100%}#nav::-webkit-scrollbar{display:none}
+  #nav .group{display:none}#nav button{width:auto;white-space:nowrap;padding:8px 12px;font-size:.85rem}
+  #nav button[aria-selected=true]{box-shadow:none;background:rgba(255,255,255,.16)}
+  .grid,.grid.even{grid-template-columns:1fr}
+  .top{padding:14px 16px}.top .ico{width:36px;height:36px;border-radius:11px}.top h1{font-size:1.1rem}.top p{display:none}
+  #views{padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
+}
+@media(max-width:600px) and (orientation:portrait){.video{aspect-ratio:3/4}}
+.dropzone{border:1.5px dashed #C9D6EE;border-radius:var(--r-md);padding:14px;background:var(--surface-alt);text-align:center;color:var(--ink-soft);transition:border .15s,background .15s}
+.dropzone.drag{border-color:var(--brand);background:#EEF3FF}
+.dropzone b{display:block;color:var(--ink);margin-bottom:2px}
+.ixl-intro{background:#fff;border:1px solid #e1e7f2;border-radius:24px;padding:22px;box-shadow:0 6px 24px rgba(11,27,58,.06)}
+.ixl-intro h2{margin:0;font-size:1.35rem;letter-spacing:-.02em}
+.ixl-intro .lead{margin:.2rem 0 1rem;color:#4d6681}
+.ixl-intro ol{list-style:none;padding:0;margin:0 0 1.1rem;display:grid;gap:.75rem}
+.ixl-intro li{display:flex;gap:.75rem;align-items:flex-start}
+.ixl-intro li i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#e8f0ff;color:#0a52d6;font-style:normal;font-weight:700;font-size:.8rem;flex:none}
+.ixl-intro li b{display:block;font-size:.95rem}
+.ixl-intro li span{display:block;color:#4d6681;font-size:.82rem;margin-top:2px}
+.ixl-intro .btn.primary{width:100%}
+/* Splash */
+#splash{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:radial-gradient(120% 90% at 80% 0%,#123a9a 0%,#06143a 42%,#040b22 100%);color:#fff;overflow:hidden}
+#splash:before,#splash:after{content:"";position:absolute;border-radius:50%;filter:blur(28px);pointer-events:none}
+#splash:before{width:280px;height:280px;right:-40px;top:-60px;background:rgba(0,212,255,.22)}
+#splash:after{width:240px;height:240px;left:-50px;bottom:-40px;background:rgba(0,54,240,.28)}
+#splash .mark{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0036f0,#00e5ff);box-shadow:0 0 0 14px rgba(255,255,255,.06);margin:0 auto 18px}
+#splash .mark svg{width:34px;height:34px}
+#splash img{height:28px;display:block;margin:0 auto 10px}
+#splash p{margin:0 0 22px;color:rgba(255,255,255,.72);font-size:.92rem;text-align:center}
+#splash .load{width:min(280px,72vw);height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+#splash .load i{display:block;height:100%;width:8%;border-radius:99px;background:linear-gradient(90deg,#0036f0,#00e5ff);transition:width .25s}
+#splash small{display:block;margin-top:10px;text-align:center;color:rgba(255,255,255,.8);font-weight:600}
+#splash.done{opacity:0;pointer-events:none;transition:opacity .35s}
+.track-card{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--surface-alt);margin-top:8px}
+.track-card img,.track-card .ph{width:76px;height:76px;border-radius:12px;object-fit:cover;background:linear-gradient(135deg,#0036f0,#00e5ff);flex:none}
+.track-card b{font-size:.95rem}.track-card .meta{font-size:.78rem;color:var(--ink-soft);margin-top:3px}
+.track-card .kv{margin-top:6px}
+.measure{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.measure button{border:1px solid var(--line);background:var(--surface-alt);border-radius:99px;padding:8px 12px;font:600 .82rem inherit;cursor:pointer}
+.measure button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.measure button:disabled{opacity:.55;cursor:default}
+.video.track-stage{aspect-ratio:3/4;width:min(100%,calc(72vh * 3 / 4));max-height:72vh}
+.video .chips{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.video .chips span{padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff;font-size:.75rem;font-weight:600}
+/* Phone app layout, used inside the mobile apps and on phone browsers */
+#m-tabs,#m-back{display:none}
+html.mobile,html.mobile body{background:var(--canvas);height:auto;min-height:100%}
+html.mobile .side{display:none}html.mobile .shell{display:block;height:auto}html.mobile .main{height:auto;overflow:visible}
+html.mobile .top{position:sticky;top:0;z-index:20;gap:0;padding:calc(env(safe-area-inset-top) + 4px) 6px 4px;min-height:calc(env(safe-area-inset-top) + 52px);
+  background:rgba(243,246,252,.88);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid transparent;transition:border-color .2s}
+html.mobile .top .ico,html.mobile .top p,html.mobile .top .right{display:none}
+html.mobile .top>div:nth-child(3){flex:1;min-width:0;text-align:center;margin-right:44px}
+html.mobile.tool .top>div:nth-child(3){margin:0 44px}
+html.mobile .top h1{font-size:17px;font-weight:650;letter-spacing:-.01em;opacity:0;transition:opacity .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.mobile.scrolled .top{border-bottom-color:var(--line)}html.mobile.scrolled .top h1{opacity:1}
+html.mobile #m-back{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ink);flex:none;-webkit-tap-highlight-color:transparent}
+html.mobile #m-back:active{background:rgba(11,27,58,.08)}html.mobile.tool #m-back{display:none}
+html.mobile.home .top{display:none}
+html.mobile .m-large{margin:2px 4px 16px;font-size:32px;line-height:1.15;font-weight:750;letter-spacing:-.03em}
+html.mobile #views{overflow:visible;padding:0 16px calc(32px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+html.mobile.home #views{padding:0 0 calc(110px + env(safe-area-inset-bottom));max-width:none}
+html.mobile.tool #views{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+html.mobile .grid,html.mobile .grid.even{grid-template-columns:1fr;gap:18px}html.mobile .stack{gap:18px}
+html.mobile .card{border:0;border-radius:24px;padding:16px;box-shadow:0 6px 22px rgba(11,27,58,.06)}
+html.mobile .card-head h2{font-size:1.2rem;letter-spacing:-.02em}
+html.mobile .btn{min-height:52px;border-radius:999px;font-size:1rem;-webkit-tap-highlight-color:transparent}
+html.mobile .btn.sm{min-height:36px;border-radius:999px}
+html.mobile .row>.grow{flex:1 1 100%}
+html.mobile .stage{border-radius:20px;min-height:230px;background:linear-gradient(135deg,#F1F6FF,#E6F4FF);border-color:rgba(11,63,196,.2)}
+html.mobile .stage.has{background:#0B1B3A}
+html.mobile .stage .empty .ico{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#0036F0,#00E5FF);color:#fff}
+html.mobile .stage .empty b{display:inline-flex;align-items:center;gap:8px;margin:14px 0 6px;padding:9px 16px;border-radius:999px;background:var(--grad);color:#fff;font-size:.9rem}
+html.mobile .stage .empty small{display:block}
+html.mobile .verdict{border-radius:20px;padding:14px}html.mobile .verdict .vi{width:44px;height:44px;border-radius:50%}
+html.mobile .video{border-radius:24px;max-height:none}html.mobile .desk-only{display:none!important}
+html.mobile #m-tabs{display:none;position:fixed;z-index:30;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:6px;
+  border-radius:30px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);box-shadow:0 10px 34px rgba(11,27,58,.16);gap:4px}
+html.mobile.home #m-tabs,html.mobile.tool #m-tabs{display:flex}
+#m-tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;border-radius:24px;padding:8px 4px 7px;color:var(--ink-soft);font:600 11px/1.1 inherit;-webkit-tap-highlight-color:transparent}
+#m-tabs button[aria-selected=true]{background:rgba(11,63,196,.1);color:var(--brand)}
+.m-hero{position:relative;overflow:hidden;margin:calc(env(safe-area-inset-top) + 10px) 12px 0;padding:18px 18px 18px;border-radius:30px;background:var(--night-grad);color:#fff;box-shadow:0 18px 40px rgba(6,20,58,.25)}
+.m-hero:before{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-110px;border-radius:50%;background:rgba(0,212,255,.25);filter:blur(50px)}
+.m-hero>*{position:relative}
+html.mobile .paste{display:none!important}
+html.mobile .stage-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}html.mobile .stage-actions .btn{white-space:nowrap;padding-left:10px;padding-right:10px}
+.m-hero .m-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.m-hero .m-top img{height:24px;display:block}
+.m-pill{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:600 12px/1 inherit;padding:7px 11px;white-space:nowrap}
+.m-pill i{width:7px;height:7px;border-radius:50%;background:#9fb3cc}.m-pill.ok i{background:#2fd38a}.m-pill.warn i{background:#ffb547}
+.m-hero h1{margin:20px 0 4px;font-size:30px;line-height:1.1;letter-spacing:-.03em}.m-hero p{margin:0;color:rgba(255,255,255,.72);font-size:.95rem}
+.m-feature{display:flex;align-items:center;gap:14px;width:100%;margin-top:18px;padding:12px;border-radius:24px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.12);color:#fff;text-align:left;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.m-feature:active,.m-tile:active{transform:scale(.97)}
+.m-feature .ic{width:50px;height:50px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;flex:none}
+.m-feature b{display:block;font-size:1.05rem}.m-feature span{display:block;font-size:.82rem;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-feature .go{width:36px;height:36px;border-radius:50%;background:var(--cyan);color:var(--night);display:grid;place-items:center;flex:none;margin-left:auto}
+.m-section{padding:0 20px;margin-top:28px}.m-section h2{margin:0;font-size:22px;letter-spacing:-.02em}.m-section>p{margin:2px 0 12px;color:var(--ink-soft);font-size:.9rem}
+.m-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m-tile{display:flex;flex-direction:column;align-items:flex-start;min-height:150px;padding:16px;border:0;border-radius:24px;background:#fff;box-shadow:0 8px 24px rgba(11,27,58,.06);text-align:left;color:var(--ink);-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.m-tile .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;margin-bottom:auto}
+.m-tile b{display:block;margin-top:16px;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.m-tile span{display:block;margin-top:3px;font-size:.82rem;line-height:1.3;color:var(--ink-soft)}
+.m-foot{display:flex;align-items:center;justify-content:center;gap:6px;margin:26px 0 0;color:var(--ink-soft);font-size:.82rem;font-weight:500}
+@media(min-width:600px){.m-tiles{grid-template-columns:repeat(3,1fr)}.m-hero,.m-section{max-width:720px;margin-left:auto;margin-right:auto}}
+</style>
+<div id="splash" role="status" aria-live="polite">
+  <div>
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+    <img src="/logo-white.png" alt="Identixia" onerror="this.src='/logo.png';this.style.filter='brightness(0) invert(1)'">
+    <p>Private face intelligence</p>
+    <div class="load"><i id="splash-bar"></i></div>
+    <small id="splash-note">Starting Identixia…</small>
+  </div>
+</div>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><img src="/logo-white.png" alt="Identixia" onerror="this.src='/logo.png';this.style.filter='brightness(0) invert(1)'"></div>
+    <div class="prod"><b id="product-name">Identixia Face SDK</b><span id="product-target"></span><span class="type" id="product-type"></span></div>
+    <nav id="nav" role="tablist" aria-label="Features"></nav>
+    <button class="lic" id="license-card" type="button"><i></i><div><b id="license-title">License</b><span id="license-sub">Checking…</span></div></button>
+  </aside>
+  <section class="main">
+    <header class="top"><button id="m-back" type="button" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="ico" id="page-icon"></div><div><h1 id="page-title">Identixia</h1><p id="page-sub"></p></div>
+      <div class="right"><button class="pill" id="license-pill" type="button">License</button></div></header>
+    <div id="views"></div>
+  </section>
+</div>
+<nav id="m-tabs" aria-label="Sections"></nav>
+<script>
+const ixFetch = window.fetch.bind(window);
+const ixProject = ixFetch("/project.json").then((r) => r.json());
+const ixEngine = (async () => {
+  const project = await ixProject;
+  const { FaceEngine } = await import("/identixia/face-kit/src/index.js");
+  const engine = await FaceEngine.create({
+    modelsUrl: "/models/", modelFiles: project.modelFiles, grantUrl: "/grant.json", licenseUrl: "/license.txt",
+    wasmUrl: "/identixia/face-kit/wasm/", variant: new URLSearchParams(location.search).get("variant") || "auto",
+    operations: project.operations,
+    onProgress: ({ loaded, total }) => {
+      const note = document.getElementById("splash-note"), bar = document.getElementById("splash-bar");
+      if (note) note.textContent = `Loading models ${loaded} of ${total}…`;
+      if (bar && total) bar.style.width = Math.round((loaded / total) * 100) + "%";
+    },
+  });
+  window.identixia = engine;
+  return engine;
+})();
+window.ixEngine = ixEngine;
+ixEngine.catch((e) => { const note = document.getElementById("splash-note"); if (note) note.textContent = "The engine could not start: " + e.message; });
+const ixJSON = (value) => new Response(JSON.stringify(value), { headers: { "Content-Type": "application/json" } });
+window.fetch = async function (url, options) {
+  if (url === "/config") {
+    const project = await ixProject;
+    const variant = await ixEngine.then((e) => e.variant, () => "unavailable");
+    return ixJSON({ ...project, target: `Browser · WebAssembly ${variant}` });
+  }
+  if (url === "/execute") return ixJSON(await (await ixEngine).raw(JSON.parse(options.body)));
+  return ixFetch(url, options);
+};
+
+const MOBILE=!!window.ixHost||matchMedia("(max-width: 720px) and (pointer: coarse)").matches;
+if(MOBILE)document.documentElement.classList.add("mobile");
+const el=id=>document.getElementById(id);
+const h=(tag,attrs={},...kids)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(k==="class")n.className=v;else if(k==="style")n.style.cssText=v;else if(k.startsWith("on"))n[k]=v;else if(v!==false&&v!=null)n.setAttribute(k,v===true?"":v)}
+  for(const k of kids.flat(9))if(k!=null&&k!==false)n.append(k.nodeType?k:document.createTextNode(String(k)));return n};
+const ICONS={detect:"M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9.5 10h.01M14.5 10h.01M9.5 14.5c1.4 1.2 3.6 1.2 5 0",
+  tracker:"M12 3v3M12 18v3M3 12h3M18 12h3M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 11.2a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6z",
+  quality:"M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9zM18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z",
+  attributes:"M4 5h16v14H4zM9 8.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 16.5c.7-1.6 5.3-1.6 6 0M14.5 9h3.5M14.5 12h3.5M14.5 15h2",
+  verify:"M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 20c0-3.2 2.5-5 5.5-5s5.5 1.8 5.5 5M16 5.3a3 3 0 0 1 0 5.4M20.5 20c0-2.5-1.3-4.1-3.3-4.7",
+  identity:"M10 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 20c0-3.2 2.6-5 6-5 1 0 2 .2 2.8.5M17.5 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM19.3 19.3L21 21",
+  liveness:"M12 3l7 3v5.2c0 4.4-3 8.1-7 9.8-4-1.7-7-5.4-7-9.8V6zM9 12l2.2 2.2L15.5 10",
+  active:"M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9 9v1.5M15 9v1.5M12 9v4h-1M9 16c1.7 1.3 4.3 1.3 6 0",
+  developer:"M8.5 8l-4 4 4 4M15.5 8l4 4-4 4M13.5 5l-3 14",
+  license:"M14.5 4.5a5 5 0 1 1-4.6 7l-5.9 5.9V20h3v-2h2v-2h1.6l1.4-1.4M16.5 8.5h.01",
+  settings:"M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1M15 5v4M9 10v4M17 15v4",
+  age:"M12 2.8l1.7 1.2 2.1-.4.9 1.9 2 .8-.5 2.1 1.3 1.7-1.3 1.7.5 2.1-2 .8-.9 1.9-2.1-.4L12 21.2l-1.7-1.2-2.1.4-.9-1.9-2-.8.5-2.1L4.5 12l1.3-1.7-.5-2.1 2-.8.9-1.9 2.1.4zM8.6 12.1l2.2 2.2 4.6-4.6",
+  camera:"M4 8h3l1.8-2.5h6.4L17 8h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z",
+  photo:"M4 5h16v14H4zM4 15.5l4.5-4.5 5 5 2.5-2.5 4 4M15.5 9h.01",
+  check:"M5 12.5l4.5 4.5L19 7.5",arrow:"M5 12h14M13 6l6 6-6 6",lock:"M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9h-13z",x:"M6 6l12 12M18 6L6 18",video:"M4 6h11v12H4zM15 10l5-3v10l-5-3",
+  warn:"M12 4l9 16H3zM12 10v4M12 17h.01",person:"M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6"};
+function svg(name,size=20,stroke=2){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("width",size);s.setAttribute("height",size);
+  s.setAttribute("fill","none");s.setAttribute("stroke","currentColor");s.setAttribute("stroke-width",stroke);s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");
+  const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",ICONS[name]||ICONS.detect);s.append(p);return s}
+const COLORS=["#0B5BF0","#F06B2C","#0E9F6E","#B348E0","#E0A800","#00B3D6","#E5484D","#5B6B7F"];
+const pct=v=>Number.isFinite(v)?(v*100).toFixed(1)+"%":"–";
+const fix=(v,d=2)=>Number.isFinite(Number(v))&&v!==null?Number(v).toFixed(d):"–";
+const scoreOf=v=>typeof v==="number"?v:v&&typeof v.value==="number"?v.value:NaN;
+const store={get(k,d){try{const v=localStorage.getItem("ix."+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem("ix."+k,JSON.stringify(v))}catch{}}};
+const settings={threshold:store.get("threshold",0.7),liveness:store.get("liveness",0.5),bestShot:store.get("bestShot",0.6),maxFaces:store.get("maxFaces",10),faceSelection:store.get("faceSelection","all"),
+  galleryId:store.get("galleryId","workspace"),reidentify:store.get("reidentify",true),reidentifyThreshold:store.get("reidentifyThreshold",0.7),maxMissed:store.get("maxMissed",10),
+  actions:store.get("actions",3),fps:store.get("fps",12),minimumAge:store.get("minimumAge",18),trackerAttributes:store.get("trackerAttributes",["headPose"])};
+function parseConfigYaml(text){const out={};let section="";for(const raw of String(text||"").split("\n")){const line=raw.split(" #")[0].trimEnd();if(!line.trim()||line.trimStart().startsWith("#"))continue;if(!line.startsWith(" ")){section=line.split(":")[0].trim();out[section]=out[section]||{};continue}const cut=line.indexOf(":");if(cut<0)continue;const key=line.slice(0,cut).trim();let value=line.slice(cut+1).trim().replace(/^["']|["']$/g,"");let parsed=value;if(value.startsWith("[")&&value.endsWith("]"))parsed=value.slice(1,-1).split(",").map(s=>s.trim()).filter(Boolean);else if(value==="true"||value==="false")parsed=value==="true";else if(value!==""&&!Number.isNaN(Number(value)))parsed=Number(value);out[section][key]=parsed}return out}
+async function loadConfigYaml(){if(window.ixRuntime?.configYaml)return parseConfigYaml(window.ixRuntime.configYaml);try{const response=await fetch("/config.yaml");if(response.ok)return parseConfigYaml(await response.text())}catch{}return null}
+function applyConfigDefaults(cfg){const d=cfg.defaults||cfg;const take=(key,value,parse=v=>v)=>{if(store.get(key,null)==null&&value!=null)settings[key]=parse(value)};
+  take("threshold",d.recognition?.threshold??d.threshold,Number);take("liveness",d.liveness?.threshold??d.livenessThreshold,Number);
+  take("bestShot",d.identity?.autoCaptureQuality??d.bestShot,Number);take("maxFaces",d.detection?.maxFaces??d.maxFaces,Number);
+  take("faceSelection",d.detection?.faceSelection??d.faceSelection);take("reidentify",d.tracker?.reidentify??d.reidentify,v=>v===true||v==="true");
+  take("reidentifyThreshold",d.tracker?.reidentifyThreshold??d.reidentifyThreshold,Number);take("maxMissed",d.tracker?.maxMissedFrames??d.maxMissed,Number);
+  take("actions",d.liveness?.actions??d.actions,Number);if(store.get("trackerAttributes",null)==null&&Array.isArray(d.tracker?.attributes))settings.trackerAttributes=d.tracker.attributes.filter(n=>n!=="bestShot");}
+const bestShotMin=()=>{const v=Number(settings.bestShot);const n=Number.isFinite(v)?v:0.6;window.ixBestShot=n;return n};
+let config={operations:[]};let license=null;
+const licensing=op=>["getMachineCode","getLicenseStatus","activateLicense"].includes(op);
+const has=op=>{
+  if(!config.operations.includes(op)&&!licensing(op))return false;
+  if(!license?.active||licensing(op))return true;
+  const denied=license.permissions?.deniedOperations||[],allowed=license.permissions?.operations||[];
+  if(denied.includes(op))return false;
+  return !allowed.length||allowed.includes(op);
+};
+const licensedFeatures=()=>new Set(license?.permissions?.features||[]);
+const attrAllowed=name=>{
+  if(!license?.active)return true;
+  const f=licensedFeatures();
+  if(name==="age")return f.has("demographics");
+  if(name==="gender"||name==="ethnicity")return f.has("ageEstimate");
+  if(name==="emotion")return f.has("emotion");
+  if(name==="smile")return f.has("smile");
+  if(name==="eyesOpen")return f.has("eyesOpen");
+  return f.has("appearance");
+};
+
+window.ixHeaders=()=>{const t=store.get("apiToken","");return t?{Authorization:"Bearer "+t}:{}};
+async function call(operation,body={},retried=false){
+  const request={schema:"ix.face/1",operation,input:{},...body};
+  if(family()==="server"){request.options={...(request.options||{})};const detection=Number(store.get("detectionMethod",0)),recognition=Number(store.get("recognitionMethod",0));
+    if([1,2,3].includes(detection)&&request.options.detectionMethod==null)request.options.detectionMethod=detection;
+    if([1,2,3].includes(recognition)&&request.options.recognitionMethod==null)request.options.recognitionMethod=recognition}
+  const response=await fetch("/execute",{method:"POST",headers:{"Content-Type":"application/json",...window.ixHeaders()},body:JSON.stringify(request)});
+  if(response.status===401&&!retried){const t=prompt("This server requires an access token. Enter the token from server.token in config.yaml:");if(t){store.set("apiToken",t.trim());return call(operation,body,true)}throw Error("The server requires an access token.")}
+  let result;try{result=await response.json()}catch{throw Error("The SDK returned an unreadable response.")}
+  if(result.error&&typeof result.error==="string")throw Object.assign(Error(result.error),{result});
+  if(result.error||result.metadata?.status<0){const e=result.error||{};throw Object.assign(Error(e.message||e.code||"The operation failed."),{code:e.code,result})}
+  if(operation==="getLicenseStatus"||operation==="activateLicense")setLicense(result.result);
+  return result;
+}
+const faceOptions=()=>{const options={maxFaces:Number(settings.maxFaces)||10,faceSelection:settings.faceSelection};const detection=Number(store.get("detectionMethod",0));const recognition=Number(store.get("recognitionMethod",0));if([1,2,3].includes(detection))options.detectionMethod=detection;if([1,2,3].includes(recognition))options.recognitionMethod=recognition;return options};
+const FIELD_SETS={
+  server:{attributes:["age","gender","ethnicity","emotion","smile","glasses","facialHair","hairColor","hairType","headwear","mask","makeup","occlusion"],
+    quality:{1:["bestShot","blurriness","exposure","eyesClosed","occludedZones","angles"],2:["blur","brightness","noise"]}},
+  mobile:{attributes:["age","gender","ethnicity","smile","eyesOpen","headwear","glasses","facialHair","hairType","hairColor"],quality:{1:["headPose","bestShot","occludedZones"]}}};
+const family=()=>(config.modelFiles||[]).some(f=>/-m\d+\.ixm$/.test(f))?"mobile":"server";
+const qualityMethod=()=>family()==="server"&&Number(store.get("qualityMethod",1))===2?2:1;
+const pickedAttributes=()=>{const all=FIELD_SETS[family()].attributes,on=store.get("attributes."+family(),all);return all.filter(a=>on.includes(a)&&attrAllowed(a))};
+const pickedQuality=()=>{const all=FIELD_SETS[family()].quality[qualityMethod()],on=store.get(`quality.${family()}.${qualityMethod()}`,all);return all.filter(m=>on.includes(m))};
+const attributeFields=()=>pickedAttributes().map(a=>"faces.attributes."+a);
+const qualityFields=()=>{const all=FIELD_SETS[family()].quality[qualityMethod()],on=pickedQuality();
+  if(family()==="mobile")return on.map(m=>m==="headPose"?"faces.headPose":"faces.quality."+m);return on.length===all.length?["faces.quality"]:on.map(m=>"faces.quality."+m)};
+const attributeOptions=()=>{const m=store.get("attributeMethod","");return family()==="server"&&m?{attributeMethod:Number(m)}:{}};
+const qualityOptions=()=>family()==="server"?{qualityMethod:qualityMethod()}:{};
+async function timed(work){const t=performance.now();const r=await work();return[r,Math.round(performance.now()-t)]}
+function readable(k){return String(k).replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase())}
+function valueText(v){if(v==null)return"–";if(typeof v==="boolean")return v?"Yes":"No";if(typeof v==="number")return Number.isInteger(v)?String(v):v.toFixed(2);
+  if(Array.isArray(v))return v.length?v.map(valueText).join(", "):"None";
+  if(typeof v==="object"){if("value"in v){const s=v.score??v.openness;return valueText(v.value)+(Number.isFinite(s)?` · ${pct(s)}`:"")}return Object.entries(v).map(([k,x])=>readable(k)+" "+valueText(x)).join(", ")}return String(v).replace(/_/g," ")}
+const boxOf=f=>f&&f.boundingBox&&{x:f.boundingBox.x,y:f.boundingBox.y,width:f.boundingBox.width,height:f.boundingBox.height};
+function toast(message){const t=h("div",{class:"toast"},message);document.body.append(t);setTimeout(()=>t.remove(),3200)}
+
+/* ---------- result widgets ---------- */
+function verdict(kind,title,detail,big){return h("div",{class:"verdict "+kind},h("div",{class:"vi"},svg(kind==="pass"?"check":kind==="fail"?"x":"warn",22,2.4)),
+  h("div",{},h("b",{},title),detail?h("div",{class:"d"},detail):null),big!=null?h("span",{class:"big"},big):null)}
+function stats(items){return h("div",{class:"stats"},items.filter(Boolean).map(([k,v])=>h("div",{class:"stat"},h("span",{},k),h("b",{},v))))}
+const cards=stats;
+function bar(v){return h("div",{class:"bar"},h("i",{style:`width:${Math.max(0,Math.min(1,v||0))*100}%`}))}
+function json(result){return h("details",{},h("summary",{},"Response JSON"),h("pre",{},JSON.stringify(result,null,2)))}
+const REASONS={not_activated:"No license is active on this device.",expired:"The license has expired.",platform_denied:"The license is for another platform.",
+  wrong_app:"The license is for another application id.",wrong_domain:"The license is for another domain.",wrong_device:"The license is for another machine.",
+  invalid_signature:"The license signature is not valid.",license_version:"The license format is not supported.",malformed:"The license text is damaged.",
+  no_machine_id:"This machine has no readable id.",no_app_id:"The application id could not be read.",no_domain:"The page's domain could not be read.",
+  docker_denied:"The license does not allow containers.",vm_denied:"The license does not allow virtual machines.",instance_limit:"Every licensed instance is already running.",
+  clock_rollback:"The device clock is earlier than the license issue date.",sdk_not_licensed:"The license does not include the Face SDK."};
+function errorBox(e){const msg=e.code==="no_face"?"No face was found in the photo.":e.code==="license"?e.message+". Open the License page to see what this key allows.":e.message;
+  return h("div",{},h("p",{class:"error"},msg),e.result?json(e.result):null)}
+async function busy(button,out,work){button.disabled=true;const old=[...button.childNodes];button.textContent="Processing…";
+  out.replaceChildren(h("p",{class:"muted"},"Running on the Identixia engine…"));
+  try{await work()}catch(e){out.replaceChildren(errorBox(e))}finally{button.disabled=false;button.replaceChildren(...old)}}
+function card(title,...kids){return h("div",{class:"card"},title?h("div",{class:"card-head"},h("h2",{},title)):null,...kids)}
+function layout(left,right,even){return h("div",{class:"grid"+(even?" even":"")},h("div",{class:"stack"},left),h("div",{class:"stack"},right))}
+function result(hint){return h("div",{},h("p",{class:"muted"},hint))}
+function primary(label,onclick,icon){return h("button",{class:"btn primary block",onclick},icon?svg(icon,18):null,label)}
+
+/* ---------- photos and camera ---------- */
+function photoFrom(source,width,height,max=1600,name){const s=Math.min(1,max/Math.max(width,height));const c=document.createElement("canvas");c.width=Math.round(width*s);c.height=Math.round(height*s);
+  c.getContext("2d").drawImage(source,0,0,c.width,c.height);const dataUrl=c.toDataURL("image/jpeg",.92);return{image:c,base64:dataUrl.split(",")[1],dataUrl,name}}
+function loadImage(file,max=1600){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file);const img=new Image();
+  img.onload=()=>{URL.revokeObjectURL(url);resolve(photoFrom(img,img.naturalWidth,img.naturalHeight,max,file.name))};
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(Error("This file is not an image the browser can read."))};img.src=url})}
+function thumb(photo,size=200,box){const src=photo.image;let sx=0,sy=0,sw=src.width,sh=src.height;
+  if(box){const side=Math.max(box.width,box.height)*1.5;sx=Math.max(0,box.x+box.width/2-side/2);sy=Math.max(0,box.y+box.height/2-side/2);sw=Math.min(side,src.width-sx);sh=Math.min(side,src.height-sy)}
+  const s=size/Math.max(sw,sh),c=document.createElement("canvas");c.width=Math.round(sw*s);c.height=Math.round(sh*s);c.getContext("2d").drawImage(src,sx,sy,sw,sh,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.85)}
+const canCamera=()=>!!navigator.mediaDevices?.getUserMedia;
+async function startCamera(video,facing="user"){const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},audio:false});
+  video.srcObject=stream;video.muted=true;video.playsInline=true;await video.play();return stream}
+function stopStream(stream){stream?.getTracks().forEach(t=>t.stop())}
+let grabCanvas=null;
+function grab(video,max=1280,mirror=false){const w=video.videoWidth,hgt=video.videoHeight;if(!w)return null;const s=Math.min(1,max/Math.max(w,hgt));const c=grabCanvas||(grabCanvas=document.createElement("canvas"));
+  c.width=Math.round(w*s);c.height=Math.round(hgt*s);const g=c.getContext("2d",{willReadFrequently:false});g.setTransform(1,0,0,1,0,0);if(mirror){g.translate(c.width,0);g.scale(-1,1)}g.drawImage(video,0,0,c.width,c.height);
+  const dataUrl=c.toDataURL("image/jpeg",.72);return{image:c,base64:dataUrl.split(",")[1],dataUrl,name:"camera"}}
+function videoCover(){return true}
+function faceOval(w,hgt){const height=Math.min(hgt*0.72,w*0.82/0.75),width=height*0.75;return{width,height,cx:w/2,cy:hgt*0.08+height/2}}
+async function requireBestShot(photo,label="This photo"){if(!has("assessFaceQuality")||!photo)return;
+  const q=await call("assessFaceQuality",{input:{media:{image:{base64:photo.base64}}},options:{faceSelection:"largest"},fields:["faces.quality.bestShot"]});
+  const score=scoreOf((q.result.faces||[])[0]?.quality?.bestShot),min=bestShotMin();
+  if(!Number.isFinite(score))throw Error(label+" needs a clear face.");
+  if(score<min)throw Error(`${label}: best shot ${pct(score)} is below the ${pct(min)} threshold.`)}
+function isVideo(file){return !!file&&(/^video\//.test(file.type)||/\.(mp4|mov|m4v|webm|avi)$/i.test(file.name||""))}
+function isImage(file){return !!file&&(/^image\//.test(file.type)||/\.(jpe?g|png|webp|heic|gif|bmp)$/i.test(file.name||""))}
+async function clipboardFile(){if(!navigator.clipboard?.read)throw Error("Clipboard images are not available here. Drop a file or choose one.");
+  const items=await navigator.clipboard.read();
+  for(const item of items){const type=item.types.find(t=>t.startsWith("image/")||t.startsWith("video/"));if(type){const blob=await item.getType(type);return new File([blob],type.startsWith("video/")?"clipboard.mp4":"clipboard.png",{type})}}
+  throw Error("Copy a photo or video, then paste it.")}
+function fileFromDrop(e){return e.dataTransfer?.files?.[0]||null}
+function fileFromPaste(e){const items=[...(e.clipboardData?.items||[])];
+  const hit=items.find(i=>i.kind==="file"&&(i.type.startsWith("image/")||i.type.startsWith("video/")));
+  return hit?.getAsFile()||e.clipboardData?.files?.[0]||null}
+async function framesFromVideo(file,count=5){const url=URL.createObjectURL(file),video=document.createElement("video");
+  video.muted=true;video.playsInline=true;video.preload="auto";video.src=url;
+  try{await new Promise((resolve,reject)=>{video.onloadeddata=()=>resolve();video.onerror=()=>reject(Error("This video cannot be read."))});
+    if(!video.videoWidth)await new Promise(r=>video.onloadedmetadata=r);
+    const duration=Number.isFinite(video.duration)&&video.duration>0?video.duration:0.2,out=[];
+    for(let i=0;i<count;i++){const t=Math.min(duration*0.98,Math.max(0,duration*(i+0.5)/count));
+      await new Promise(resolve=>{const done=()=>{video.removeEventListener("seeked",done);resolve()};video.addEventListener("seeked",done);video.currentTime=t});
+      if(!video.videoWidth)throw Error("This video has no frames.");
+      out.push(photoFrom(video,video.videoWidth,video.videoHeight,1600,file.name))}
+    return out}
+  finally{video.removeAttribute("src");video.load();URL.revokeObjectURL(url)}}
+async function framesFromFiles(files){const list=[...files];if(!list.length)throw Error("Choose a short video, or five consecutive frames.");
+  if(list.length===1&&isVideo(list[0]))return framesFromVideo(list[0]);
+  if(list.length===5&&list.every(isImage)){const photos=[];for(const f of list)photos.push(await loadImage(f));return photos}
+  throw Error("Choose one video, or exactly five photos.")}
+function previewFit(video,box,cover){const vw=video.videoWidth||1,vh=video.videoHeight||1,w=box.clientWidth,hgt=box.clientHeight;
+  const scale=cover?Math.max(w/vw,hgt/vh):Math.min(w/vw,hgt/vh);return{scale,dx:(w-vw*scale)/2,dy:(hgt-vh*scale)/2,vw,vh,w,h:hgt}}
+function mapPreviewBox(b,frame,video,box,mirror){const fit=previewFit(video,box,videoCover());
+  const sx=fit.vw/frame.image.width,sy=fit.vh/frame.image.height;
+  let x=fit.dx+b.x*sx*fit.scale,y=fit.dy+b.y*sy*fit.scale,w=b.width*sx*fit.scale,hh=b.height*sy*fit.scale;
+  if(mirror)x=fit.w-x-w;return{x,y,width:w,height:hh}}
+function drawTurnGuide(g,w,hgt,challenge,progress){if(!challenge)return;const{width,height,cx,cy}=faceOval(w,hgt);
+  const t=((performance.now()/1100)%1),cyan="#38bdf8",gap=34;
+  const chevrons=(x,y,angle)=>{g.save();g.translate(x,y);g.rotate(angle);g.lineWidth=4;g.lineCap="round";g.lineJoin="round";
+    for(let i=0;i<3;i++){const shift=((t-i*0.25)%1+1)%1,alpha=0.25+0.75*(1-Math.abs(shift*2-1)),px=(i-1)*16,s=11;
+      g.strokeStyle=`rgba(56,189,248,${alpha})`;g.beginPath();g.moveTo(px-s/2,-s);g.lineTo(px+s/2,0);g.lineTo(px-s/2,s);g.stroke()}
+    g.restore()};
+  if(challenge==="turn-left")chevrons(cx-width/2-gap,cy,Math.PI);
+  else if(challenge==="turn-right")chevrons(cx+width/2+gap,cy,0);
+  else if(challenge==="look-up")chevrons(cx,cy-height/2-gap*0.9,-Math.PI/2);
+  else if(challenge==="look-down")chevrons(cx,cy+height/2+gap*0.9,Math.PI/2);
+  else if(challenge==="circle-clockwise"||challenge==="circle-counterclockwise"){const sweep=challenge==="circle-clockwise"?1:-1,rx=width/2+18,ry=height/2+18;
+    for(let k=0;k<10;k++){const a=2*Math.PI*(t-k*0.025)*sweep-Math.PI/2,r=6-k*0.4;g.fillStyle=`rgba(56,189,248,${1-k/10})`;g.beginPath();g.arc(cx+rx*Math.cos(a),cy+ry*Math.sin(a),r,0,Math.PI*2);g.fill()}
+    g.strokeStyle="rgba(56,189,248,.35)";g.lineWidth=3;g.lineCap="round";g.beginPath();g.ellipse(cx,cy,rx,ry,0,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,progress||0)*sweep,sweep<0);g.stroke()}}
+function cameraDialog(){return new Promise(resolve=>{const video=h("video",{playsinline:true,muted:true,poster:"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"}),dlg=h("dialog"),wrap=h("div",{class:"video mirror"},video),note=h("p",{class:"faint"},has("assessFaceQuality")?`Auto capture waits for a best shot of ${pct(bestShotMin())} or more.`:"Look at the camera, then take the photo.");let stream=null,capturing=false;
+  const done=p=>{capturing=false;stopStream(stream);dlg.close();dlg.remove();resolve(p)};
+  const take=async()=>{const frame=grab(video,1600,false);if(!frame)return;
+    try{await requireBestShot(frame,"This capture");done(frame)}catch(e){note.textContent=e.message}};
+  async function autoCapture(){if(capturing||!stream)return;capturing=true;const min=bestShotMin();
+    while(capturing){const frame=grab(video,1600,false);if(!frame){await new Promise(r=>setTimeout(r,120));continue}
+      if(!has("assessFaceQuality")){done(frame);return}
+      try{const q=await call("assessFaceQuality",{input:{media:{image:{base64:frame.base64}}},options:{faceSelection:"largest"},fields:["faces.quality.bestShot"]});
+        const score=scoreOf((q.result.faces||[])[0]?.quality?.bestShot);
+        if(Number.isFinite(score)&&score>=min){done(frame);return}
+        note.textContent=Number.isFinite(score)?`Best shot ${pct(score)} · need ${pct(min)}`:"Looking for a face. Hold still in good light."}
+      catch(e){note.textContent=e.message}
+      await new Promise(r=>setTimeout(r,180))}}
+  dlg.append(wrap,note,h("div",{class:"row"},h("button",{class:"btn soft grow",onclick:()=>done(null)},"Cancel"),
+    has("assessFaceQuality")?h("button",{class:"btn soft grow",onclick:autoCapture},"Auto capture"):null,
+    h("button",{class:"btn primary grow",onclick:take},svg("camera",18),"Take photo")));
+  dlg.oncancel=e=>{e.preventDefault();done(null)};document.body.append(dlg);dlg.showModal();
+  startCamera(video).then(s=>{stream=s;if(has("assessFaceQuality"))autoCapture()},e=>{toast("The camera is not available: "+e.message);done(null)})})}
+function Stage(hint,onPick){
+  const canvas=h("canvas"),input=h("input",{type:"file",accept:"image/*",hidden:true});let photo=null,armed=false;
+  const empty=h("div",{class:"empty"},h("div",{class:"ico"},svg("photo",26)),h("b",{},MOBILE?"Tap to add a photo":"Drop, paste, or choose a photo"),h("small",{},hint));
+  const root=h("div",{class:"stage",tabindex:"0"},empty);
+  const take=async file=>{if(!file)return;try{if(isVideo(file)){const frames=await framesFromVideo(file,1);api.set(frames[0])}else api.set(await loadImage(file))}catch(e){toast(e.message)}};
+  const api={root,get photo(){return photo},
+    set(p){photo=p;canvas.width=p.image.width;canvas.height=p.image.height;api.draw([]);root.replaceChildren(canvas);root.classList.add("has");onPick?.(p)},
+    draw(faces){if(!photo)return;const g=canvas.getContext("2d");g.drawImage(photo.image,0,0);const lw=Math.max(2,canvas.width/300),fs=Math.max(13,canvas.width/42);
+      faces.forEach((f,i)=>{const b=f.box;if(!b)return;const c=f.color||COLORS[i%COLORS.length];g.lineWidth=lw;g.strokeStyle=c;roundRect(g,b.x,b.y,b.width,b.height,lw*3);g.stroke();
+        (f.points||[]).forEach(p=>{g.fillStyle=c;g.beginPath();g.arc(p.x,p.y,lw*1.1,0,7);g.fill()});
+        if(f.label)tag(g,f.label,b.x,b.y,c,fs)})},
+    clear(){photo=null;root.replaceChildren(empty);root.classList.remove("has")}};
+  input.onchange=async()=>{if(!input.files.length)return;await take(input.files[0]);input.value=""};
+  root.ondragover=e=>{e.preventDefault();root.classList.add("drag")};root.ondragleave=()=>root.classList.remove("drag");
+  root.ondrop=async e=>{e.preventDefault();root.classList.remove("drag");await take(fileFromDrop(e))};
+  root.onpointerenter=()=>{armed=true};root.onpointerleave=()=>{armed=false};root.onfocus=()=>{armed=true};
+  root.onpaste=e=>{const file=fileFromPaste(e);if(!file)return;e.preventDefault();take(file)};
+  root.onclick=()=>{if(!photo)input.click()};
+  const onPaste=e=>{if(!armed||e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;const file=fileFromPaste(e);if(!file)return;e.preventDefault();take(file)};
+  addEventListener("paste",onPaste);
+  api.actions=h("div",{class:"stage-actions"},input,h("button",{class:"btn soft",onclick:()=>input.click()},svg("photo",18),"Choose photo"),
+    h("button",{class:"btn soft paste",onclick:async()=>{try{await take(await clipboardFile())}catch(e){toast(e.message)}}},"Paste"),
+    canCamera()?h("button",{class:"btn soft",onclick:async()=>{const p=await cameraDialog();if(p)api.set(p)}},svg("camera",18),"Camera"):null);
+  api.block=h("div",{},root,api.actions);
+  return api;
+}
+function roundRect(g,x,y,w,hh,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+hh,r);g.arcTo(x+w,y+hh,x,y+hh,r);g.arcTo(x,y+hh,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function tag(g,text,x,y,color,fs){g.font=`600 ${fs}px system-ui,sans-serif`;const w=g.measureText(text).width+fs*.8,ty=Math.max(0,y-fs*1.6);g.fillStyle=color;roundRect(g,x,ty,w,fs*1.45,fs*.35);g.fill();g.fillStyle="#fff";g.fillText(text,x+fs*.4,ty+fs*1.05)}
+function filterNote(kind){const n=h("p",{class:"faint"});n.refresh=()=>{const on=kind==="quality"?pickedQuality():pickedAttributes();
+  n.replaceChildren(`${kind==="quality"?"Measures"+(family()==="server"?` (method ${qualityMethod()})`:""):"Attributes"}: ${on.length?on.map(readable).join(", "):"none selected"}. `,h("a",{href:"#",onclick:e=>{e.preventDefault();show("settings")}},"Change in Settings"))};n.refresh();return n}
+
+/* ---------- views ---------- */
+const views={};
+views.detect={title:"Face Detection",sub:"Find every face with its box, confidence, landmarks, and head pose.",group:"Analyze",needs:()=>has("detectFaces"),render(){
+  const out=result("Choose a photo, then run detection.");let run;const stage=Stage("Photos with one or more faces work best.",()=>run.disabled=false);
+  run=primary("Detect faces",()=>busy(run,out,async()=>{const image={base64:stage.photo.base64};
+    const[det,ms]=await timed(()=>call("detectFaces",{input:{media:{image}},options:{maxFaces:Number(settings.maxFaces)||10}}));const faces=det.result.faces||[];const byId={};
+    faces.forEach(f=>byId[f.faceId]={...f});
+    if(has("getFaceLandmarks")&&faces.length)try{const r=await call("getFaceLandmarks",{input:{media:{image}},options:faceOptions(),fields:["faces.boundingBox","faces.landmarks"]});(r.result.faces||[]).forEach(f=>byId[f.faceId]&&(byId[f.faceId].landmarks=f.landmarks))}catch{}
+    if(has("estimateHeadPose")&&faces.length)try{const r=await call("estimateHeadPose",{input:{media:{image}},options:faceOptions(),fields:["faces.headPose"]});(r.result.faces||[]).forEach(f=>byId[f.faceId]&&(byId[f.faceId].headPose=f.headPose))}catch{}
+    const list=Object.values(byId);stage.draw(list.map(f=>({box:boxOf(f),points:f.landmarks?.points,label:f.faceId})));
+    out.replaceChildren(verdict(list.length?"pass":"warn",list.length?`${list.length} face${list.length>1?"s":""} detected`:"No face detected",`Orientation ${det.result.orientation||"NORMAL"} · ${ms} ms`),
+      ...list.map((f,i)=>h("div",{class:"face"},h("h3",{},h("span",{class:"dot",style:`background:${COLORS[i%COLORS.length]}`}),f.faceId),
+        stats([["Confidence",pct(f.confidence)],["Box",`${Math.round(f.boundingBox.width)}×${Math.round(f.boundingBox.height)}`],f.headPose&&["Yaw",fix(f.headPose.yaw,1)+"°"],f.headPose&&["Pitch",fix(f.headPose.pitch,1)+"°"],f.headPose&&["Roll",fix(f.headPose.roll,1)+"°"],f.landmarks&&["Landmarks",`${f.landmarks.points.length} points`]]))),json(det))}),"detect");
+  run.disabled=true;
+  return layout([card("Photo",stage.block),run],[card("Result",out)]);
+}};
+views.tracker={title:"Tracker",sub:"Live tracking with track ids, best shots, measurements, and people recognized when they come back.",group:"Analyze",needs:()=>has("startSession")&&has("submitFrame"),render(){
+  const video=h("video",{playsinline:true,muted:true,poster:"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"}),overlay=h("canvas",{class:"overlay"}),idle=h("div",{class:"idle"},h("div",{},svg("tracker",40,1.6),h("b",{},"Live face tracking"),h("small",{},"Every face gets a track that follows it from frame to frame, with its best shot and the measurements you choose. A person who leaves and comes back is recognized as the same person.")));
+  const chips=h("div",{class:"chips",hidden:true}),box=h("div",{class:"video track-stage"},video,overlay,idle,chips),tracksBox=h("div"),measureBox=h("div",{class:"measure"}),info=h("p",{class:"faint"},"");
+  const file=h("input",{type:"file",accept:"video/*",hidden:true});
+  let stream=null,running=false,session=null,seq=0,cursor=0,people={},tracks={},mirror=false,trackPerson={},confirming=new Set(),personSeq=0,startedOnce=false,fps=0,last=0;
+  const reid=settings.reidentify&&(has("compareFaces")||has("extractFaceTemplate"));
+  const color=id=>COLORS[(Number(String(id).replace(/\D/g,""))||1)%COLORS.length];
+  const name=(pid,tid)=>{const n=Number(String(pid||"").replace(/\D/g,""));return n?`Person ${n}`:(tid||"Face")};
+  const shotOf=f=>scoreOf(f.quality?.bestShot);
+  const readyShot=f=>{const q=shotOf(f);return Number.isFinite(q)&&q>=bestShotMin()};
+  const field=n=>n==="headPose"?"faces.headPose":n==="occludedZones"?"faces.quality.occludedZones":"faces.attributes."+n;
+  const available=()=>{const fam=family(),all=fam==="mobile"?["headPose","occludedZones","age","gender","ethnicity","smile","eyesOpen","glasses","headwear","facialHair","hairType","hairColor"]:["headPose","age","gender","ethnicity","emotion","smile","glasses","headwear","mask","facialHair","hairType","hairColor","makeup"];
+    return all.filter(n=>n==="headPose"?has("estimateHeadPose"):n==="occludedZones"?has("assessFaceQuality"):attrAllowed(n)&&(has("getFaceAttributes")||has("analyzeFaces")))};
+  let attributes=(settings.trackerAttributes||["headPose"]).filter(n=>available().includes(n));
+  function drawMeasures(){measureBox.replaceChildren(...available().map(n=>{const on=attributes.includes(n);return h("button",{type:"button",class:on?"on":"",disabled:running,onclick:()=>{attributes=on?attributes.filter(x=>x!==n):available().filter(x=>attributes.includes(x)||x===n);settings.trackerAttributes=attributes;store.set("trackerAttributes",attributes);drawMeasures()}},readable(n))}))}
+  function measureText(face){return attributes.map(n=>{if(n==="headPose"){const p=face.headPose||{};if(!p||p.yaw==null&&p.pitch==null)return null;return["Head pose",["yaw","pitch","roll"].map(k=>`${k} ${Number.isFinite(Number(p[k]))?Math.round(p[k]):"–"}°`).join(" · ")]}
+    if(n==="occludedZones"){const z=face.quality?.occludedZones;if(z==null)return null;return["Occluded",z.length?`${z.length} zone${z.length===1?"":"s"}`:"None"]}
+    const v=face.attributes?.[n];return v==null?null:[readable(n),valueText(v)]}).filter(Boolean)}
+  function drawTracks(){const list=Object.values(tracks).sort((a,b)=>(a.ended-b.ended)||(b.last-a.last));
+    tracksBox.replaceChildren(...(list.length?list.slice(0,24).map(t=>h("div",{class:"track-card"},t.thumb?h("img",{src:t.thumb,alt:""}):h("div",{class:"ph"}),
+      h("div",{},h("div",{class:"row"},h("b",{},name(t.personId,t.id)),t.visits>1?h("span",{class:"chip"},`Returned · visit ${t.visits}`):null,h("span",{class:"chip "+(t.ended?"":"pass")},t.ended?"Ended":"In view")),
+        h("div",{class:"meta"},`${t.personId?t.id+" · ":""}${t.frames} frame${t.frames===1?"":"s"} · ${((t.last-t.started)/1000).toFixed(1)} s · best shot ${pct(Math.max(0,t.best))}`),
+        ...measureText(t.latest||{}).map(([k,v])=>h("div",{class:"kv"},h("span",{},k),h("b",{},v)))))):[h("p",{class:"empty-note"},"Tracks appear here with their best shot as faces enter the camera.")]))}
+  function onEvent(e){if(e.type==="trackEnded"&&tracks[e.trackId]){tracks[e.trackId].ended=true;delete trackPerson[e.trackId];drawTracks()}}
+  async function confirmPerson(face,frame,raw){if(!reid||!readyShot(face)||trackPerson[face.trackId]||confirming.has(face.trackId))return;
+    confirming.add(face.trackId);const crop=thumb(frame,240,raw).split(",")[1];
+    try{let best=null,score=-1;for(const p of Object.values(people)){if(!p.crop)continue;
+        const r=await call("compareFaces",{input:{probe:{subject:{image:{base64:crop}}},reference:{subject:{image:{base64:p.crop}}}},options:{faceSelection:"largest"}});
+        const s=scoreOf(r.result.similarityScore);if(s>score){score=s;best=p}}
+      let person=best&&score>=Number(settings.reidentifyThreshold)?best:null;
+      if(person)person.visits+=1;
+      else{const id="person-"+(++personSeq);person=people[id]={id,visits:1,track:face.trackId,last:Date.now(),score:-1,crop}}
+      trackPerson[face.trackId]=person.id;person.track=face.trackId;person.last=Date.now();
+      const q=shotOf(face);if(!person.thumb||q>person.score){person.score=q;person.crop=crop;person.thumb="data:image/jpeg;base64,"+crop}
+      const track=tracks[face.trackId];if(track){track.personId=person.id;track.visits=person.visits;if(q>track.best){track.best=q;track.thumb=person.thumb}}
+      drawTracks()}
+    catch(e){info.textContent=e.message}finally{confirming.delete(face.trackId)}}
+  async function start(source){if(running)return;
+    try{if(source==="camera"){stream=await startCamera(video);mirror=true}else{mirror=false}
+      box.classList.toggle("mirror",mirror);idle.hidden=true;chips.hidden=false;
+      const fields=["faces.boundingBox","faces.quality.bestShot",...attributes.map(field)];
+      const r=await call("startSession",{input:{kind:"capture",eventFields:fields,trackMaxMissedFrames:Number(settings.maxMissed),reidentify:reid,reidentifyThreshold:Number(settings.reidentifyThreshold)}});
+      session=r.result.sessionId;seq=0;cursor=0;people={};tracks={};trackPerson={};confirming=new Set();personSeq=0;fps=0;last=0;startedOnce=true;drawTracks();drawMeasures();running=true;startBtn.hidden=true;fileBtn.hidden=true;pasteBtn.hidden=true;stopBtn.hidden=false;startBtn.textContent="Track again";
+      loop()}
+    catch(e){stopStream(stream);stream=null;idle.hidden=false;chips.hidden=true;toast(e.message)}}
+  async function loop(){const gap=1000/Math.max(1,Number(settings.fps)||12);
+    while(running){const t0=performance.now();const frame=grab(video,640,false);if(!frame){await new Promise(r=>setTimeout(r,100));continue}
+      try{const r=await call("submitFrame",{input:{sessionId:session,frame:{frameSequence:++seq,timestampMs:Math.round(performance.now()),image:{base64:frame.base64}}}});
+        const now=performance.now(),rate=1000/Math.max(1,now-(last||now-80));fps=fps?fps*0.85+rate*0.15:rate;last=now;
+        draw(r.result.faces||[],frame);const ev=await call("readSessionEvents",{input:{sessionId:session,afterEventSequence:cursor}});cursor=ev.result.nextEventSequence??cursor;(ev.result.events||[]).forEach(onEvent)}
+      catch(e){info.textContent=e.message;if(e.code==="license"){stop();return}}
+      const wait=gap-(performance.now()-t0);if(wait>0)await new Promise(r=>setTimeout(r,wait))}}
+  function draw(faces,frame){const w=box.clientWidth,hgt=box.clientHeight;if(!w)return;overlay.width=w;overlay.height=hgt;const g=overlay.getContext("2d");g.clearRect(0,0,w,hgt);
+    const fs=Math.max(12,w/40),min=bestShotMin(),seen=new Set();
+    faces.forEach(f=>{const raw=boxOf(f);if(!raw)return;const b=mapPreviewBox(raw,frame,video,box,mirror);const q=shotOf(f),graded=Number.isFinite(q),ok=graded&&q>=min;
+      const pid=trackPerson[f.trackId]||(!reid?f.personId:null);const c=graded?(ok?"#0E9F6E":"#F06B2C"):color(pid||f.trackId);g.lineWidth=Math.max(2,w/260);g.strokeStyle=c;roundRect(g,b.x,b.y,b.width,b.height,8);g.stroke();
+      const knownTrack=tracks[f.trackId];
+      if(!ok&&!knownTrack){tag(g,graded?`${pct(q)} · Retake`:"Retake",b.x,b.y,c,fs);return}
+      const track=knownTrack||(tracks[f.trackId]={id:f.trackId,personId:pid,visits:1,frames:0,best:-1,started:Date.now(),last:Date.now(),ended:false,latest:f});
+      track.frames+=1;track.last=Date.now();track.ended=false;track.latest=f;track.personId=pid||track.personId;track.visits=people[track.personId]?.visits||track.visits;seen.add(f.trackId);
+      if(ok&&q>track.best){track.best=q;track.thumb=thumb(frame,160,raw)}
+      const who=name(pid,f.trackId)+(track.visits>1?" · back":"");
+      tag(g,`${who} · ${pct(q)} · ${ok?"Ready":"Retake"}`,b.x,b.y,c,fs);
+      if(reid)confirmPerson(f,frame,raw)});
+    Object.values(tracks).forEach(t=>{if(!seen.has(t.id))t.ended=true});
+    const accepted=faces.filter(readyShot).length,peopleCount=new Set(Object.values(tracks).map(t=>t.personId).filter(Boolean)).size;
+    chips.replaceChildren(h("span",{},`${Math.round(fps)} fps`),h("span",{},`${accepted} ready`),h("span",{},`${Object.keys(tracks).length} track${Object.keys(tracks).length===1?"":"s"}`),peopleCount?h("span",{},peopleCount===1?"1 person":`${peopleCount} people`):null);
+    drawTracks()}
+  async function stop(){running=false;stopBtn.hidden=true;startBtn.hidden=false;fileBtn.hidden=false;pasteBtn.hidden=false;chips.hidden=true;drawMeasures();
+    if(session){try{await call("finishSession",{input:{sessionId:session}});const ev=await call("readSessionEvents",{input:{sessionId:session,afterEventSequence:cursor}});(ev.result.events||[]).forEach(onEvent)}catch{}}
+    session=null;stopStream(stream);stream=null;video.pause();video.removeAttribute("src");video.srcObject=null;video.load();idle.hidden=false;overlay.getContext("2d").clearRect(0,0,overlay.width,overlay.height);Object.values(tracks).forEach(t=>t.ended=true);drawTracks()}
+  const openVideo=async f=>{if(!f)return;if(running)await stop();video.srcObject=null;video.src=URL.createObjectURL(f);video.loop=true;await video.play().catch(()=>{});start("video")};
+  file.onchange=async()=>{const f=file.files[0];file.value="";await openVideo(f)};
+  box.ondragover=e=>{e.preventDefault();box.classList.add("drag")};box.ondragleave=()=>box.classList.remove("drag");
+  box.ondrop=async e=>{e.preventDefault();box.classList.remove("drag");const f=fileFromDrop(e);if(f&&isVideo(f))await openVideo(f);else toast("Drop a video to track it.")};
+  const startBtn=h("button",{class:"btn primary grow",onclick:()=>start("camera")},svg("camera",18),"Start tracking"),fileBtn=h("button",{class:"btn soft grow",onclick:()=>file.click()},svg("video",18),"Open video"),
+    pasteBtn=h("button",{class:"btn soft grow paste",onclick:async()=>{try{const f=await clipboardFile();if(isVideo(f))await openVideo(f);else toast("Paste a video to track it.")}catch(e){toast(e.message)}}},"Paste video"),
+    stopBtn=h("button",{class:"btn danger grow",hidden:true,onclick:stop},"Stop");
+  fileBtn.classList.add("desk-only");pasteBtn.classList.add("desk-only");
+  this.onHide=()=>{if(running)stop()};
+  drawMeasures();drawTracks();
+  return layout([card("Live",box,h("div",{class:"row",style:"margin-top:12px"},file,startBtn,fileBtn,pasteBtn,stopBtn),h("p",{class:"faint"},"Drop or paste a video here. Faces below the best-shot threshold stay marked Retake and are not accepted as tracks."),info),
+    card("Measurements",h("p",{class:"muted"},"Each track always gets its box and best-shot score. Add the measurements to run on every frame; each adds its own network."),measureBox,h("p",{class:"faint"},"Stop tracking to change the measurements."))],
+    [card("Tracks",tracksBox)]);
+}};
+views.quality={title:"Quality",sub:"Grade every face for enrollment: best shot, blur, exposure, eyes, occlusion, and pose.",group:"Analyze",needs:()=>has("assessFaceQuality"),render(){
+  const note=filterNote("quality"),out=result("Choose a photo, then grade it.");let run;const stage=Stage("Every face in the photo is graded.",()=>run.disabled=false);
+  run=primary("Assess quality",()=>busy(run,out,async()=>{const fields=qualityFields();if(!fields.length)throw Error("No quality measure is selected. Choose measures in Settings.");
+    const[r,ms]=await timed(()=>call("assessFaceQuality",{input:{media:{image:{base64:stage.photo.base64}}},options:{...faceOptions(),...qualityOptions()},fields}));
+    const min=bestShotMin(),faces=r.result.faces||[],graded=f=>Number.isFinite(f.quality?.bestShot),ready=f=>graded(f)&&f.quality.bestShot>=min,tint=(f,i)=>graded(f)?(ready(f)?"#0E9F6E":"#F06B2C"):COLORS[i%COLORS.length];
+    stage.draw(faces.map((f,i)=>({box:boxOf(f),label:graded(f)?`${f.faceId} · ${pct(f.quality.bestShot)}`:f.faceId,color:tint(f,i)})));
+    out.replaceChildren(verdict(faces.length?"pass":"warn",faces.length?`${faces.length} face${faces.length>1?"s":""} graded`:"No face detected",`${ms} ms${faces.some(graded)?` · ${pct(min)} or more is enrollment ready`:""}`),
+      ...faces.map((f,i)=>{const q=f.quality||{},pose=f.headPose||q.angles;return h("div",{class:"face"},h("h3",{},h("span",{class:"dot",style:`background:${tint(f,i)}`}),f.faceId,graded(f)?h("span",{class:"chip "+(ready(f)?"pass":"warn")},ready(f)?"Enrollment ready":"Retake"):null),
+        stats([graded(f)&&["Best shot",pct(q.bestShot)],"blurriness"in q&&["Blur",pct(q.blurriness)],"blur"in q&&["Blur",fix(q.blur)],"overexposure"in q&&["Overexposed",pct(q.overexposure)],"underexposure"in q&&["Underexposed",pct(q.underexposure)],
+          "brightness"in q&&["Brightness",fix(q.brightness)],"noise"in q&&["Noise",fix(q.noise)],q.eyesClosed&&["Eyes closed",`L ${pct(q.eyesClosed.left)} · R ${pct(q.eyesClosed.right)}`],q.occludedZones&&["Occluded zones",String(q.occludedZones.length)],pose&&["Yaw / pitch",`${fix(pose.yaw,1)}° / ${fix(pose.pitch,1)}°`]]),graded(f)?bar(q.bestShot):null)}),json(r))}),"quality");
+  run.disabled=true;
+  return layout([card("Photo",note,stage.block),run],[card("Result",out)]);
+},onShow(){this.node?.querySelector("p.faint")?.refresh?.()}};
+views.attributes={title:"Attributes & Age",sub:"Age, gender, expression, glasses, facial hair, headwear, and more for every face.",group:"Analyze",needs:()=>has("getFaceAttributes")||has("estimateAge"),render(){
+  const selectable=has("getFaceAttributes"),note=selectable?filterNote("attributes"):null,out=result("Choose a photo, then analyze it.");let run;
+  const stage=Stage("Every face in the photo is analyzed.",()=>run.disabled=false);
+  run=primary("Analyze faces",()=>busy(run,out,async()=>{await requireBestShot(stage.photo);const image={base64:stage.photo.base64},fields=["faces.boundingBox",...attributeFields()];
+    if(selectable&&fields.length===1)throw Error("No attribute is selected. Choose attributes in Settings.");
+    const[r,ms]=await timed(()=>selectable?call(has("analyzeFaces")?"analyzeFaces":"getFaceAttributes",{input:{media:{image}},options:{...faceOptions(),...attributeOptions()},fields})
+      :call("estimateAge",{input:{media:{image}},options:faceOptions()}));
+    const faces=r.result.faces||[];const age=f=>f.estimatedAgeYears??f.attributes?.age??f.attributes?.demographics?.age??(faces.length===1?r.result.estimatedAgeYears:undefined);
+    stage.draw(faces.map(f=>({box:boxOf(f),label:`${f.faceId}${Number.isFinite(age(f))?" · "+Math.round(age(f))+" y":""}`})));
+    out.replaceChildren(verdict(faces.length?"pass":"warn",faces.length?`${faces.length} face${faces.length>1?"s":""} analyzed`:"No face detected",`${ms} ms`),
+      ...faces.map((f,i)=>{const a={...(f.attributes||{})};if(a.demographics){Object.assign(a,{gender:a.gender??a.demographics.gender,ethnicity:a.ethnicity??a.demographics.ethnicity});delete a.demographics}delete a.age;
+        return h("div",{class:"face"},h("h3",{},h("span",{class:"dot",style:`background:${COLORS[i%COLORS.length]}`}),f.faceId),stats([Number.isFinite(age(f))&&["Age",fix(age(f),1)+" years"],...Object.entries(a).map(([k,v])=>[readable(k),valueText(v)])]))}),json(r))}),"attributes");
+  run.disabled=true;
+  return layout([card("Photo",note,stage.block),run],[card("Result",out)]);
+},onShow(){this.node?.querySelector("p.faint")?.refresh?.()}};
+views.age={title:"Age Verification",sub:"Estimate the age of the largest face and compare it with the minimum age.",group:"Analyze",needs:()=>has("estimateAge"),render(){
+  const out=result("Choose a photo, then verify the age.");let run;const stage=Stage("One clear, frontal face.",()=>run.disabled=false);
+  run=primary("Verify age",()=>busy(run,out,async()=>{const minimum=Number(settings.minimumAge)||18;await requireBestShot(stage.photo);
+    const[r,ms]=await timed(()=>call("estimateAge",{input:{media:{image:{base64:stage.photo.base64}}},options:faceOptions()}));
+    const faces=r.result.faces||[],age=f=>f.estimatedAgeYears??f.attributes?.age??f.attributes?.demographics?.age??(faces.length===1?r.result.estimatedAgeYears:undefined);
+    const largest=faces.slice().sort((a,b)=>(boxOf(b)?.width||0)*(boxOf(b)?.height||0)-(boxOf(a)?.width||0)*(boxOf(a)?.height||0))[0];
+    const years=largest?age(largest):r.result.estimatedAgeYears;
+    stage.draw(faces.map(f=>({box:boxOf(f),label:`${f.faceId}${Number.isFinite(age(f))?" · "+Math.round(age(f))+" y":""}`})));
+    if(!Number.isFinite(years)){out.replaceChildren(verdict("warn",faces.length?"Age not estimated":"No face detected","Use one clear, frontal face."),json(r));return}
+    const pass=years>=minimum;
+    out.replaceChildren(verdict(pass?"pass":"fail",pass?"Age check passed":"Age check failed",`Estimated ${fix(years,1)} years · minimum ${minimum} · ${ms} ms`,String(Math.round(years))),
+      h("p",{class:"muted"},"This is an age estimate from the face, not a check of an identity document."),json(r))}),"age");
+  run.disabled=true;
+  return layout([card("Photo",stage.block),run],[card("Result",out)]);
+}};
+views.verify={title:"1:1 Verification",sub:"Is it the same person? Every probe face is compared with every reference face.",group:"Recognize",needs:()=>has("verifyFace")||has("compareFaces"),render(){
+  const ready=()=>run.disabled=!(a.photo&&b.photo);const a=Stage("A selfie or live capture.",ready),b=Stage("An ID portrait or enrolled photo.",ready);
+  const out=result("Choose both photos. The best pair decides the result.");
+  const run=primary("Verify",()=>busy(run,out,async()=>{const op=has("verifyFace")?"verifyFace":"compareFaces",threshold=Number(settings.threshold);
+    await requireBestShot(a.photo,"The probe");await requireBestShot(b.photo,"The reference");
+    const[r,ms]=await timed(()=>call(op,{input:{probe:{subject:{image:{base64:a.photo.base64}}},reference:{subject:{image:{base64:b.photo.base64}}}},options:{...faceOptions(),...(op==="verifyFace"?{policy:"verify.selfie.v1",threshold}:{})}}));
+    const res=r.result,score=scoreOf(res.similarityScore),pass=res.decision?res.decision.verdict==="pass":score>=threshold,pairs=res.pairs||[];
+    const mark=(faces,best)=>(faces||[]).map(f=>({box:boxOf(f),label:f.faceId,color:f.faceId===best?(pass?"#0E9F6E":"#E5484D"):"#8592AA"}));
+    a.draw(mark(res.faces?.probe,res.probeFaceId));b.draw(mark(res.faces?.reference,res.referenceFaceId));
+    out.replaceChildren(verdict(pass?"pass":"fail",pass?"Same person":"Different people",`Best pair ${res.probeFaceId||"f1"} ↔ ${res.referenceFaceId||"f1"} · threshold ${fix(res.decision?.threshold??threshold,2)} · ${ms} ms`,pct(score)),bar(score),
+      pairs.length>1?h("table",{},h("thead",{},h("tr",{},h("th",{},"Probe"),h("th",{},"Reference"),h("th",{},"Similarity"),h("th",{},"Result"))),h("tbody",{},pairs.map(p=>{const s=scoreOf(p.similarityScore),ok=p.verdict?p.verdict==="pass":s>=threshold;return h("tr",{},h("td",{},p.probeFaceId),h("td",{},p.referenceFaceId),h("td",{},pct(s)),h("td",{},h("span",{class:"chip "+(ok?"pass":"off")},ok?"Match":"No match")))}))):"",json(r))}),"verify");
+  run.disabled=true;
+  return layout([h("div",{class:"grid even"},card("Probe",a.block),card("Reference",b.block)),run],[card("Result",out)]);
+}};
+
+/* Galleries: the server or browser engine keeps one when it offers gallery operations; otherwise templates are kept here. */
+const serverGallery={
+  async ensure(){const galleryId=settings.galleryId;try{return(await call("getGalleryStatus",{input:{galleryId}})).result}catch(e){if(e.code!=="not_found")throw e;await call("createGallery",{input:{galleryId}});return(await call("getGalleryStatus",{input:{galleryId}})).result}},
+  async list(){await this.ensure();const r=await call("listEnrollments",{input:{galleryId:settings.galleryId,limit:500}});const thumbs=store.get("thumbs",{}),names=store.get("names",{});
+    return(r.result.items||[]).map(it=>({id:it.templateId,name:names[it.templateId]||it.subjectId,thumb:thumbs[it.templateId]}))},
+  async enroll(name,photo){await requireBestShot(photo);await this.ensure();const subjectId=name.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"person-"+Date.now();
+    const r=await call("enrollFace",{input:{galleryId:settings.galleryId,subjectId,source:{subject:{image:{base64:photo.base64}}}},idempotencyKey:"enroll-"+Date.now()});
+    const thumbs=store.get("thumbs",{}),names=store.get("names",{});thumbs[r.result.templateId]=thumb(photo,200);names[r.result.templateId]=name;store.set("thumbs",thumbs);store.set("names",names);return r},
+  async remove(id){await call("removeEnrollment",{input:{galleryId:settings.galleryId,templateId:id}})},
+  async clear(){await call("deleteGallery",{input:{galleryId:settings.galleryId,confirmId:settings.galleryId}});store.set("thumbs",{});store.set("names",{})},
+  async identify(photo){await requireBestShot(photo);const op=has("identifyFace")?"identifyFace":"searchFaces",threshold=Number(settings.threshold),names=store.get("names",{}),thumbs=store.get("thumbs",{});
+    const r=await call(op,{input:{probe:{subject:{image:{base64:photo.base64}}},galleryId:settings.galleryId},options:{topK:5,rankBy:"similarity",policy:"verify.selfie.v1",threshold,...faceOptions()}});
+    return{raw:r,faces:(r.result.faces||[]).map(f=>({faceId:f.faceId,box:boxOf(f),candidates:(f.candidates||[]).map(c=>({name:names[c.templateId]||c.subjectId,thumb:thumbs[c.templateId],score:scoreOf(c.similarityScore)}))}))}}};
+const localGallery={
+  all(){return store.get("localGallery",[])},save(list){store.set("localGallery",list)},
+  async template(photo){const r=await call("extractFaceTemplate",{input:{subject:{image:{base64:photo.base64}}},options:{role:"enrollment",purpose:"identity.gallery",faceSelection:"largest"}});
+    const v=r.result.template?.values||r.result.values||[];if(!v.length)throw Error("The SDK returned no template.");return v},
+  async list(){return this.all().map(p=>({id:p.id,name:p.name,thumb:p.crop?"data:image/jpeg;base64,"+p.crop:null}))},
+  async enroll(name,photo){const det=await call("detectFaces",{input:{media:{image:{base64:photo.base64}}},options:{maxFaces:1,faceSelection:"largest"}});const f=(det.result.faces||[])[0];
+    if(!f)throw Object.assign(Error("No face was found in the photo."),{code:"no_face"});
+    if(has("assessFaceQuality")){const q=await call("assessFaceQuality",{input:{media:{image:{base64:photo.base64}}},options:{faceSelection:"largest"},fields:["faces.quality.bestShot"]});
+      const score=scoreOf((q.result.faces||[])[0]?.quality?.bestShot);if(Number.isFinite(score)&&score<bestShotMin())throw Error(`Best shot ${pct(score)} is below the ${pct(bestShotMin())} threshold.`);}
+    const crop=thumb(photo,320,boxOf(f)).split(",")[1];const values=await this.template({base64:crop});
+    const list=this.all();list.push({id:"p"+Date.now(),name,template:values,crop});this.save(list)},
+  async remove(id){this.save(this.all().filter(p=>p.id!==id))},async clear(){this.save([])},
+  async identify(photo){await requireBestShot(photo);const list=this.all(),threshold=Number(settings.threshold);const det=await call("detectFaces",{input:{media:{image:{base64:photo.base64}}},options:faceOptions()});const faces=[];
+    for(const f of det.result.faces||[]){const b=boxOf(f),crop=thumb(photo,320,b).split(",")[1];let probe;try{probe=await this.template({base64:crop})}catch{continue}
+      const cos=(a,c)=>{let d=0,na=0,nb=0;for(let i=0;i<a.length;i++){d+=a[i]*c[i];na+=a[i]*a[i];nb+=c[i]*c[i]}return d/Math.sqrt(na*nb||1)};
+      const ranked=list.map(p=>({p,c:cos(probe,p.template)})).sort((x,y)=>y.c-x.c).slice(0,5);const candidates=[];
+      for(const{p}of ranked){const r=await call("compareFaces",{input:{probe:{subject:{image:{base64:crop}}},reference:{subject:{image:{base64:p.crop}}}},options:{faceSelection:"largest"}});
+        candidates.push({name:p.name,thumb:"data:image/jpeg;base64,"+p.crop,score:scoreOf(r.result.similarityScore)})}
+      candidates.sort((x,y)=>y.score-x.score);faces.push({faceId:f.faceId,box:b,candidates})}
+    return{raw:det,faces}}};
+const gallery=()=>has("enrollFace")&&(has("identifyFace")||has("searchFaces"))?serverGallery:localGallery;
+views.identity={title:"1:N Identity",sub:"Enroll people, then identify everyone in a photo against the gallery.",group:"Recognize",
+  needs:()=>(has("enrollFace")&&(has("identifyFace")||has("searchFaces")))||(has("extractFaceTemplate")&&has("compareFaces")),render(){
+  const out=result("Enroll people, then choose a photo to identify.");let run,enroll;
+  const probe=Stage("Every face is searched in the gallery.",()=>run.disabled=false),photo=Stage("A clear, frontal photo of one person.",()=>enroll.disabled=false);
+  const name=h("input",{type:"text",placeholder:"Full name or ID",autocomplete:"off"}),list=h("div",{class:"people"}),status=h("p",{class:"faint"},"Loading the gallery…"),msg=h("div");
+  async function refresh(){try{const people=await gallery().list();status.textContent=`${people.length} enrolled · gallery ${gallery()===serverGallery?settings.galleryId:"on this device"}`;
+      list.replaceChildren(...(people.length?people.map(p=>h("div",{class:"person"},p.thumb?h("img",{src:p.thumb,alt:""}):h("div",{class:"ph"}),h("b",{},p.name),
+        h("button",{class:"x",title:"Remove",onclick:async()=>{try{await gallery().remove(p.id);refresh()}catch(e){msg.replaceChildren(errorBox(e))}}},"×"))):[h("p",{class:"empty-note"},"No one is enrolled yet.")]))}
+    catch(e){status.textContent="";msg.replaceChildren(errorBox(e))}}
+  enroll=primary("Enroll person",()=>busy(enroll,msg,async()=>{const display=name.value.trim();if(!display)throw Error("Enter a name or ID first.");
+    await gallery().enroll(display,photo.photo);msg.replaceChildren(verdict("pass",`${display} enrolled`,"Added to the gallery."));name.value="";photo.clear();enroll.disabled=true;refresh()}),"person");
+  run=primary("Identify",()=>busy(run,out,async()=>{const threshold=Number(settings.threshold);const{raw,faces}=await gallery().identify(probe.photo);
+    probe.draw(faces.map(f=>{const c=f.candidates[0],ok=c&&c.score>=threshold;return{box:f.box,label:ok?`${c.name} · ${pct(c.score)}`:"Unknown",color:ok?"#0E9F6E":"#E5484D"}}));
+    const known=faces.filter(f=>f.candidates[0]?.score>=threshold).length;
+    out.replaceChildren(verdict(known?"pass":"fail",known?`${known} of ${faces.length} face${faces.length>1?"s":""} identified`:"No enrolled person found",`Threshold ${fix(threshold,2)}`),
+      ...faces.map(f=>h("div",{class:"face"},h("h3",{},f.faceId),h("table",{},h("tbody",{},f.candidates.map(c=>h("tr",{},h("td",{},c.name),h("td",{},pct(c.score)),h("td",{},c.score>=threshold?h("span",{class:"chip pass"},"Match"):""))))))),json(raw))}),"identity");
+  run.disabled=enroll.disabled=true;
+  const clear=h("button",{class:"btn danger sm",onclick:async()=>{if(!confirm("Remove everyone from the gallery?"))return;try{await gallery().clear();refresh()}catch(e){msg.replaceChildren(errorBox(e))}}},"Clear gallery");
+  setTimeout(refresh);
+  return layout([card("Identify",probe.block),run,card("Result",out)],[card("Enroll",photo.block,h("label",{class:"field"},"Person"),name,h("div",{style:"margin-top:12px"},enroll),msg),
+    h("div",{class:"card"},h("div",{class:"card-head"},h("h2",{},"Gallery"),h("span",{class:"sp"},clear)),status,list)]);
+}};
+views.liveness={title:"Liveness",sub:"Detect printed photos, screens, masks, and deepfakes from a selfie.",group:"Liveness",needs:()=>has("detectPresentationAttack")||has("detectDeepfake")||has("assessLiveness"),render(){
+  const out=result("Choose a selfie, then check it.");let run;const stage=Stage("Every face is checked; the largest decides.",()=>run.disabled=false);
+  run=primary("Check liveness",()=>busy(run,out,async()=>{await requireBestShot(stage.photo,"This selfie");const image={base64:stage.photo.base64},limit=Number(settings.liveness),parts=[];let faces=[];const raw={};
+    if(has("detectPresentationAttack")){const r=await call("detectPresentationAttack",{input:{media:{image}},options:{policy:"liveness.passive.v1",...faceOptions()}});raw.presentationAttack=r;
+      faces=(r.result.faces||[]).map(f=>({...f,live:scoreOf(f.score)}));const s=scoreOf(r.result.score);const pass=r.result.decision?r.result.decision.verdict==="pass":s>=limit;
+      parts.push(verdict(pass?"pass":"fail",pass?"Live person":"Presentation attack suspected",`Largest face ${r.result.faceId||"f1"} · threshold ${fix(limit,2)}`,pct(s)),bar(s))}
+    if(has("detectDeepfake")){const source=stage.photo.name==="camera"?"camera":"upload";const r=await call("detectDeepfake",{input:{media:{image}},options:{policy:"deepfake.v1",captureSource:source}});raw.deepfake=r;const s=scoreOf(r.result.score),pass=r.result.decision?r.result.decision.verdict==="pass":s<=.5;
+      parts.push(verdict(pass?"pass":"fail",pass?"No deepfake detected":"Deepfake suspected","Deepfake score",pct(s)))}
+    stage.draw(faces.map(f=>{const ok=f.decision?f.decision.verdict==="pass":f.live>=limit;return{box:boxOf(f),label:`${f.faceId} · ${ok?"Live":"Spoof"} ${pct(f.live)}`,color:ok?"#0E9F6E":"#E5484D"}}));
+    if(faces.length>1)parts.push(h("table",{},h("thead",{},h("tr",{},h("th",{},"Face"),h("th",{},"Live score"),h("th",{},"Result"))),h("tbody",{},faces.map(f=>{const ok=f.decision?f.decision.verdict==="pass":f.live>=limit;return h("tr",{},h("td",{},f.faceId),h("td",{},pct(f.live)),h("td",{},h("span",{class:"chip "+(ok?"pass":"fail")},ok?"Live":"Spoof")))}))));
+    out.replaceChildren(...parts,json(raw))}),"liveness");
+  run.disabled=true;
+  const left=[card("Selfie",stage.block),run];
+  if(has("assessLiveness")){const frames=h("p",{class:"muted"},"Drop a short video, paste one, or choose five consecutive frames.");let five=null,armed=false;
+    const input=h("input",{type:"file",accept:"image/*,video/*",multiple:true,hidden:true});
+    const zone=h("div",{class:"dropzone",tabindex:"0"},h("b",{},"Drop or paste a video"),h("small",{},"Five frames are taken from the clip."));
+    const go=h("button",{class:"btn soft block",onclick:()=>busy(go,out,async()=>{await requireBestShot(five[0],"The first frame");const r=await call("assessLiveness",{input:{media:{frames:five.map((p,i)=>({frameSequence:i+1,image:{base64:p.base64}}))}}});const s=scoreOf(r.result.score),pass=r.result.decision?.verdict==="pass";
+      out.replaceChildren(verdict(pass?"pass":"fail",pass?"Live person":"Presentation attack suspected","Temporal liveness from five frames",pct(s)),json(r))})},"Check five frames");go.disabled=true;
+    const use=async files=>{try{five=await framesFromFiles(files);stage.set(five[0]);go.disabled=false;frames.textContent=files.length===1&&isVideo(files[0])?"Five frames taken from the video.":"Five frames selected.";zone.replaceChildren(h("b",{},"Frames ready"),h("small",{},"Drop another video to replace them."))}catch(e){toast(e.message)}};
+    input.onchange=async()=>{const files=[...input.files];input.value="";await use(files)};
+    zone.ondragover=e=>{e.preventDefault();zone.classList.add("drag")};zone.ondragleave=()=>zone.classList.remove("drag");
+    zone.ondrop=async e=>{e.preventDefault();zone.classList.remove("drag");await use([...(e.dataTransfer.files||[])])};
+    zone.onpointerenter=()=>{armed=true};zone.onpointerleave=()=>{armed=false};zone.onclick=()=>input.click();
+    zone.onpaste=e=>{const files=[...(e.clipboardData?.files||[])];if(files.length){e.preventDefault();use(files)}else{const file=fileFromPaste(e);if(file){e.preventDefault();use([file])}}};
+    addEventListener("paste",e=>{if(!armed)return;const files=[...(e.clipboardData?.files||[])];const file=files[0]||fileFromPaste(e);if(!file)return;e.preventDefault();use(files.length?files:[file])});
+    left.push(card("Video frames",frames,zone,h("div",{class:"row"},input,h("button",{class:"btn soft grow",onclick:()=>input.click()},"Choose video or 5 frames"),
+      h("button",{class:"btn soft grow paste",onclick:async()=>{try{await use([await clipboardFile()])}catch(e){toast(e.message)}}},"Paste"),go)))}
+  return layout(left,[card("Result",out)]);
+}};
+views.active={title:"Active Liveness",sub:"Random head-movement and expression challenges, with a passive check on every key frame.",group:"Liveness",
+  needs:()=>has("startLivenessChallenge")||(has("estimateHeadPose")&&has("detectPresentationAttack")),render(){
+  if(has("startLivenessChallenge")){const root=h("div",{},h("p",{class:"muted"},"Loading the camera challenge…"));
+    const start=()=>window.IxActive?window.IxActive.mount(root,{call,settings,verdict,pct,bar,json}):root.replaceChildren(h("p",{class:"error"},"The camera challenge could not load."));
+    const load=src=>new Promise(done=>{const s=document.createElement("script");s.src=src;s.onload=s.onerror=done;document.body.append(s)});
+    if(window.IxActive)setTimeout(start);else load("/liveness-client.js").then(()=>load("/active.js")).then(start);
+    return h("div",{class:"card"},root)}
+  return localActive();
+}};
+/* Active liveness on this device: oval guide, randomized challenges, then a passive check of the key frames. */
+function localActive(){
+  const files=(config.modelFiles||[]).join(" "),eyes=has("getFaceAttributes")&&attrAllowed("eyesOpen")&&/eyes-m1|attributes-s1[01]|quality-s5/.test(files),smile=has("getFaceAttributes")&&attrAllowed("smile")&&/attributes-m3|attributes-s7/.test(files),mouth=has("getFaceLandmarks")&&/landmarks-m1/.test(files);
+  const kinds=["turn","look","circle",...(eyes?["blink"]:[]),...(smile?["smile"]:[]),...(mouth?["mouth"]:[])];
+  const NAMES={"turn-left":"Turn left","turn-right":"Turn right","look-up":"Look up","look-down":"Look down","circle-clockwise":"Head circle","circle-counterclockwise":"Head circle",blink:"Blink",smile:"Smile",mouth:"Open mouth"};
+  const PROMPTS={"turn-left":"Slowly turn your head to the left","turn-right":"Slowly turn your head to the right","look-up":"Slowly look up","look-down":"Slowly look down","circle-clockwise":"Slowly move your head in a circle","circle-counterclockwise":"Slowly move your head in a circle",blink:"Blink your eyes",smile:"Smile",mouth:"Open your mouth"};
+  const video=h("video",{playsinline:true,muted:true,poster:"data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"}),overlay=h("canvas",{class:"overlay"}),prompt=h("div",{class:"prompt",hidden:true}),
+    idle=h("div",{class:"idle"},h("div",{},svg("active",40,1.6),h("b",{},"Liveness check"),h("small",{},"Fit your face in the oval, follow the random instructions, and get your result.")));
+  const box=h("div",{class:"video mirror oval-stage"},video,overlay,idle,prompt),steps=h("ol",{class:"steps"}),out=h("div");
+  let stream=null,running=false,progress=0,guide=null,guideTick=0;
+  const say=(text,kind="")=>{prompt.hidden=false;prompt.className="prompt "+kind;prompt.textContent=text};
+  function paint(list,index,failed){steps.replaceChildren(...["Fit your face in the oval",...list.map(c=>NAMES[c]),"Passive check"].map((t,i)=>h("li",{class:i<index?"done":i===index?(failed?"fail":"now"):""},h("span",{},i<index?"✓":String(i+1)),t)))}
+  function drawOval(){const w=box.clientWidth,hgt=box.clientHeight;if(!w)return;overlay.width=w;overlay.height=hgt;const g=overlay.getContext("2d");g.clearRect(0,0,w,hgt);
+    const{width,height,cx,cy}=faceOval(w,hgt);
+    g.fillStyle="rgba(6,20,58,.62)";g.beginPath();g.rect(0,0,w,hgt);g.ellipse(cx,cy,width/2,height/2,0,0,Math.PI*2);g.fill("evenodd");
+    g.strokeStyle="rgba(255,255,255,.35)";g.lineWidth=4;g.beginPath();g.ellipse(cx,cy,width/2,height/2,0,0,Math.PI*2);g.stroke();
+    if(progress>0){g.strokeStyle="#38bdf8";g.lineWidth=6;g.lineCap="round";g.beginPath();g.ellipse(cx,cy,width/2,height/2,0,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,progress));g.stroke()}
+    drawTurnGuide(g,w,hgt,guide,progress)}
+  function animateGuide(){if(!running||!guide)return;drawOval();guideTick=requestAnimationFrame(animateGuide)}
+  function plan(){const actions=Math.max(1,Math.min(6,Number(settings.actions)||3)),drawn=[],move=kinds.filter(k=>k==="turn"||k==="look"||k==="circle"),expr=kinds.filter(k=>k==="blink"||k==="smile"||k==="mouth");
+    if(actions>=2&&move.length&&expr.length){drawn.push(move[Math.floor(Math.random()*move.length)],expr[Math.floor(Math.random()*expr.length)])}
+    while(drawn.length<actions){const options=kinds.filter(k=>!drawn.includes(k));drawn.push((options.length?options:kinds)[Math.floor(Math.random()*(options.length?options.length:kinds.length))])}
+    for(let i=drawn.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[drawn[i],drawn[j]]=[drawn[j],drawn[i]]}
+    let left=Math.random()<.5,up=Math.random()<.5;return drawn.map(k=>{if(k==="turn"){const id=left?"turn-left":"turn-right";left=!left;return id}if(k==="look"){const id=up?"look-up":"look-down";up=!up;return id}if(k==="circle")return Math.random()<.5?"circle-clockwise":"circle-counterclockwise";return k})}
+  async function read(frame,needs){const image={base64:frame.base64},o={maxFaces:2};
+    let pose;try{pose=await call("estimateHeadPose",{input:{media:{image}},options:o,fields:["faces.boundingBox","faces.headPose"]})}catch(e){if(e.code==="no_face"||/no face/i.test(e.message))return{count:0};throw e}const faces=pose.result.faces||[];
+    if(faces.length!==1)return{count:faces.length,w:frame.image.width,h:frame.image.height};const f=faces[0],out={count:1,box:boxOf(f),yaw:f.headPose?.yaw,pitch:f.headPose?.pitch,w:frame.image.width,h:frame.image.height};
+    if(needs==="blink"||needs==="smile"){const r=await call("getFaceAttributes",{input:{media:{image}},options:{...o,faceSelection:"largest"},fields:["faces.boundingBox",needs==="blink"?"faces.attributes.eyesOpen":"faces.attributes.smile"]});
+      const a=(r.result.faces||[])[0]?.attributes||{};if(needs==="blink"){const e=a.eyesOpen||{};out.eyes=((e.left?.openness??1)+(e.right?.openness??1))/2}else out.smile=a.smile?.score??(a.smile?.value?1:0)}
+    if(needs==="mouth"){const r=await call("getFaceLandmarks",{input:{media:{image}},options:{...o,faceSelection:"largest"},fields:["faces.boundingBox","faces.landmarks"]});const pts=(r.result.faces||[])[0]?.landmarks?.points||[];
+      if(pts.length>=27){const p=i=>pts[i],width=Math.hypot(p(23).x-p(22).x,p(23).y-p(22).y);if(width>=1)out.mouth=Math.hypot(p(26).x-p(25).x,p(26).y-p(25).y)/width}}
+    return out}
+  const inOval=r=>{const b=r.box;if(!b||!r.w||!r.h)return false;const vw=box.clientWidth,vh=box.clientHeight;if(!vw)return false;
+    const scale=(videoCover()?Math.max:Math.min)(vw/r.w,vh/r.h),left=(vw-r.w*scale)/2,top=(vh-r.h*scale)/2;
+    const{width,height,cx:ocx,cy:ocy}=faceOval(vw,vh);
+    const x=left+(1-(b.x+b.width/2)/r.w)*r.w*scale,y=top+(b.y+b.height/2)/r.h*r.h*scale,fill=b.width*scale/width;
+    return Math.hypot((x-ocx)/(width/2),(y-ocy)/(height/2))<0.9&&fill>0.35&&fill<1.25};
+  async function run(){if(running)return;running=true;progress=0;out.replaceChildren();startBtn.disabled=true;
+    intro.hidden=true;cameraCard.hidden=false;box.hidden=false;
+    const list=plan();paint(list,0);
+    try{stream=await startCamera(video);idle.hidden=true;drawOval()}catch(e){running=false;startBtn.disabled=false;intro.hidden=false;cameraCard.hidden=true;box.hidden=true;toast("The camera is not available: "+e.message);return}
+    const keyFrames=[],deadline=s=>performance.now()+s*1000;
+    const frontal=r=>Math.abs(r.yaw??99)<12&&Math.abs(r.pitch??99)<19;
+    async function hold(test,needs,seconds,label){let streak=0,closed=false;const end=deadline(seconds);
+      while(performance.now()<end&&running){drawOval();const frame=grab(video,480,false);if(!frame){await new Promise(r=>setTimeout(r,80));continue}
+        const r=await read(frame,needs);if(r.count!==1){say(r.count?"Only one person should be in view":"Place your face inside the oval","warn");streak=0;continue}
+        if(!inOval(r)){say("Keep your face inside the oval","warn");streak=0;continue}
+        if(needs==="blink"){if(r.eyes<=.3)closed=true;if(closed&&r.eyes>=.6)return frame;say(label);continue}
+        if(test(r)){if(++streak>=2)return frame}else streak=0;say(label)}
+      return null}
+    try{say("Place your face inside the oval");let f=await hold(frontal,null,20,"Look straight at the screen");if(!f)throw Error("Could not find a steady face inside the oval in time.");keyFrames.push(f);
+      for(let i=0;i<list.length;i++){paint(list,i+1);progress=i/(list.length+1);const c=list[i];guide=null;say("Relax your face and look straight ahead");
+        f=await hold(frontal,c==="blink"||c==="smile"||c==="mouth"?c:null,8,"Relax your face and look straight ahead");if(!f)throw Error("The face did not return to a neutral pose in time.");
+        const needs=c==="blink"||c==="smile"||c==="mouth"?c:null;
+        guide=c;cancelAnimationFrame(guideTick);animateGuide();
+        const test={"turn-left":r=>r.yaw>=22&&Math.abs(r.pitch)<22,"turn-right":r=>r.yaw<=-22&&Math.abs(r.pitch)<22,"look-up":r=>r.pitch>=14&&Math.abs(r.yaw)<22,"look-down":r=>r.pitch<=-14&&Math.abs(r.yaw)<22,smile:r=>r.smile>=.7,mouth:r=>r.mouth>=.28}[c];
+        if(c.startsWith("circle")){const seen=[];const end=deadline(12);let ok=false;
+          while(performance.now()<end&&running&&!ok){drawOval();const frame=grab(video,480,false);if(!frame){await new Promise(r=>setTimeout(r,80));continue}
+            const r=await read(frame,null);if(r.count!==1||!inOval(r)){say(PROMPTS[c],"warn");continue}
+            const t=12,sector=r.yaw>=t&&Math.abs(r.pitch)<t*1.5?0:r.pitch>=t*.8&&Math.abs(r.yaw)<t*1.8?1:r.yaw<=-t&&Math.abs(r.pitch)<t*1.5?2:r.pitch<=-t*.8&&Math.abs(r.yaw)<t*1.8?3:-1;
+            if(sector>=0){const step=c==="circle-clockwise"?1:3;if(!seen.length)seen.push(sector);else if(sector===(seen.at(-1)+step)%4)seen.push(sector);else if(sector!==seen.at(-1)){seen.length=0;seen.push(sector)}}
+            progress=(i+Math.max(0,seen.length-1)/3)/(list.length+1);say(PROMPTS[c]);ok=seen.length>=4}
+          if(!ok)throw Error(`"${NAMES[c]}" was not completed in time.`);f={base64:(grab(video,480,false)||f).base64}}
+        else{f=await hold(test||(()=>false),needs,8,PROMPTS[c]);if(!f)throw Error(`"${NAMES[c]}" was not completed in time.`)}
+        keyFrames.push(f)}
+      paint(list,list.length+1);progress=1;guide=null;drawOval();say("Verifying…","ok");
+      const scores=[];for(const k of keyFrames.slice(-3)){const r=await call("detectPresentationAttack",{input:{media:{image:{base64:k.base64}}},options:{policy:"liveness.passive.v1",faceSelection:"largest"}});scores.push(scoreOf(r.result.score))}
+      let same=null;if(has("compareFaces")&&keyFrames.length>1){const r=await call("compareFaces",{input:{probe:{subject:{image:{base64:keyFrames[0].base64}}},reference:{subject:{image:{base64:keyFrames.at(-1).base64}}}},options:{faceSelection:"largest"}});same=scoreOf(r.result.similarityScore)}
+      const live=scores.every(s=>s>=Number(settings.liveness))&&(same==null||same>=Number(settings.threshold));paint(list,list.length+2,!live);
+      out.replaceChildren(verdict(live?"pass":"fail",live?"Live person":"Liveness check failed",live?"Every challenge and the passive check passed.":"The passive check or the same-face check did not pass.",pct(Math.min(...scores))),
+        stats([["Challenges",String(list.length)],["Frames checked",String(scores.length)],["Lowest passive score",pct(Math.min(...scores))],same!=null&&["Same face",pct(same)]]));say(live?"Live":"Not live",live?"ok":"warn")}
+    catch(e){out.replaceChildren(verdict("fail","Liveness check failed",e.message));say("Check failed","warn")}
+    finally{running=false;guide=null;cancelAnimationFrame(guideTick);startBtn.disabled=false;startBtn.lastChild&&(startBtn.lastChild.textContent="Check again");stopStream(stream);stream=null;video.srcObject=null;intro.hidden=false;cameraCard.hidden=true;box.hidden=true;setTimeout(()=>{prompt.hidden=true;idle.hidden=false;progress=0;drawOval()},1500)}}
+  const startBtn=primary("Start liveness check",run,"camera");
+  const intro=h("div",{class:"ixl-intro"},h("h2",{},"Liveness check"),h("p",{class:"lead"},"Proves a real person is in front of the camera."),
+    h("ol",{},h("li",{},h("i",{},"1"),h("div",{},h("b",{},"Fit your face in the oval"),h("span",{},"Good light, face uncovered, no one else in view."))),
+      h("li",{},h("i",{},"2"),h("div",{},h("b",{},"Follow the random instructions"),h("span",{},"You may be asked to turn, tilt, or circle your head, blink, smile, or open your mouth."))),
+      h("li",{},h("i",{},"3"),h("div",{},h("b",{},"Get your result"),h("span",{},"Takes about fifteen seconds.")))),startBtn);
+  const cameraCard=card("Camera",box);
+  box.hidden=true;cameraCard.hidden=true;
+  views.active.onHide=()=>{running=false};
+  paint([],-1);setTimeout(drawOval);
+  return layout([intro,cameraCard],[card("Challenges",steps,h("p",{class:"faint"},"Each check draws a new set of actions. The face stays inside the oval.")),card("Result",out)]);
+}
+views.developer={title:"Developer",sub:"Send any request the product allows and read the raw response.",group:"Tools",needs:()=>true,render(){
+  const ops=config.operations.filter(has),select=h("select",{},ops.map(o=>h("option",{value:o},o))),area=h("textarea",{spellcheck:"false"}),out=h("pre",{},"Choose an operation, select images if it needs them, and run it.");let photos=[];
+  const input=h("input",{type:"file",accept:"image/*",multiple:true,hidden:true});
+  const template=op=>{const img=i=>({base64:photos[i]?"$image"+i:""});let inp={media:{image:img(0)}};
+    if(["verifyFace","compareFaces"].includes(op))inp={probe:{subject:{image:img(0)}},reference:{subject:{image:img(1)}}};
+    if(["searchFaces","identifyFace"].includes(op))inp={probe:{subject:{image:img(0)}},galleryId:settings.galleryId};
+    if(op==="extractFaceTemplate")inp={subject:{image:img(0)}};
+    if(op==="enrollFace")inp={galleryId:settings.galleryId,subjectId:"person-1",source:{subject:{image:img(0)}}};
+    if(["createGallery","listEnrollments","getGalleryStatus","buildGalleryIndex","deleteGallery"].includes(op))inp={galleryId:settings.galleryId};
+    if(op==="removeEnrollment")inp={galleryId:settings.galleryId,templateId:""};
+    if(["getMachineCode","getLicenseStatus","activateLicense","finishSession","cancelSession","readSessionEvents"].includes(op))inp={};
+    if(op==="startSession")inp={kind:"capture",eventFields:["faces.boundingBox"],reidentify:true};
+    if(op==="submitFrame")inp={sessionId:"",frame:{frameSequence:1,image:img(0)}};
+    if(op==="assessLiveness"&&photos.length===5)inp={media:{frames:photos.map((_,i)=>({frameSequence:i+1,image:img(i)}))}};
+    const req={schema:"ix.face/1",operation:op,input:inp};if(["getFaceAttributes","analyzeFaces"].includes(op))req.fields=["faces.boundingBox",...attributeFields()];
+    if(op==="assessFaceQuality"){req.fields=qualityFields();Object.assign(req,{options:qualityOptions()})}if(op==="activateLicense")req.license="";return JSON.stringify(req,null,2)};
+  select.onchange=()=>area.value=template(select.value);area.value=template(ops[0]);
+  input.onchange=async()=>{photos=[];for(const f of input.files)photos.push(await loadImage(f));input.value="";area.value=template(select.value);pick.textContent=`${photos.length} image${photos.length===1?"":"s"} selected`};
+  const pick=h("button",{class:"btn soft grow",onclick:()=>input.click()},"Select images");
+  const run=h("button",{class:"btn primary grow",onclick:async()=>{run.disabled=true;out.textContent="Running…";try{const req=JSON.parse(area.value);
+    (function fill(n){if(n&&typeof n==="object"){if(typeof n.base64==="string"&&n.base64.startsWith("$image")){const p=photos[Number(n.base64.slice(6))];if(!p)throw Error("Select the images this request uses.");n.base64=p.base64}else Object.values(n).forEach(fill)}})(req);
+    const[r,ms]=await timed(async()=>(await fetch("/execute",{method:"POST",headers:{"Content-Type":"application/json",...window.ixHeaders()},body:JSON.stringify(req)})).json());
+    out.textContent=`// ${ms} ms\n`+JSON.stringify(r,null,2)}catch(e){out.textContent=e.message}finally{run.disabled=false}}},"Run request");
+  return layout([card("Request",h("label",{class:"field"},"Operation"),select,h("label",{class:"field"},"Body"),area,h("div",{class:"row",style:"margin-top:12px"},input,pick,run))],[card("Response",out)]);
+}};
+const FEATURE_NAMES={detection:"Detection",landmarks:"Landmarks",headPose:"Head pose",quality:"Quality",bestShot:"Best shot",eyesOpen:"Eye state",smile:"Smile",attributes:"Attributes",demographics:"Age and gender",
+  tracking:"Tracking",reidentification:"Re-identification",templates:"Templates",verification:"1:1 verification",identification:"1:N identification",gallery:"Gallery",passiveLiveness:"Passive liveness",activeLiveness:"Active liveness",deepfake:"Deepfake detection"};
+views.license={title:"License",sub:"What this device's license allows, what it is bound to, and activation.",group:"Tools",needs:()=>has("getLicenseStatus"),render(){
+  const state=h("div"),perms=h("div"),bound=h("div"),code=h("div",{class:"code"},"–"),key=h("textarea",{placeholder:"Paste the license key (IX2.…)",style:"min-height:110px"}),msg=h("div");
+  async function load(){try{const s=(await call("getLicenseStatus")).result;draw(s)}catch(e){state.replaceChildren(errorBox(e))}
+    if(has("getMachineCode"))try{code.textContent=(await call("getMachineCode")).result.machineCode}catch(e){code.textContent=e.message}}
+  function draw(s){const ok=!!s.active;
+    state.replaceChildren(verdict(ok?"pass":"warn",ok?"License active":"Not activated",ok?`Tier ${s.tier}${s.customer?" · "+s.customer:""}`:(REASONS[s.reason]||s.reason||"Activate a license key below."),ok?(s.expiry==="PERPETUAL"?"∞":s.daysRemaining!=null?`${s.daysRemaining} d`:null):null),
+      h("div",{class:"kv"},h("span",{},"Tier"),h("b",{},s.tier||"none"),h("span",{},"Expiry"),h("b",{},s.expiry==="PERPETUAL"?"Perpetual":s.expiry||"–"),s.licenseId?[h("span",{},"License id"),h("b",{},s.licenseId)]:null,
+        s.issuedAt?[h("span",{},"Issued"),h("b",{},s.issuedAt)]:null,ok?[h("span",{},"Platforms"),h("b",{},Array.isArray(s.platforms)?s.platforms.join(", "):s.platforms||"any")]:null,
+        ok&&s.maxInstances?[h("span",{},"Instances"),h("b",{},String(s.maxInstances))]:null));
+    const b=s.boundTo||{};bound.replaceChildren(ok?h("div",{class:"kv"},h("span",{},"Bound to"),h("b",{},b.kind==="machine"?"This machine":b.kind==="domain"?"Web domains":"Application id"),
+      h("span",{},"Platform"),h("b",{},b.platform||"–"),b.ids?.length?[h("span",{},b.kind==="domain"?"Domains":"Ids"),h("b",{},b.ids.join(", "))]:null):h("p",{class:"muted"},"Activate a license to see what it is bound to."));
+    const p=s.permissions||{features:[],operations:[],deniedOperations:[]};const allowed=new Set(p.features||[]);
+    const mine=config.operations.filter(o=>!["getMachineCode","getLicenseStatus","activateLicense"].includes(o)),blocked=mine.filter(o=>!(p.operations||[]).includes(o));
+    perms.replaceChildren(h("div",{class:"perm"},Object.entries(FEATURE_NAMES).map(([k,v])=>h("span",{class:"chip "+(allowed.has(k)?"pass":"off")},svg(allowed.has(k)?"check":"lock",13,2.6),v))),
+      h("p",{class:"faint",style:"margin:12px 0 6px"},`${(p.operations||[]).length} operations allowed, ${(p.deniedOperations||[]).length} refused.`),
+      blocked.length?verdict("warn",`${blocked.length} of this product's operations are refused`,blocked.join(", ")):ok?h("p",{class:"muted"},"Every operation of this product is allowed."):"",
+      h("details",{},h("summary",{},"Allowed operations"),h("div",{class:"perm",style:"margin-top:8px"},(p.operations||[]).map(o=>h("span",{class:"chip pass"},o)))),
+      (p.deniedOperations||[]).length?h("details",{},h("summary",{},"Refused operations"),h("div",{class:"perm",style:"margin-top:8px"},p.deniedOperations.map(o=>h("span",{class:"chip off"},o)))):"")}
+  const guide=licenseGuide();
+  const copy=h("button",{class:"btn soft sm",onclick:()=>navigator.clipboard?.writeText(code.textContent).then(()=>toast(guide.copy+" copied"),()=>toast("Copy is not available here."))},"Copy");
+  const act=primary("Activate license",()=>busy(act,msg,async()=>{if(!key.value.trim())throw Error("Paste a license key first.");const r=await call("activateLicense",{input:{license:key.value.trim()}});key.value="";
+    msg.replaceChildren(verdict("pass","License activated","The key was accepted."));draw(r.result);load()}),"license");
+  setTimeout(load);
+  return layout([card("Status",state),card("How to activate",h("p",{class:"muted"},guide.lead),h("ol",{class:"steps how"},guide.steps.map((step,i)=>h("li",{},h("span",{},String(i+1)),step)))),card("Permissions",perms),card("Binding",bound)],
+    [h("div",{class:"card"},h("div",{class:"card-head"},h("h2",{},guide.title),h("span",{class:"sp"},copy)),h("p",{class:"muted"},guide.hint),code),
+     card("Activate",h("label",{class:"field"},"License key"),key,h("div",{style:"margin-top:12px"},act),msg)]);
+}};
+function licenseGuide(){
+  const kind=config.kind||"";
+  if(kind==="wasm")return{title:"Domain code",copy:"Domain code",lead:"A browser license is bound to the page's host name. Follow these steps to install a key.",
+    hint:"Serve this product on the domain you will license, then send this code to Identixia.",
+    steps:["Open this product on the domain you will license. A page opened from a file has no host name.","Copy the domain code on this page.","Send that code, or up to five domains, to Identixia with the product type you need. *.example.com covers subdomains, not example.com itself.","Paste the whole license key below and tap Activate license. The key starts with IX2.","Check that Status says License active."]};
+  if(kind==="mobile"||window.ixHost)return{title:"Application code",copy:"Application code",lead:"A mobile license is bound to this app, not to one phone. Follow these steps to install a key.",
+    hint:"This code names the app ID. Send it to Identixia to receive a license.",
+    steps:["Copy the application code on this page.","Send that code to Identixia with the product type you need. One key can name up to five app IDs.","Use the key with the grant issued for this app.","Paste the whole license key below and tap Activate license. The key starts with IX2.","Check that Status says License active."]};
+  return{title:"Machine code",copy:"Machine code",lead:"A desktop or server license is bound to this computer. Follow these steps to install a key.",
+    hint:"Send this code to Identixia to receive a license for this computer.",
+    steps:["Copy the machine code on this page. It starts with IXMC2.","Send that code to Identixia with the product type you need. Say if this computer is a virtual machine or a container, and how many copies will run at once.","If Identixia sends a new grant.json with the key, replace grant.json next to this product, then restart it.","Paste the whole license key below and tap Activate license. The key starts with IX2.","Check that Status says License active."]};
+}
+views.settings={title:"Settings",sub:"Thresholds, face selection, tracking, and which attributes and measures to request.",group:"Tools",needs:()=>true,render(){
+  const num=(label,key,min,max,step)=>{const i=h("input",{type:"number",min,max,step,value:settings[key]});i.onchange=()=>{const v=Number(i.value);if(v>=min&&v<=max){settings[key]=v;store.set(key,v)}else i.value=settings[key]};return[h("label",{class:"field"},label),i]};
+  const flag=(label,key,detail)=>{const i=h("input",{type:"checkbox",checked:!!settings[key]});i.onchange=()=>{settings[key]=i.checked;store.set(key,i.checked)};return h("label",{class:"toggle"},h("div",{},h("b",{style:"font-size:.9rem"},label),detail?h("div",{class:"faint"},detail):null),i)};
+  const sel=h("select",{},h("option",{value:"all"},"Every face"),h("option",{value:"largest"},"Largest face only"));sel.value=settings.faceSelection;sel.onchange=()=>{settings.faceSelection=sel.value;store.set("faceSelection",sel.value)};
+  const gid=h("input",{type:"text",value:settings.galleryId});gid.onchange=()=>{const v=gid.value.trim()||"workspace";settings.galleryId=v;store.set("galleryId",v);gid.value=v};
+  const left=[card("Decisions",...num("Verification and identification threshold","threshold",0,1,.01),...num("Liveness threshold","liveness",0,1,.01),...(has("assessFaceQuality")?num("Best-shot threshold","bestShot",0,1,.01):[]),...(has("estimateAge")?num("Minimum age","minimumAge",1,99,1):[])),
+    card("Faces",h("label",{class:"field"},"Faces to process"),sel,...num("Maximum faces per photo","maxFaces",1,50,1),has("enrollFace")?[h("label",{class:"field"},"Gallery id"),gid]:null)];
+  if(has("startSession"))left.push(card("Tracker",flag("Recognize returning people","reidentify","Each new track is matched against people seen earlier in the session."),
+    ...num("Same-person threshold","reidentifyThreshold",0,1,.01),...num("Frames a face may be missing before its track ends","maxMissed",0,100,1),...num("Frames per second sent","fps",1,30,1)));
+  if(views.active.needs()&&!has("startLivenessChallenge"))left.push(card("Active liveness",...num("Challenges per check","actions",1,6,1)));
+  const fam=family(),checks=(names,key,all)=>{const box=h("div",{class:"checks"});const draw=()=>{const on=store.get(key,all);
+      box.replaceChildren(...names.map(n=>{const c=h("input",{type:"checkbox",checked:on.includes(n)});c.onchange=()=>{const now=store.get(key,all).filter(x=>x!==n);if(c.checked)now.push(n);store.set(key,now)};return h("label",{},c,readable(n))}))};
+    draw();return[h("div",{class:"row",style:"margin-bottom:10px"},h("button",{class:"btn soft sm",onclick:()=>{store.set(key,all);draw()}},"Select all"),h("button",{class:"btn soft sm",onclick:()=>{store.set(key,[]);draw()}},"Clear")),box]};
+  const right=[];
+  if(has("getFaceAttributes")){const all=FIELD_SETS[fam].attributes.filter(attrAllowed);const parts=[h("p",{class:"muted"},"The Attributes page requests only these; each runs its own model."),...checks(all,"attributes."+fam,all)];
+    if(fam==="server"){const am=h("select",{},h("option",{value:""},"Product default"),h("option",{value:"1"},"Method 1 · one appearance network"),h("option",{value:"2"},"Method 2 · a network per appearance attribute"));
+      am.value=String(store.get("attributeMethod",""));am.onchange=()=>store.set("attributeMethod",am.value);parts.push(h("label",{class:"field"},"Appearance attribute method"),am)}
+    right.push(card("Attributes",...parts))}
+  if(has("assessFaceQuality")){const qbox=h("div");const drawQ=()=>{const all=FIELD_SETS[fam].quality[qualityMethod()];qbox.replaceChildren(...checks(all,`quality.${fam}.${qualityMethod()}`,all))};const parts=[h("p",{class:"muted"},"The Quality page measures only these.")];
+    if(fam==="server"){const qm=h("select",{},h("option",{value:"1"},"Method 1 · best shot, blur, exposure, eyes, occlusion, angles"),h("option",{value:"2"},"Method 2 · blur, brightness, noise"));
+      qm.value=String(qualityMethod());qm.onchange=()=>{store.set("qualityMethod",Number(qm.value));drawQ()};parts.push(h("label",{class:"field"},"Quality method"),qm)}
+    drawQ();parts.push(h("div",{style:"margin-top:10px"},qbox));right.push(card("Quality",...parts))}
+  if(family()==="server"){const methods=config.methods||{};const parts=[];
+    const pick=(label,key,fallback,choices)=>{const allowed=choices.map(([v])=>v);let chosen=Number(store.get(key,fallback||choices[0][0]));if(!allowed.includes(chosen)){chosen=Number(fallback||choices[0][0]);store.set(key,chosen)}const sel=h("select",{},...choices.map(([v,t])=>h("option",{value:String(v)},t)));sel.value=String(chosen);sel.onchange=()=>store.set(key,Number(sel.value));parts.push(h("label",{class:"field"},label),sel)};
+    pick("Detection method","detectionMethod",methods.detection,[[1,"Method 1"],[2,"Method 2"],[3,"Method 3"]]);
+    if(has("extractFaceTemplate")||has("verifyFace"))pick("Recognition method","recognitionMethod",methods.recognition,[[1,"Method 1"],[2,"Method 2"],[3,"Method 3"]]);
+    right.push(card("Methods",h("p",{class:"muted"},"The service default comes from config.yaml. A choice here applies to the next request from this browser."),...parts))}
+  right.push(card("Product",stats([["Product",config.name||"–"],["Type",config.feature||"–"],["Platform",config.target||"–"],["Operations",String(config.operations.length)],["Model files",String((config.modelFiles||[]).length)]])));
+  return layout(left,right,true);
+}};
+
+/* ---------- shell ---------- */
+const TABS={recognition:["identity","verify","tracker","attributes","age","quality","detect"],liveness:["active","liveness","quality","detect"],
+  full:["detect","tracker","quality","attributes","age","verify","identity","liveness","active"]};
+function renderNav(){const order=[...(TABS[config.feature]||TABS.full),"developer","license","settings"];let group="";
+  const tabs=order.filter(id=>views[id]?.needs());el("nav").replaceChildren();
+  for(const id of tabs){const v=views[id];if(v.group!==group){group=v.group;el("nav").append(h("div",{class:"group"},group))}
+    el("nav").append(h("button",{role:"tab","data-view":id,onclick:()=>show(id)},svg(id,19),v.title))}
+  window.ixWorkspace={tabs:tabs.map(id=>({id,title:views[id].title,group:views[id].group})),show,config};renderTabs(tabs);
+  if(current&&!tabs.includes(current))MOBILE?showHome():show(tabs[0]||"settings");
+  else if(current)document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===current))}
+function setLicense(s){license=s;if(!s)return;const ok=!!s.active;const until=s.expiry?(s.expiry==="PERPETUAL"?"perpetual":`until ${s.expiry}`):"";
+  const p=el("license-pill");p.textContent=ok?`Licensed · ${s.tier}`:s.reason==="expired"?"License expired":"Not activated";p.classList.toggle("ok",ok);p.title=ok&&s.daysRemaining!=null?`${s.daysRemaining} days remaining`:"";
+  el("license-card").classList.toggle("ok",ok);el("license-title").textContent=ok?`${readable(s.tier)} license`:"Not activated";
+  el("license-sub").textContent=ok?`${(s.permissions?.features||[]).length} features · ${until}`:(REASONS[s.reason]||"Open License to activate");
+  if(el("nav")?.children.length)renderNav();
+  if(MOBILE&&!current&&homeNode){homeNode=homeView();el("views").replaceChildren(homeNode)}}
+let current;
+function show(id){if(current&&current!==id)views[current]?.onHide?.();current=id;const v=views[id];
+  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===id));
+  el("page-title").textContent=v.title;el("page-sub").textContent=v.sub||"";el("page-icon").replaceChildren(svg(id,22));
+  el("views").replaceChildren(...(MOBILE?[h("h1",{class:"m-large"},v.title)]:[]),v.node||(v.node=v.render()));el("views").scrollTop=0;scrollTo(0,0);v.onShow?.();
+  if(MOBILE)mobileChrome(id)}
+/* ---------- phone layout ---------- */
+const PHONE={detect:["Boxes, landmarks, and head pose","analysis"],tracker:["Live camera tracking with IDs","analysis"],quality:["Grade photos for enrollment","analysis"],
+  attributes:["Age, gender, glasses, and more","analysis"],age:["Check a minimum age","analysis"],verify:["Is this the same person?","recognition"],
+  identity:["Find a person in your gallery","recognition"],liveness:["Spot photos, screens, and masks","liveness"],active:["Guided selfie with head turns","liveness"]};
+const PHONE_GROUPS={liveness:["Liveness","Prove a real person is present","#0EA371,#00C2C7"],recognition:["Recognition","Match and identify people","#6A3DF0,#3D7BFF"],
+  analysis:["Face analysis","Read every face in a photo","#0036F0,#00B8F0"]};
+const TOOLS=["developer","license","settings"];
+let homeNode=null;
+let chromeView=null;
+function mobileChrome(id){chromeView=id;const tool=!id||TOOLS.includes(id);const root=document.documentElement;
+  root.classList.toggle("home",!id);root.classList.toggle("tool",!!id&&tool);root.classList.remove("scrolled");
+  el("m-tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===(id&&tool?id:"home")))}
+function licenseLabel(s){if(!s)return["Checking license",""];if(!s.active)return[s.reason==="expired"?"License expired":"Not activated","warn"];
+  return[s.expiry==="PERPETUAL"?"Perpetual":s.expiry?`Until ${s.expiry}`:`Licensed · ${s.tier}`,"ok"]}
+function renderTabs(tabs){if(!MOBILE)return;const icon=d=>{const n=document.createElementNS("http://www.w3.org/2000/svg","svg");n.setAttribute("viewBox","0 0 24 24");n.setAttribute("width","24");n.setAttribute("height","24");
+    n.innerHTML=`<path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;return n};
+  const item=(id,title,d)=>h("button",{type:"button","data-view":id,onclick:()=>id==="home"?showHome():(history.replaceState(null,""),show(id))},icon(d),title);
+  el("m-tabs").replaceChildren(item("home","Home","M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"),
+    ...tabs.filter(id=>TOOLS.includes(id)).map(id=>item(id,views[id].title,ICONS[id]||ICONS.settings)));homeNode=null;
+  if(chromeView!==null||document.documentElement.classList.contains("home"))mobileChrome(chromeView)}
+function homeView(){const tabs=(window.ixWorkspace?.tabs||[]).map(t=>t.id).filter(id=>PHONE[id]);
+  const order=config.feature==="recognition"?["recognition","analysis","liveness"]:config.feature==="liveness"?["liveness","analysis","recognition"]:["liveness","recognition","analysis"];
+  const featured=(config.feature==="recognition"?["identity","verify","detect"]:["active","verify","identity","liveness","detect"]).find(id=>tabs.includes(id))||tabs[0];
+  const [label,state]=licenseLabel(license);const remote=/server/i.test(config.target||"");
+  const open=id=>{history.pushState({view:id},"");show(id)};
+  const hero=h("section",{class:"m-hero"},
+    h("div",{class:"m-top"},h("img",{src:document.querySelector(".side .brand img")?.src||"",alt:"Identixia"}),
+      h("button",{class:"m-pill "+state,type:"button",onclick:()=>has("getLicenseStatus")&&show("license")},h("i"),label)),
+    h("h1",{},(config.name||"Identixia").replace(/^Identixia /,"")),
+    h("p",{},remote?"Faces found on this phone, checked by your server":"Private face intelligence, on this phone"),
+    featured?h("button",{class:"m-feature",type:"button",onclick:()=>open(featured)},h("span",{class:"ic"},svg(featured,24)),
+      h("div",{style:"min-width:0"},h("b",{},featured==="active"?"Start a liveness check":views[featured].title),h("span",{},PHONE[featured][0])),
+      h("span",{class:"go"},svg("arrow",18))):null);
+  const sections=order.filter(g=>tabs.some(id=>PHONE[id][1]===g)).map(g=>{const [title,caption,colors]=PHONE_GROUPS[g];
+    return h("section",{class:"m-section"},h("h2",{},title),h("p",{},caption),h("div",{class:"m-tiles"},
+      ...tabs.filter(id=>PHONE[id][1]===g).map(id=>h("button",{class:"m-tile",type:"button",onclick:()=>open(id)},
+        h("span",{class:"ic",style:`background:linear-gradient(45deg,${colors})`},svg(id,22)),h("b",{},views[id].title),h("span",{},PHONE[id][0])))))});
+  return h("div",{},hero,...sections,h("p",{class:"m-foot"},svg("lock",15),remote?"Photos go only to the server set in Settings.":"Photos never leave this device."))}
+function showHome(){if(current)views[current]?.onHide?.();current=null;homeNode=homeView();el("views").replaceChildren(homeNode);scrollTo(0,0);mobileChrome(null)}
+el("m-back").onclick=()=>history.state?.view?history.back():showHome();
+addEventListener("popstate",()=>{if(MOBILE&&current&&!TOOLS.includes(current))showHome()});
+addEventListener("scroll",()=>{if(MOBILE)document.documentElement.classList.toggle("scrolled",scrollY>36)},{passive:true});
+el("license-pill").onclick=el("license-card").onclick=()=>has("getLicenseStatus")&&show("license");
+function splash(progress,text){const bar=el("splash-bar"),note=el("splash-note");if(bar)bar.style.width=Math.round(Math.max(0.04,Math.min(1,progress))*100)+"%";if(note)note.textContent=text}
+async function waitReady(){
+  splash(0.1,"Starting Identixia…");
+  if(window.ixEngine){
+    splash(0.25,"Loading models…");
+    await window.ixEngine;
+    const engine=window.identixia;
+    if(engine?.open){const pipes=["mobile.inspect.v1","mobile.verify.v1","mobile.pad.v1","mobile.capture.v1"];
+      for(let i=0;i<pipes.length;i++){splash(0.35+i*0.15,`Loading models ${i+1} of ${pipes.length}`);try{await engine.open(pipes[i])}catch{}}}
+    splash(1,"Ready");return;
+  }
+  try{
+    for(let i=0;i<900;i++){
+      const response=await fetch("/ready");
+      if(response.status===404)break;
+      const state=await response.json();splash(state.progress??0.2,state.message||"Loading models…");
+      if(state.ready)return;
+      await new Promise(r=>setTimeout(r,200));
+    }
+  }catch{}
+  splash(1,"Ready");
+}
+(async()=>{
+  await waitReady();
+  config=await(await fetch("/config")).json();config.operations=config.operations||[];{const m=location.hash.match(/(?:^#|&)token=([^&]+)/);if(m){store.set("apiToken",decodeURIComponent(m[1]));history.replaceState(null,"",location.pathname+location.search)}}
+  const yaml=await loadConfigYaml();if(yaml)config.defaults={...yaml,...(config.defaults||{})};
+  applyConfigDefaults(config);
+  ["getMachineCode","getLicenseStatus","activateLicense"].forEach(o=>{if(!config.operations.includes(o))config.operations.push(o)});
+  document.title=config.name||"Identixia Face SDK";el("product-name").textContent=config.name||"Identixia Face SDK";el("product-target").textContent=config.target||"";
+  el("product-type").textContent=config.feature?config.feature+" product":"";
+  renderNav();
+  const tabs=(window.ixWorkspace?.tabs||[]).map(t=>t.id);
+  if(MOBILE)showHome();else show(tabs[0]);
+  if(has("getLicenseStatus"))call("getLicenseStatus").catch(()=>{el("license-pill").textContent="Not activated"});
+  el("splash")?.classList.add("done");setTimeout(()=>el("splash")?.remove(),400);
+})().catch(e=>{splash(1,e.message);el("views").replaceChildren(h("p",{class:"error"},"The workspace could not start: "+e.message))});
+</script></html>

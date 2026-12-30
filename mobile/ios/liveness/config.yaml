@@ -1,0 +1,38 @@
+# Identixia product configuration. Paths are relative to this file unless absolute.
+product:
+  name: Identixia Liveness
+  edition: liveness  # full | liveness | recognition
+  mode: standalone  # standalone runs on this device; service serves other apps over HTTP
+  platform: ios
+  version: 2.0.4
+  bundleId: com.identixia.evaluation.liveness
+models:
+  path: models  # this product's model folder, next to config.yaml
+  family: mobile  # mobile | server
+license:
+  key: license.txt
+  grant: grant.json
+runtime:
+  threads: 2
+  device: cpu
+detection:  # defaults for every request; the Settings screen can change them on the device
+  maxFaces: 10  # 1 to 50
+  minFaceSize: 40  # pixels; smaller faces are ignored
+  precision: 0.5  # 0 to 1; higher keeps only clearer faces
+  filterThreshold: 0.5  # 0 to 1; higher rejects more non-faces
+  autoOrient: true  # turn a photo with no upright face and search again
+  faceSelection: all  # all | largest
+identity:
+  autoCaptureQuality: 0.6  # best-shot score required before a face is accepted
+  autoCaptureSeconds: 8  # longest auto capture before the best frame so far is used
+liveness:
+  threshold: 0.5  # passive score every checked frame needs
+  actions: 3  # challenges per session, drawn at random
+  challenges: [turn, look, circle, blink, smile, mouth]  # the pool to draw from
+  turnDegrees: 22
+  lookDegrees: 14
+  circleDegrees: 12
+  frontalDegrees: 12
+  positionTimeoutSeconds: 20
+  actionTimeoutSeconds: 8
+  sameFaceThreshold: 0.7  # first and last frames must match, where recognition models are present

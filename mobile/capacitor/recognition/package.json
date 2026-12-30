@@ -1,0 +1,29 @@
+{
+  "name": "identixia-capacitor-recognition",
+  "version": "2.0.4",
+  "private": true,
+  "description": "Identixia Recognition on Capacitor: the Identixia workspace running the SDK on the phone.",
+  "type": "module",
+  "scripts": {
+    "setup": "npm install && node scripts/configure.mjs",
+    "build": "node scripts/configure.mjs --web && cap sync",
+    "android": "cap run android",
+    "ios": "cap run ios",
+    "desktop": "electron electron/main.cjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/ios": "^7.4.0",
+    "@capacitor/status-bar": "^7.0.0",
+    "@identixia/capacitor-face-sdk": "2.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.0",
+    "electron": "^37.2.0",
+    "koffi": "^2.12.0"
+  },
+  "overrides": {
+    "tar": "8.2.3"
+  }
+}

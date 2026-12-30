@@ -1,0 +1,20 @@
+// Adds this product's models to the app as assets/identixia/models: catalog.ixm and the files project.json lists.
+def product = rootProject.projectDir.parentFile
+def identixiaAssets = layout.buildDirectory.dir("generated/identixia/assets")
+
+def bundleIdentixiaModels = tasks.register("bundleIdentixiaModels", Sync) {
+    def manifest = ["project.json", "assets/project.json"].collect { new File(product, it) }.find { it.isFile() }
+    def wanted = new groovy.json.JsonSlurper().parse(manifest).modelFiles
+    def models = new File(product, "models")
+    def missing = (["catalog.ixm"] + wanted).findAll { !new File(models, it).isFile() }
+    if (missing) throw new GradleException("${models} is missing ${missing.size()} model files, for example ${missing[0]}. Run: python3 scripts/fetch_models.py")
+    from(models) {
+        include "catalog.ixm"
+        include wanted
+        into "identixia/models"
+    }
+    into identixiaAssets
+}
+
+android.sourceSets.main.assets.srcDir(identixiaAssets)
+preBuild.dependsOn(bundleIdentixiaModels)

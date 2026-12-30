@@ -1,0 +1,91 @@
+plugins {
+    id "com.android.application"
+    id "org.jetbrains.kotlin.android"
+    id "org.jetbrains.kotlin.plugin.compose"
+}
+
+android {
+    namespace "com.identixia.evaluation"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.identixia.evaluation.liveness"
+        minSdk 24
+        targetSdk 35
+        versionCode 2
+        versionName "2.0.4"
+    }
+    buildFeatures { compose true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = "17" }
+    packaging { jniLibs { useLegacyPackaging true } }
+    def keystore = rootProject.file("keystore.properties")
+    if (keystore.isFile()) {
+        def props = new Properties()
+        keystore.withInputStream { props.load(it) }
+        signingConfigs {
+            release {
+                // The path may come from another computer, so ~/.identixia is tried as well.
+                def named = props["storeFile"].toString().replace("\\", "/")
+                def store = rootProject.file(named)
+                if (!store.isFile()) store = new File(System.getProperty("user.home"), ".identixia/" + named.tokenize("/").last())
+                if (!store.isFile()) logger.warn("Identixia: signing key ${named} was not found; release builds will fail until keystore.properties names it")
+                storeFile store
+                storePassword props["storePassword"]
+                keyAlias props["keyAlias"]
+                keyPassword props["keyPassword"]
+            }
+        }
+        buildTypes {
+            release {
+                signingConfig signingConfigs.release
+                minifyEnabled false
+            }
+        }
+    }
+}
+
+configurations.configureEach { exclude group: "androidx.lifecycle", module: "lifecycle-common-java8" }
+
+dependencies {
+    implementation "com.identixia:face-ui:2.0.4"
+}
+
+// Copies config.yaml, project.json, the license files, and this edition's models (from models.path in
+// config.yaml) into the app's assets.
+def product = rootProject.projectDir
+def identixiaAssets = layout.buildDirectory.dir("generated/identixia/assets")
+
+def modelsPath = {
+    def section = null
+    for (raw in new File(product, "config.yaml").readLines()) {
+        def line = raw.split(" #")[0].replaceAll(/\s+$/, "")
+        if (!line.trim() || line.trim().startsWith("#")) continue
+        if (!line.startsWith(" ")) { section = line.replace(":", "").trim(); continue }
+        if (section == "models" && line.trim().startsWith("path:")) {
+            def value = line.trim().substring(5).trim().replaceAll(/^["']|["']$/, "").replaceFirst(/^~/, System.getProperty("user.home"))
+            def folder = new File(value)
+            return folder.isAbsolute() ? folder : new File(product, value).canonicalFile
+        }
+    }
+    throw new GradleException("config.yaml has no models.path")
+}
+
+def bundleIdentixia = tasks.register("bundleIdentixia", Sync) {
+    def manifest = new groovy.json.JsonSlurper().parse(new File(product, "project.json"))
+    def models = modelsPath()
+    def missing = manifest.modelFiles.findAll { !new File(models, it).isFile() }
+    if (!missing.isEmpty()) throw new GradleException("${models} is missing ${missing.size()} model files, for example ${missing[0]}")
+    from(models) {
+        include "catalog.ixm"
+        include manifest.modelFiles
+        into "identixia/models"
+    }
+    from(product) { include "config.yaml", "project.json", "grant.json", "license.txt" }
+    into identixiaAssets
+}
+
+android.sourceSets.main.assets.srcDir(identixiaAssets)
+preBuild.dependsOn(bundleIdentixia)

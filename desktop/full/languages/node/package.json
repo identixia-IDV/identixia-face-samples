@@ -1,0 +1,7 @@
+{
+  "name": "identixia-node-sample",
+  "private": true,
+  "dependencies": {
+    "@identixia/facesdk-native": "2.0.4"
+  }
+}

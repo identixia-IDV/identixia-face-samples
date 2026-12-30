@@ -1,0 +1,402 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0769A58642D03DAA24852290 /* IdentixiaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87BCD2796DB938CC8F97B067 /* IdentixiaApp.swift */; };
+		2E075C9466CC18BF2B67E29F /* grant.json in Resources */ = {isa = PBXBuildFile; fileRef = FBA101D65138655C86767BA6 /* grant.json */; };
+		36CEF95B61DE4E450B3E5DA9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2B20847C44386DE24D367E37 /* Assets.xcassets */; };
+		7AB7F249A3403FC73BDBB942 /* IdentixiaFaceUI in Frameworks */ = {isa = PBXBuildFile; productRef = DC6789ED3C27A4EA1D2E53F1 /* IdentixiaFaceUI */; };
+		8CCC9297139EC13E6733EA3E /* project.json in Resources */ = {isa = PBXBuildFile; fileRef = F47374771F60CEC85F0BBC95 /* project.json */; };
+		90AA1669543EB42FCD939D08 /* config.yaml in Resources */ = {isa = PBXBuildFile; fileRef = 3FAD576DBEA611705AE7A52F /* config.yaml */; };
+		C901C4B0DFC7C4FB82488AF5 /* license.txt in Resources */ = {isa = PBXBuildFile; fileRef = 93D37D3EC1E174FFD04660C7 /* license.txt */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		18396E25F198B6E5AC223E8E /* Identixia.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Identixia.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2B20847C44386DE24D367E37 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3C79340936E6421473DD92C0 /* apple */ = {isa = PBXFileReference; lastKnownFileType = folder; name = apple; path = ../../../../packages/apple; sourceTree = SOURCE_ROOT; };
+		3FAD576DBEA611705AE7A52F /* config.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = config.yaml; sourceTree = "<group>"; };
+		87BCD2796DB938CC8F97B067 /* IdentixiaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdentixiaApp.swift; sourceTree = "<group>"; };
+		93D37D3EC1E174FFD04660C7 /* license.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = license.txt; sourceTree = "<group>"; };
+		F47374771F60CEC85F0BBC95 /* project.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = project.json; sourceTree = "<group>"; };
+		FBA101D65138655C86767BA6 /* grant.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = grant.json; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8DDB227283CFC5487E8A2775 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7AB7F249A3403FC73BDBB942 /* IdentixiaFaceUI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		26F6B1415C55A0521C1FB9B7 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				3C79340936E6421473DD92C0 /* apple */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		46D16B5752E681D7ED69B517 = {
+			isa = PBXGroup;
+			children = (
+				3FAD576DBEA611705AE7A52F /* config.yaml */,
+				FBA101D65138655C86767BA6 /* grant.json */,
+				93D37D3EC1E174FFD04660C7 /* license.txt */,
+				F47374771F60CEC85F0BBC95 /* project.json */,
+				E76B1E2CCF516F462BF96922 /* App */,
+				26F6B1415C55A0521C1FB9B7 /* Packages */,
+				ADA9AD4EC972EF11CBB87D94 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		ADA9AD4EC972EF11CBB87D94 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				18396E25F198B6E5AC223E8E /* Identixia.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E76B1E2CCF516F462BF96922 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2B20847C44386DE24D367E37 /* Assets.xcassets */,
+				87BCD2796DB938CC8F97B067 /* IdentixiaApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		134DE6FA2C0E647D9D21ABB6 /* Identixia */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6AACA1A3E4C50C228D02E298 /* Build configuration list for PBXNativeTarget "Identixia" */;
+			buildPhases = (
+				B24172B8A3DC890E050D446B /* Sources */,
+				E7E2098DB51D4B7228575D6A /* Resources */,
+				8DDB227283CFC5487E8A2775 /* Frameworks */,
+				8ACA2F9386BA9463FD51100A /* Bundle models from config.yaml */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Identixia;
+			packageProductDependencies = (
+				DC6789ED3C27A4EA1D2E53F1 /* IdentixiaFaceUI */,
+			);
+			productName = Identixia;
+			productReference = 18396E25F198B6E5AC223E8E /* Identixia.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8A97032F42EF3A4ABAD683AE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					134DE6FA2C0E647D9D21ABB6 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 14A8080057FE0266229FD19B /* Build configuration list for PBXProject "Identixia" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 46D16B5752E681D7ED69B517;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				15EF1DAE376E411643D7D1AD /* XCLocalSwiftPackageReference "../../../../packages/apple" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = ADA9AD4EC972EF11CBB87D94 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				134DE6FA2C0E647D9D21ABB6 /* Identixia */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E7E2098DB51D4B7228575D6A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				36CEF95B61DE4E450B3E5DA9 /* Assets.xcassets in Resources */,
+				90AA1669543EB42FCD939D08 /* config.yaml in Resources */,
+				2E075C9466CC18BF2B67E29F /* grant.json in Resources */,
+				C901C4B0DFC7C4FB82488AF5 /* license.txt in Resources */,
+				8CCC9297139EC13E6733EA3E /* project.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		8ACA2F9386BA9463FD51100A /* Bundle models from config.yaml */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle models from config.yaml";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "python3 \"$PROJECT_DIR/scripts/bundle_models.py\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/models\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B24172B8A3DC890E050D446B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0769A58642D03DAA24852290 /* IdentixiaApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		2244030EA3FC63E2D6C322B2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		9ED8F610B9B89799DD5790FF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Identixia Recognition";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSCameraUsageDescription = "The camera is used to capture faces for tracking, enrollment, and the active liveness check";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 2.0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.identixia.desktop.recognition;
+				PRODUCT_NAME = "Identixia Recognition";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		B3EFF2E28F693250AF6AB8E4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		BF9AD045BE0EE65A424EE82F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Identixia Recognition";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSCameraUsageDescription = "The camera is used to capture faces for tracking, enrollment, and the active liveness check";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 2.0.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.identixia.desktop.recognition;
+				PRODUCT_NAME = "Identixia Recognition";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		14A8080057FE0266229FD19B /* Build configuration list for PBXProject "Identixia" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B3EFF2E28F693250AF6AB8E4 /* Debug */,
+				2244030EA3FC63E2D6C322B2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6AACA1A3E4C50C228D02E298 /* Build configuration list for PBXNativeTarget "Identixia" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BF9AD045BE0EE65A424EE82F /* Debug */,
+				9ED8F610B9B89799DD5790FF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		15EF1DAE376E411643D7D1AD /* XCLocalSwiftPackageReference "../../../../packages/apple" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../../../../packages/apple;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DC6789ED3C27A4EA1D2E53F1 /* IdentixiaFaceUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = IdentixiaFaceUI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 8A97032F42EF3A4ABAD683AE /* Project object */;
+}

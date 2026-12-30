@@ -1,0 +1,26 @@
+# Yours, never public
+license*.txt
+!/LICENSE.txt
+grant*.json
+.env
+keystore.properties
+*.jks
+# Downloaded by scripts/fetch_models.py, scripts/fetch_sdk.py, and package managers
+models/
+sdk/
+desktop/*/lib/
+desktop/*/models/
+identixia/face-kit/
+node_modules/
+Pods/
+vendor/
+# Builds
+build/
+bin/
+obj/
+.gradle/
+.dart_tool/
+artifacts/
+__pycache__/
+.DS_Store
+local.properties

@@ -1,0 +1,49 @@
+name: Identixia
+options:
+  bundleIdPrefix: com.identixia
+packages:
+  IdentixiaFace:
+    url: https://github.com/identixia-IDV/identixia-face-apple
+    exactVersion: 2.0.4
+targets:
+  Identixia:
+    type: application
+    platform: iOS
+    deploymentTarget: '16.0'
+    sources:
+      - path: App
+      - path: config.yaml
+        buildPhase: resources
+      - path: project.json
+        buildPhase: resources
+      - path: grant.json
+        buildPhase: resources
+      - path: license.txt
+        buildPhase: resources
+    dependencies:
+      - package: IdentixiaFace
+        product: IdentixiaFaceUI
+    settings:
+      base:
+        PRODUCT_NAME: Identixia
+        PRODUCT_BUNDLE_IDENTIFIER: com.identixia.evaluation.full
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: '2.0.4'
+        CURRENT_PROJECT_VERSION: '2'
+        INFOPLIST_KEY_CFBundleDisplayName: Identixia
+        INFOPLIST_KEY_NSCameraUsageDescription: The camera is used to capture faces for tracking, enrollment, and the active liveness check
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SWIFT_VERSION: '5.0'
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UIUserInterfaceStyle: Light
+        TARGETED_DEVICE_FAMILY: '1,2'
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ''
+    postBuildScripts:
+      - name: Bundle models from config.yaml
+        basedOnDependencyAnalysis: false
+        script: |
+          python3 "$PROJECT_DIR/scripts/bundle_models.py" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/models"

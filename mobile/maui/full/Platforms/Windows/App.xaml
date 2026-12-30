@@ -1,0 +1,8 @@
+<maui:MauiWinUIApplication
+    x:Class="Identixia.Workspace.WinUI.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:maui="using:Microsoft.Maui"
+    xmlns:local="using:Identixia.Workspace.WinUI">
+
+</maui:MauiWinUIApplication>

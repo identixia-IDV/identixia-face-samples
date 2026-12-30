@@ -1,0 +1,54 @@
+{
+  "name": "Identixia Liveness",
+  "target": ".NET MAUI \u00b7 on device",
+  "kind": "mobile",
+  "feature": "liveness",
+  "intro": "Active liveness challenges and passive presentation-attack detection.",
+  "tier": "liveness",
+  "operations": [
+    "detectFaces",
+    "estimateHeadPose",
+    "getFaceAttributes",
+    "getFaceLandmarks",
+    "assessFaceQuality",
+    "detectPresentationAttack",
+    "getMachineCode",
+    "getLicenseStatus",
+    "activateLicense"
+  ],
+  "modelFiles": [
+    "attributes/attributes-m3.ixm",
+    "detection/detection-m1.ixm",
+    "detection/detection-m2.ixm",
+    "detection/detection-m3.ixm",
+    "detection/detection-m4.ixm",
+    "eyes/eyes-m1.ixm",
+    "landmarks/landmarks-m1.ixm",
+    "landmarks/landmarks-m2.ixm",
+    "liveness/liveness-m1.ixm",
+    "liveness/liveness-m2.ixm",
+    "liveness/liveness-m3.ixm",
+    "liveness/liveness-m4.ixm",
+    "quality/quality-m1.ixm",
+    "quality/quality-m2.ixm",
+    "quality/quality-m3.ixm"
+  ],
+  "defaults": {
+    "detection": {
+      "maxFaces": 10,
+      "minFaceSize": 40,
+      "precision": 0.5,
+      "filterThreshold": 0.5,
+      "autoOrient": true,
+      "faceSelection": "all"
+    },
+    "identity": {
+      "autoCaptureQuality": 0.6,
+      "autoCaptureSeconds": 8
+    },
+    "liveness": {
+      "threshold": 0.5,
+      "actions": 3
+    }
+  }
+}

@@ -1,0 +1,47 @@
+name: Identixia
+options:
+  bundleIdPrefix: com.identixia
+packages:
+  IdentixiaFace:
+    path: ../../../../packages/apple
+targets:
+  Identixia:
+    type: application
+    platform: macOS
+    deploymentTarget: '13.0'
+    sources:
+      - path: App
+      - path: config.yaml
+        buildPhase: resources
+      - path: project.json
+        buildPhase: resources
+      - path: grant.json
+        buildPhase: resources
+      - path: license.txt
+        buildPhase: resources
+    dependencies:
+      - package: IdentixiaFace
+        product: IdentixiaFaceUI
+    settings:
+      base:
+        PRODUCT_NAME: Identixia Liveness
+        PRODUCT_BUNDLE_IDENTIFIER: com.identixia.desktop.liveness
+        GENERATE_INFOPLIST_FILE: YES
+        MARKETING_VERSION: '2.0.4'
+        CURRENT_PROJECT_VERSION: '2'
+        INFOPLIST_KEY_CFBundleDisplayName: Identixia Liveness
+        INFOPLIST_KEY_NSCameraUsageDescription: The camera is used to capture faces for tracking, enrollment, and the active liveness check
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SWIFT_VERSION: '5.0'
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
+        ARCHS: arm64
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: '-'
+        ENABLE_HARDENED_RUNTIME: NO
+    postBuildScripts:
+      - name: Bundle models from config.yaml
+        basedOnDependencyAnalysis: false
+        script: |
+          python3 "$PROJECT_DIR/scripts/bundle_models.py" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/models"

@@ -1,0 +1,9 @@
+plugins { id 'application' }
+repositories { mavenCentral() }
+dependencies {
+ implementation platform('org.springframework.boot:spring-boot-dependencies:3.4.0')
+ implementation 'org.springframework.boot:spring-boot-starter-web'
+ implementation files('facesdk-native-2.0.4.jar')
+}
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+application { mainClass = 'com.identixia.evaluation.EvaluationApplication' }

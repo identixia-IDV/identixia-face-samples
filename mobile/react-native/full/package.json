@@ -1,0 +1,39 @@
+{
+  "name": "identixia-react-native-full",
+  "version": "2.0.4",
+  "private": true,
+  "description": "Identixia Face Suite on React Native: the Identixia workspace running the SDK on the phone.",
+  "scripts": {
+    "setup": "npm install && node scripts/setup.mjs",
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "macos": "react-native run-macos",
+    "windows": "react-native run-windows",
+    "start": "react-native start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@identixia/react-native-face-sdk": "2.0.4",
+    "react": "18.3.1",
+    "react-native": "0.76.9",
+    "react-native-macos": "^0.76.12",
+    "react-native-webview": "13.12.5",
+    "react-native-windows": "0.76.17"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "15.0.1",
+    "@react-native-community/cli-platform-android": "15.0.1",
+    "@react-native-community/cli-platform-ios": "15.0.1",
+    "@react-native/babel-preset": "0.76.9",
+    "@react-native/metro-config": "0.76.9",
+    "@react-native/typescript-config": "0.76.9",
+    "@types/react": "^18.2.6",
+    "typescript": "5.0.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

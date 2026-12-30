@@ -1,0 +1,13 @@
+{
+  "name": "identixia-wasm-recognition",
+  "version": "2.0.4",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/update_kit.mjs",
+    "start": "python3 serve.py"
+  },
+  "dependencies": {
+    "@identixia/face-kit": "2.0.4"
+  }
+}

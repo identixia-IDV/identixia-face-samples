@@ -1,0 +1,6 @@
+{
+  "name": "identixia/sample",
+  "require": {
+    "identixia/facesdk-native": "2.0.4"
+  }
+}

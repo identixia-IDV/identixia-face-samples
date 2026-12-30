@@ -1,0 +1,689 @@
+{
+  "info": {
+    "_postman_id": "identixia-face-suite-web-server",
+    "name": "Identixia Face Suite (web server)",
+    "description": "Calls the Identixia evaluation / self-hosted HTTP server (`app.py`): `GET /config`, `GET /ready`, and `POST /execute` with `ix.face/1` JSON. Import `Identixia-Face-Suite.local.postman_environment.json` and set `imageBase64` (or `imagePath` in Postman desktop).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:9470"
+    },
+    {
+      "key": "faceToken",
+      "value": ""
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const token = pm.environment.get('faceToken') || pm.collectionVariables.get('faceToken');",
+          "if (token) {",
+          "  pm.request.headers.upsert({ key: 'Authorization', value: 'Bearer ' + token });",
+          "} else {",
+          "  pm.request.headers.remove('Authorization');",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Server",
+      "item": [
+        {
+          "name": "GET /config",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/config",
+            "description": "Product metadata: tier, operations list, defaults."
+          }
+        },
+        {
+          "name": "GET /ready",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/ready",
+            "description": "Model warm-up progress while `app.py` starts."
+          }
+        }
+      ]
+    },
+    {
+      "name": "License",
+      "item": [
+        {
+          "name": "getLicenseStatus",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"getLicenseStatus\",\n  \"input\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `getLicenseStatus` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "getMachineCode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"getMachineCode\",\n  \"input\": {}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `getMachineCode` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "activateLicense",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"activateLicense\",\n  \"input\": {\n    \"license\": \"{{licenseKey}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "Paste a production or evaluation key into `licenseKey`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Detection and attributes",
+      "item": [
+        {
+          "name": "detectFaces",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"detectFaces\",\n  \"input\": {\n    \"media\": {\n      \"image\": {\n        \"base64\": \"{{imageBase64}}\"\n      }\n    }\n  },\n  \"options\": {\n    \"maxFaces\": 10\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `detectFaces` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "assessFaceQuality",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"assessFaceQuality\",\n  \"input\": {\n    \"media\": {\n      \"image\": {\n        \"base64\": \"{{imageBase64}}\"\n      }\n    }\n  },\n  \"options\": {\n    \"faceSelection\": \"all\",\n    \"maxFaces\": 10\n  },\n  \"fields\": [\n    \"faces.quality\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `assessFaceQuality` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "analyzeFaces",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"analyzeFaces\",\n  \"input\": {\n    \"media\": {\n      \"image\": {\n        \"base64\": \"{{imageBase64}}\"\n      }\n    }\n  },\n  \"options\": {\n    \"faceSelection\": \"all\",\n    \"maxFaces\": 10\n  },\n  \"fields\": [\n    \"faces.boundingBox\",\n    \"faces.attributes\",\n    \"faces.estimatedAgeYears\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `analyzeFaces` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "getFaceAttributes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"getFaceAttributes\",\n  \"input\": {\n    \"media\": {\n      \"image\": {\n        \"base64\": \"{{imageBase64}}\"\n      }\n    }\n  },\n  \"options\": {\n    \"faceSelection\": \"all\",\n    \"maxFaces\": 10\n  },\n  \"fields\": [\n    \"faces.attributes\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `getFaceAttributes` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "estimateHeadPose",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"estimateHeadPose\",\n  \"input\": {\n    \"media\": {\n      \"image\": {\n        \"base64\": \"{{imageBase64}}\"\n      }\n    }\n  },\n  \"options\": {\n    \"faceSelection\": \"largest\"\n  },\n  \"fields\": [\n    \"faces.headPose\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `estimateHeadPose` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "estimateAge",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"estimateAge\",\n  \"input\": {\n    \"media\": {\n      \"image\": {\n        \"base64\": \"{{imageBase64}}\"\n      }\n    }\n  },\n  \"options\": {\n    \"faceSelection\": \"largest\"\n  },\n  \"fields\": [\n    \"faces.estimatedAgeYears\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `estimateAge` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "getFaceLandmarks",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"getFaceLandmarks\",\n  \"input\": {\n    \"media\": {\n      \"image\": {\n        \"base64\": \"{{imageBase64}}\"\n      }\n    }\n  },\n  \"options\": {\n    \"faceSelection\": \"largest\"\n  },\n  \"fields\": [\n    \"faces.landmarks\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `getFaceLandmarks` via the web server dispatcher."
+          }
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const path = pm.environment.get('imagePath');",
+              "if (path && typeof require === 'function') {",
+              "  try {",
+              "    const fs = require('fs');",
+              "    if (!pm.environment.get('imageBase64')) {",
+              "      pm.environment.set('imageBase64', fs.readFileSync(path).toString('base64'));",
+              "    }",
+              "  } catch (e) { console.warn('imagePath:', e.message); }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Recognition",
+      "item": [
+        {
+          "name": "compareFaces",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"compareFaces\",\n  \"input\": {\n    \"probe\": {\n      \"subject\": {\n        \"image\": {\n          \"base64\": \"{{imageBase64}}\"\n        }\n      }\n    },\n    \"reference\": {\n      \"subject\": {\n        \"image\": {\n          \"base64\": \"{{imageBase64B}}\"\n        }\n      }\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "Set `imageBase64B` to a second portrait."
+          }
+        },
+        {
+          "name": "verifyFace",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"verifyFace\",\n  \"input\": {\n    \"probe\": {\n      \"subject\": {\n        \"image\": {\n          \"base64\": \"{{imageBase64}}\"\n        }\n      }\n    },\n    \"reference\": {\n      \"subject\": {\n        \"image\": {\n          \"base64\": \"{{imageBase64B}}\"\n        }\n      }\n    }\n  },\n  \"options\": {\n    \"policy\": \"verify.selfie.v1\",\n    \"threshold\": 0.7,\n    \"faceSelection\": \"largest\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `verifyFace` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "extractFaceTemplate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"extractFaceTemplate\",\n  \"input\": {\n    \"source\": {\n      \"subject\": {\n        \"image\": {\n          \"base64\": \"{{imageBase64}}\"\n        }\n      }\n    }\n  },\n  \"options\": {\n    \"faceSelection\": \"largest\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `extractFaceTemplate` via the web server dispatcher."
+          }
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const path = pm.environment.get('imagePath');",
+              "if (path && typeof require === 'function') {",
+              "  try {",
+              "    const fs = require('fs');",
+              "    if (!pm.environment.get('imageBase64')) {",
+              "      pm.environment.set('imageBase64', fs.readFileSync(path).toString('base64'));",
+              "    }",
+              "  } catch (e) { console.warn('imagePath:', e.message); }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gallery (1:N)",
+      "item": [
+        {
+          "name": "createGallery",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"createGallery\",\n  \"input\": {\n    \"galleryId\": \"{{galleryId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `createGallery` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "enrollFace",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"enrollFace\",\n  \"input\": {\n    \"galleryId\": \"{{galleryId}}\",\n    \"subjectId\": \"{{subjectId}}\",\n    \"source\": {\n      \"subject\": {\n        \"image\": {\n          \"base64\": \"{{imageBase64}}\"\n        }\n      }\n    }\n  },\n  \"idempotencyKey\": \"postman-enroll-1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `enrollFace` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "listEnrollments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"listEnrollments\",\n  \"input\": {\n    \"galleryId\": \"{{galleryId}}\",\n    \"limit\": 200\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `listEnrollments` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "identifyFace",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"identifyFace\",\n  \"input\": {\n    \"galleryId\": \"{{galleryId}}\",\n    \"probe\": {\n      \"subject\": {\n        \"image\": {\n          \"base64\": \"{{imageBase64}}\"\n        }\n      }\n    }\n  },\n  \"options\": {\n    \"topK\": 5,\n    \"rankBy\": \"similarity\",\n    \"policy\": \"verify.selfie.v1\",\n    \"threshold\": 0.7,\n    \"faceSelection\": \"largest\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `identifyFace` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "getGalleryStatus",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"getGalleryStatus\",\n  \"input\": {\n    \"galleryId\": \"{{galleryId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `getGalleryStatus` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "removeEnrollment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"removeEnrollment\",\n  \"input\": {\n    \"galleryId\": \"{{galleryId}}\",\n    \"subjectId\": \"{{subjectId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `removeEnrollment` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "deleteGallery",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"deleteGallery\",\n  \"input\": {\n    \"galleryId\": \"{{galleryId}}\",\n    \"confirmId\": \"{{galleryId}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `deleteGallery` via the web server dispatcher."
+          }
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const path = pm.environment.get('imagePath');",
+              "if (path && typeof require === 'function') {",
+              "  try {",
+              "    const fs = require('fs');",
+              "    if (!pm.environment.get('imageBase64')) {",
+              "      pm.environment.set('imageBase64', fs.readFileSync(path).toString('base64'));",
+              "    }",
+              "  } catch (e) { console.warn('imagePath:', e.message); }",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Liveness",
+      "item": [
+        {
+          "name": "detectPresentationAttack",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"detectPresentationAttack\",\n  \"input\": {\n    \"media\": {\n      \"image\": {\n        \"base64\": \"{{imageBase64}}\"\n      }\n    }\n  },\n  \"options\": {\n    \"policy\": \"liveness.passive.v1\",\n    \"faceSelection\": \"largest\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `detectPresentationAttack` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "detectDeepfake",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"detectDeepfake\",\n  \"input\": {\n    \"media\": {\n      \"image\": {\n        \"base64\": \"{{imageBase64}}\"\n      }\n    }\n  },\n  \"options\": {\n    \"policy\": \"deepfake.v1\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "`ix.face/1` operation `detectDeepfake` via the web server dispatcher."
+          }
+        },
+        {
+          "name": "assessLiveness (temporal)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"schema\": \"ix.face/1\",\n  \"operation\": \"assessLiveness\",\n  \"input\": {\n    \"media\": {\n      \"frames\": [\n        {\n          \"frameSequence\": 1,\n          \"image\": {\n            \"base64\": \"{{imageBase64}}\"\n          }\n        },\n        {\n          \"frameSequence\": 2,\n          \"image\": {\n            \"base64\": \"{{imageBase64}}\"\n          }\n        },\n        {\n          \"frameSequence\": 3,\n          \"image\": {\n            \"base64\": \"{{imageBase64}}\"\n          }\n        },\n        {\n          \"frameSequence\": 4,\n          \"image\": {\n            \"base64\": \"{{imageBase64}}\"\n          }\n        },\n        {\n          \"frameSequence\": 5,\n          \"image\": {\n            \"base64\": \"{{imageBase64}}\"\n          }\n        }\n      ]\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/execute",
+            "description": "Five identical frames often fail temporal liveness; use real video frames in production."
+          }
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const path = pm.environment.get('imagePath');",
+              "if (path && typeof require === 'function') {",
+              "  try {",
+              "    const fs = require('fs');",
+              "    if (!pm.environment.get('imageBase64')) {",
+              "      pm.environment.set('imageBase64', fs.readFileSync(path).toString('base64'));",
+              "    }",
+              "  } catch (e) { console.warn('imagePath:', e.message); }",
+              "}"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

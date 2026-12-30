@@ -1,0 +1,38 @@
+name: identixia_evaluation
+description: Identixia Face Suite evaluation app on the Identixia Face SDK.
+version: 2.0.4+2005
+publish_to: none
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  identixia_facesdk:
+    git:
+      url: https://github.com/identixia-IDV/identixia-face-flutter
+      ref: v2.0.4-fix.1
+  camera: ^0.12.0
+  http: ^1.6.0
+  image: ^4.3.0
+  image_picker: ^1.2.3
+  path_provider: ^2.1.6
+  shared_preferences: ^2.5.0
+# shared_preferences_android 2.5 reads preferences through package:jni, which fails on start in release builds
+# ("No JNI instance is available"); 2.4 uses platform channels.
+dependency_overrides:
+  shared_preferences_android: 2.4.28
+flutter:
+  uses-material-design: true
+  config:
+    enable-swift-package-manager: false
+  assets:
+    - assets/logo.png
+    - assets/logo-white.png
+    - assets/project.json
+    - assets/config.yaml
+    - assets/runtime/
+    - assets/runtime/android/
+    - assets/runtime/ios/
+    - assets/runtime/macos/
+    - assets/runtime/windows/
+    - assets/runtime/linux/

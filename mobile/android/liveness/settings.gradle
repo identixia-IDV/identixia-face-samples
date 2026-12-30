@@ -1,0 +1,27 @@
+pluginManagement {
+    def cache = new File(System.getProperty("user.home"), ".gradle/identixia-offline-m2")
+    repositories { google(); mavenCentral(); gradlePluginPortal(); if (cache.isDirectory()) maven { url cache.toURI() } }
+}
+def offline = new File(System.getProperty("user.home"), ".gradle/identixia-offline-m2")
+dependencyResolutionManagement {
+    repositories {
+        // GitHub Packages needs a token even for public packages. With IDENTIXIA_MAVEN_USER and IDENTIXIA_MAVEN_TOKEN
+        // (scope read:packages) the SDK comes from there; without them, from the copy shipped in maven/.
+        def mavenUser = System.getenv("IDENTIXIA_MAVEN_USER")
+        def mavenToken = System.getenv("IDENTIXIA_MAVEN_TOKEN")
+        if (mavenUser && mavenToken) {
+            maven {
+                url "https://maven.pkg.github.com/identixia-IDV/identixia-face-android"
+                credentials { username = mavenUser; password = mavenToken }
+                content { includeGroup "com.identixia" }
+            }
+        } else {
+            maven { url file("maven").toURI() }
+        }
+        google()
+        mavenCentral()
+        if (offline.isDirectory()) maven { url offline.toURI() }
+    }
+}
+rootProject.name = "Identixia"
+include(":app")

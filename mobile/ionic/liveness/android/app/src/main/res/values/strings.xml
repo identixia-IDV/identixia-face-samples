@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Liveness</string>
+    <string name="title_activity_main">Liveness</string>
+    <string name="package_name">com.identixia.ionic.liveness</string>
+    <string name="custom_url_scheme">com.identixia.ionic.liveness</string>
+</resources>
