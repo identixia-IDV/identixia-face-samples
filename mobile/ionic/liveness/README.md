@@ -41,7 +41,7 @@ Run this command from the project folder with Python 3.9 or later. On Windows, u
 python3 scripts/get_machine_code.py
 ```
 
-The helper prints the configured sample ID. Confirm the final Android `applicationId` or iOS bundle identifier for your build, including any debug suffix. Mobile licenses do not use a machine code. For a desktop deployment, run `python3 scripts/get_machine_code.py --desktop` on the target computer with its native SDK installed. Send the resulting `IXMC2.` code privately.
+The helper prints the configured sample ID. Confirm the final Android `applicationId` or iOS bundle identifier for your build, including any debug suffix. Mobile licenses do not use a machine code. For a desktop deployment, run `python3 scripts/fetch_sdk.py` from the project folder if the desktop SDK is missing. Then run `python3 scripts/get_machine_code.py --desktop` on the target computer with its native SDK installed. Send the resulting `IXMC2.` code privately.
 
 [Request an evaluation license](https://docs.identixia.com/document-sdk-samples-and-support/request-a-license-and-support) for **Ionic · Liveness · 2.0.4**. Send the final Android application ID or iOS bundle identifier for each target, including debug suffixes.
 
