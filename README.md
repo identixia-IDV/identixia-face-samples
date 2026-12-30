@@ -32,3 +32,5 @@ See [release downloads](https://github.com/identixia-IDV/identixia-face-samples/
 4. Run the app and confirm its license is active before deploying it.
 
 See the [Face SDK integration guide](https://docs.identixia.com/face-sdk/integration-guide) and [versioned API reference](https://downloads.identixia.com/facesdk/2.0.4/docs/README.md).
+
+For license requests, file placement, and recovery, see [Get a license, grant, packages, and models](docs/setup/downloads.md).
