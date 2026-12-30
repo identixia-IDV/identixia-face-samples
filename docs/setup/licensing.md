@@ -1,13 +1,13 @@
-# Licensing
+# Licensing <a href="#licensing" id="licensing"></a>
 
-The license check runs offline inside the SDK. A key is bound to where it may run, and the SDK refuses to work until a matching key is active. The full format is in [the versioned SDK license reference](https://downloads.identixia.com/facesdk/2.0.4/docs/license.md).
+The license check runs offline inside the SDK. A key is bound to where it may run, and the SDK refuses to work until a matching key is active. The full format is in [the license reference](https://docs.identixia.com/facesdk/index-reference/license).
 
-For the request, installation, and repair workflow, see [Get a license, grant, packages, and models](downloads.md).
+[Request a license or renewal](https://docs.identixia.com/document-sdk-samples-and-support/request-a-license-and-support) · [Install the license and grant](downloads.md#put-the-files-in-place) · [Contact support](https://docs.identixia.com/document-sdk-samples-and-support/contact-us)
 
-## What a key is bound to
+## What a key is bound to <a href="#what-a-key-is-bound-to" id="what-a-key-is-bound-to"></a>
 
 | Where the SDK runs | Bound to | Request a key with |
-|---|---|---|
+| --- | --- | --- |
 | Linux, Windows, macOS server or desktop | The machine's hardware or OS id, hashed | The `IXMC2.` code from `getMachineCode` |
 | Docker or another Linux container | The host's machine id, mounted read-only into the container | The code from inside the container (see below) |
 | Android app | The app's package name (`applicationId`) | The package names, up to five |
@@ -16,23 +16,23 @@ For the request, installation, and repair workflow, see [Get a license, grant, p
 
 Phone and browser keys work on any device running that app or site; there is no per-device activation. Desktop and server keys work only on the machine whose code they were issued for.
 
-## Getting a desktop or server key
+## Getting a desktop or server key <a href="#getting-a-desktop-or-server-key" id="getting-a-desktop-or-server-key"></a>
 
 1. On the target machine, use the project guide's `ix_face_machine_code` command to get the code without opening models. If an SDK session is already open, call `getMachineCode` through the library (`sdk.execute(ctx, {"schema":"ix.face/1","operation":"getMachineCode","input":{}})`) or open the License tab of an evaluation product.
 2. Send the `IXMC2.` code to Identixia with the product type, the number of processes you will run, and whether the machine is a virtual machine or container.
-3. Install the key and the `grant.json` issued with it: call `activateLicense` with the key, or save `license.txt` and `grant.json` next to the SDK (the HTTP service reads `FACE_LICENSE` and `FACE_GRANT`). The grant opens only on the machine, app, or domain named in that license.
+3. For the GitHub service and desktop samples, place `license.txt` and `grant.json` beside the project’s `config.yaml`. For the standalone Python service, set `FACE_LICENSE` and `FACE_GRANT` to absolute file paths. Restart the service and verify activation. Installing a key through `activateLicense` still requires the matching grant.
 
-The machine code holds only a SHA-256 fingerprint of the machine id; the id itself never leaves the machine. Where the id comes from:
+The machine code includes platform information and a fingerprint of the machine ID. Share it privately. Where the id comes from:
 
 | OS | Id |
-|---|---|
+| --- | --- |
 | macOS | Hardware UUID |
 | Windows | `MachineGuid` in the registry |
 | Linux | `/etc/machine-id`, else `/var/lib/dbus/machine-id`, else the board UUID (root only) |
 
 A machine without a usable id (for example a container image with an empty `/etc/machine-id`) gets no fingerprint, and no key activates on it (`no_machine_id`). Such machines cannot share a key by accident.
 
-## Containers
+## Containers <a href="#containers" id="containers"></a>
 
 Mount the host's machine id read-only so every container on the host has the same code:
 
@@ -44,22 +44,22 @@ Request a key that allows containers (`allowDocker`, or `DOCKER` in its platform
 
 `maxInstances` limits how many SDK processes hold the key at once on one machine. Containers count against the same limit only when they share `/dev/shm` (`--ipc=host`); otherwise each container counts its own.
 
-## License status
+## License status <a href="#license-status" id="license-status"></a>
 
 `getLicenseStatus` returns `active`, `tier`, `licenseId`, `customer`, `issuedAt`, `expiry`, `daysRemaining`, the bindings (`boundTo`), and `permissions`:
 
 | Field | Contents |
-|---|---|
+| --- | --- |
 | `permissions.features` | What the key allows: `detection`, `landmarks`, `headPose`, `quality`, `bestShot`, `eyesOpen`, `smile`, `attributes`, `demographics`, `tracking`, `reidentification`, `templates`, `verification`, `identification`, `gallery`, `passiveLiveness`, `activeLiveness`, `deepfake` |
 | `permissions.operations` | The operations this key lets this SDK run |
 | `permissions.deniedOperations` | The operations this SDK has but the key refuses |
 
 The License page of every evaluation product shows the features as chips and the allowed and denied operations.
 
-Without an active license it returns `active: false` and a `reason`:
+Check `result.active` even if `metadata.status` is zero. A successful status query can report an inactive key. Compare the [active and expired examples](https://docs.identixia.com/facesdk/api/index#getlicensestatus). An inactive key includes a `reason`.
 
 | Reason | Meaning | Fix |
-|---|---|---|
+| --- | --- | --- |
 | `not_activated` | No key installed | Install your key |
 | `malformed` | The text is not a key (often a copy-paste cut) | Copy the whole key on one line |
 | `license_version` | An `IX1.` key from SDK 1.x | Ask for a 2.0 key |
@@ -81,15 +81,15 @@ Without an active license it returns `active: false` and a `reason`:
 
 A refused key never replaces an active one. When the expiry date passes while the SDK is running, the license turns inactive with `expired`, and every operation except licensing calls fails with `not_licensed`.
 
-## Tiers
+## Tiers <a href="#tiers" id="tiers"></a>
 
 | Tier | Features | Product type |
-|---|---|---|
+| --- | --- | --- |
 | `recognition` | Detection, landmarks, pose, quality, eyes open, smile, attributes, demographics and age, templates, comparison, verification, galleries, tracking with re-identification | Recognition |
 | `liveness` | Detection, landmarks, pose, quality, eyes open, smile, presentation attack, deepfake, multi-frame and active liveness | Liveness |
 | `recognition+liveness`, `full` | Everything | Full |
 
-## Security notes
+## Security notes <a href="#security-notes" id="security-notes"></a>
 
 - Keys are signed with Ed25519. The library holds only the public key, so nothing extracted from a shipped app or library can produce or alter a key.
 - The browser check runs in the visitor's browser. It stops another site from using your key as shipped, but code running on a visitor's machine can always be modified. Keep decisions that matter (account opening, payments) on a licensed server, for example with the server-verified active liveness flow, whose signed result your backend checks.

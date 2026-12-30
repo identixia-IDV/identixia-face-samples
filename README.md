@@ -1,44 +1,52 @@
-# Face Recognition and Liveness Detection Sample Apps | Identixia Face SDK
+# Face recognition and liveness detection samples
 
-Complete apps for Identixia FaceSDK 2.0.4: the web service, desktop apps, the browser app, and mobile apps for Android, iOS, Flutter,
-React Native, Capacitor, Ionic, and .NET MAUI. Each comes as `full`, `liveness`, and `recognition`; the service as `full`.
+**Identixia FaceSDK 2.0.4** · [Request an evaluation license](https://docs.identixia.com/document-sdk-samples-and-support/request-a-license-and-support) · [Documentation](https://docs.identixia.com/facesdk/face-sdk) · [Support](https://docs.identixia.com/document-sdk-samples-and-support/contact-us)
 
-## Choose a download path
+Try face verification, passive selfie checks and active camera challenges with a working sample before you integrate the SDK.
 
-| Path | What you get | What to do next |
+## Where should I start?
+
+| Goal | Open this sample | First result |
 | --- | --- | --- |
-| [Project ZIPs](https://github.com/identixia-IDV/identixia-face-samples/releases/tag/v2.0.4) | Project source, Identixia SDK artifacts, and models | Extract the ZIP. For the server, extract its companion model ZIPs into the same parent folder. Follow the bundled README for licensing and any build tools or third-party dependencies. |
-| Git clone | Project source, configuration, and setup scripts | Choose a project below. Run `python3 scripts/fetch_models.py` inside it. Server and desktop projects also use `python3 scripts/fetch_sdk.py`. Other projects install their pinned SDK through npm, GitHub Packages Maven, Swift Package Manager, the Flutter Git tag, or NuGet. |
+| Try the UI in a browser | [WebAssembly Full](wasm/full/README.md) | Detect a face in a photo, then try a live challenge. |
+| Test a backend | [Python REST API](service/full/README.md) | Send a verification request and compare the verdict with the workspace. |
+| Compare two faces on a phone | [Android Recognition](mobile/android/recognition/README.md) or [iOS Recognition](mobile/ios/recognition/README.md) | Compare two photos of one person, then change the second person. |
+| Test a camera for presentation attacks | [Flutter Liveness](mobile/flutter/liveness/README.md) | Compare a live selfie with a printed portrait. |
 
-The models and native runtimes come from [Cloudflare R2](https://downloads.identixia.com/facesdk/2.0.4/FILES.json). The R2 manifest also lists individual SDK binaries and bindings. Use the registry or Git tag in the project README for managed packages.
+**Download a sample** from the [2.0.4 release](https://github.com/identixia-IDV/identixia-face-samples/releases/tag/v2.0.4). Choose the project ZIP ending in `-docs.2.zip`. The server also requires both companion model archives. Follow the [download guide](docs/setup/downloads.md) to verify checksums.
 
-**You need a license from [Identixia](https://identixia.com): `license.txt` and `grant.json`, bound to your computer, app id, or domain.**
-Neither download includes credentials. If Identixia sends a `catalog.ixm` with your license, put it in `models/` before fetching models.
+**Or clone the source** and open the README for the project you want to run. The project guide shows how to fetch the matching models and dependencies.
 
-## Find a sample by platform
 
-| Platform | Sample editions |
-| --- | --- |
-| Server and REST API | [Full](service/full/README.md) |
-| Desktop | [Full](desktop/full/README.md) · [Recognition](desktop/recognition/README.md) · [Liveness](desktop/liveness/README.md) |
-| WebAssembly | [Full](wasm/full/README.md) · [Recognition](wasm/recognition/README.md) · [Liveness](wasm/liveness/README.md) |
-| Android | [Full](mobile/android/full/README.md) · [Recognition](mobile/android/recognition/README.md) · [Liveness](mobile/android/liveness/README.md) |
-| iOS | [Full](mobile/ios/full/README.md) · [Recognition](mobile/ios/recognition/README.md) · [Liveness](mobile/ios/liveness/README.md) |
-| Flutter | [Full](mobile/flutter/full/README.md) · [Recognition](mobile/flutter/recognition/README.md) · [Liveness](mobile/flutter/liveness/README.md) |
-| React Native | [Full](mobile/react-native/full/README.md) · [Recognition](mobile/react-native/recognition/README.md) · [Liveness](mobile/react-native/liveness/README.md) |
-| Capacitor | [Full](mobile/capacitor/full/README.md) · [Recognition](mobile/capacitor/recognition/README.md) · [Liveness](mobile/capacitor/liveness/README.md) |
-| Ionic | [Full](mobile/ionic/full/README.md) · [Recognition](mobile/ionic/recognition/README.md) · [Liveness](mobile/ionic/liveness/README.md) |
-| .NET MAUI | [Full](mobile/maui/full/README.md) · [Recognition](mobile/maui/recognition/README.md) · [Liveness](mobile/maui/liveness/README.md) |
+```sh
+git clone https://github.com/identixia-IDV/identixia-face-samples.git
+cd identixia-face-samples
+```
 
-See [release downloads](https://github.com/identixia-IDV/identixia-face-samples/releases) for project bundles with models and SDK packages.
+Both distributions need an issued license and matching grant. For a browser trial, request `localhost`. For a mobile app, give the application ID or bundle ID. For a desktop or service, request a license for the target machine.
 
-## Start
+## Choose a platform and edition
 
-1. Choose the sample by platform and edition. Use the source checkout or download its project ZIP from the [versioned release](https://github.com/identixia-IDV/identixia-face-samples/releases/tag/v2.0.4).
-2. Follow the README for your distribution. Source checkouts fetch models and SDK packages. The ZIPs include the Identixia packages and models, with two companion model ZIPs for the server.
-3. [Request your license and grant](https://docs.identixia.com/guides/request-a-license-and-support) and place both files as instructed for your platform.
-4. Run the app and confirm its license is active before deploying it.
+**Full** combines recognition and liveness. **Recognition** compares faces and supports tracking. **Liveness** checks a live capture. The server ships as Full, with operations controlled by the license.
 
-See the [Face SDK integration guide](https://docs.identixia.com/face-sdk/integration-guide) and [versioned API reference](https://downloads.identixia.com/facesdk/2.0.4/docs/README.md).
+| Platform | Full | Recognition | Liveness |
+| --- | --- | --- | --- |
+| Python REST API | [Full](service/full/README.md) | — | — |
+| Windows, Linux and macOS | [Full](desktop/full/README.md) | [Recognition](desktop/recognition/README.md) | [Liveness](desktop/liveness/README.md) |
+| Native macOS | [Full](desktop/full/macos/README.md) | [Recognition](desktop/recognition/macos/README.md) | [Liveness](desktop/liveness/macos/README.md) |
+| WebAssembly | [Full](wasm/full/README.md) | [Recognition](wasm/recognition/README.md) | [Liveness](wasm/liveness/README.md) |
+| Android | [Full](mobile/android/full/README.md) | [Recognition](mobile/android/recognition/README.md) | [Liveness](mobile/android/liveness/README.md) |
+| iOS | [Full](mobile/ios/full/README.md) | [Recognition](mobile/ios/recognition/README.md) | [Liveness](mobile/ios/liveness/README.md) |
+| Flutter | [Full](mobile/flutter/full/README.md) | [Recognition](mobile/flutter/recognition/README.md) | [Liveness](mobile/flutter/liveness/README.md) |
+| React Native | [Full](mobile/react-native/full/README.md) | [Recognition](mobile/react-native/recognition/README.md) | [Liveness](mobile/react-native/liveness/README.md) |
+| Capacitor | [Full](mobile/capacitor/full/README.md) | [Recognition](mobile/capacitor/recognition/README.md) | [Liveness](mobile/capacitor/liveness/README.md) |
+| Ionic | [Full](mobile/ionic/full/README.md) | [Recognition](mobile/ionic/recognition/README.md) | [Liveness](mobile/ionic/liveness/README.md) |
+| .NET MAUI | [Full](mobile/maui/full/README.md) | [Recognition](mobile/maui/recognition/README.md) | [Liveness](mobile/maui/liveness/README.md) |
 
-For license requests, file placement, and recovery, see [Get a license, grant, packages, and models](docs/setup/downloads.md).
+## Check your results
+
+Start with one clear portrait and a blank frame. Then use the test table in the project README. Keep the device and threshold fixed when comparing two runs.
+
+[Evaluation worksheet](docs/evaluation.md) · [API examples](https://docs.identixia.com/facesdk/api/index) · [Production deployment](https://docs.identixia.com/facesdk/deployment)
+
+![Face detection controls in the FaceSDK browser sample](wasm/full/docs/screenshot.jpg)
