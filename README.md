@@ -26,21 +26,9 @@ See [release downloads](https://github.com/identixia-IDV/identixia-face-samples/
 
 ## Start
 
-In the product's folder:
+1. Choose the sample by platform and edition. Use the source checkout or download its project ZIP from the [versioned release](https://github.com/identixia-IDV/identixia-face-samples/releases/tag/v2.0.4).
+2. Follow the README for your distribution. Source checkouts fetch models and SDK packages. The ZIPs include the Identixia packages and models, with two companion model ZIPs for the server.
+3. [Request your license and grant](https://docs.identixia.com/guides/request-a-license-and-support) and place both files as instructed for your platform.
+4. Run the app and confirm its license is active before deploying it.
 
-1. `python3 scripts/fetch_models.py` downloads the models.
-2. `python3 scripts/fetch_sdk.py`, where the script exists, downloads the library for the service or a desktop app.
-3. Add your license:
-   - Service, desktop, browser, Android, iOS: put `license.txt` and `grant.json` next to `config.yaml`.
-   - Flutter: `assets/runtime/grant.json` and `assets/runtime/<android|ios>/license.txt`; for a desktop app both files in `assets/runtime/<system>/`.
-   - React Native, Capacitor, Ionic, .NET MAUI: `python3 scripts/set_license.py --grant grant.json --android ... --ios ...`; for a desktop app
-     both files in `desktop/<system>/`.
-4. Follow the product's own README to build and run it.
-
-Change the application id or bundle id to the one your license names. Set your own signing team in Xcode.
-
-- **Android** resolves the SDK from GitHub Packages: set `IDENTIXIA_MAVEN_USER` and `IDENTIXIA_MAVEN_TOKEN` (scope `read:packages`).
-- **Browser**: run `npm install` once.
-- **Service on Laravel**: `cp .env.example .env && php artisan key:generate`.
-
-Never commit your license, grant, or access token.
+See the [Face SDK integration guide](https://docs.identixia.com/face-sdk/integration-guide) and [versioned API reference](https://downloads.identixia.com/facesdk/2.0.4/docs/README.md).

@@ -1,50 +1,51 @@
-# Identixia Liveness for macOS
+# Native macOS Face Liveness Detection Sample | Identixia Face SDK
 
-**Native macOS Face Liveness Detection App (Swift, SwiftUI).** Private, fast, and ready to ship.
+Identixia Face SDK 2.0.4 sample for Native macOS, Liveness edition.
 
-![Version](https://img.shields.io/badge/version-2.0.4-0b5fff) ![Platform](https://img.shields.io/badge/platform-macOS-1f2937) ![Type](https://img.shields.io/badge/type-liveness-7c3aed) ![Processing](https://img.shields.io/badge/processing-on--device-059669)
+![Identixia Face SDK sample workspace](docs/screenshot.jpg)
 
-![Identixia Liveness for macOS](docs/screenshot.jpg)
+Download the SDK and model bundle from [GitHub Releases](https://github.com/identixia-IDV/identixia-face-samples/releases/tag/v2.0.4).
 
-Identixia Liveness brings face liveness detection and anti-spoofing: passive presentation-attack detection (PAD) on a single selfie and randomized active liveness challenges (turn, look, circle, blink, smile, open mouth), with face detection, head pose, landmarks, and quality checks to guide the user. Everything runs on the Mac, fully offline: no cloud, no per-call fees, and no
-images leaving the device.
+## Quick start
 
-## Highlights
+**Requirements.** macOS, Xcode, and XcodeGen. Configure your Apple signing team.
 
-- **Face detection**: finds every face in a photo or frame, with bounding box and confidence; up to 50 faces per image.
-- **Landmarks and head pose**: facial landmarks, and yaw, pitch, and roll in degrees for pose checks and guidance.
-- **Face image quality**: sharpness, lighting, pose, occlusion, and a best-shot score that decides whether a photo is good enough to enroll or match.
-- **Facial attributes**: smile, eyes open, glasses, headwear, mask and occlusion, used to guide liveness challenges.
-- **Passive liveness (PAD)**: presentation-attack detection on one selfie: printed photos, screen replays, and masks.
-- **Active liveness**: randomized challenges (turn, look up or down, circle, blink, smile, open mouth) with a passive check on every frame.
-- **One API everywhere**: the same `ix.face/1` requests on servers, desktops, browsers, Android, iOS, Flutter, React Native, Ionic, Capacitor, and .NET MAUI.
-- **Fast**: the on-device models, on this Mac.
-- **Accurate**: passive liveness with 0.4% APCER at 3.6% BPCER on device at threshold 0.5.
 
-## Run it in minutes
+
+If support issued a catalog with your grant, place it at `models/catalog.ixm` first.
+
+From this project folder, run `python3 scripts/fetch_models.py` to download the models.
+
+Complete the [Licensing](#licensing) steps before running the project.
+
+
 
 ```sh
-open Identixia.xcodeproj        # then press Run
-# or
-xcodebuild -project Identixia.xcodeproj -scheme Identixia -configuration Release -derivedDataPath build
+xcodegen generate
+open Identixia.xcodeproj
 ```
 
-Run `xcodegen generate` after editing `project.yml`. The build copies this type's models from the shared model folder
-into the app.
-
-## What you get
-
-The native SwiftUI app and its Xcode project; 6 face operations; 15 AI models (24.0 MB);
-and an evaluation license with the `liveness` tier, bound to this machine.
-
-## Documentation
-
-Open **[DOCUMENTATION.html](DOCUMENTATION.html)** for everything about this product: SDK integration with code, the API reference, configuration,
-licensing and activation, security, measured performance, deployment, and troubleshooting.
+In Xcode, set your signing team, choose the target, and press Run.
 
 ## Licensing
 
-Identixia Liveness is commercial software. To use it in production, get a license for your
-machines at [identixia.com](https://identixia.com).
+[Request a license and grant](https://docs.identixia.com/guides/request-a-license-and-support) for the liveness edition and the machine running the SDK.
+The public downloads contain no customer or evaluation credentials. Keep the files out of source control.
 
-<sub>Identixia Liveness 2.0.4 · Swift face SDK, SwiftUI biometrics, Apple silicon · liveness detection · anti-spoofing · biometrics · eKYC</sub>
+Place `license.txt` and `grant.json` next to this project's `config.yaml`.
+
+If Identixia provides a catalog with the grant, put it in the model folder before downloading or building.
+After launch, open **License** or call `getLicenseStatus`. Confirm the license is active, the tier and binding
+match the deployment, and the required operations are allowed. Renew before expiry.
+
+| If activation fails | Check |
+| --- | --- |
+| Missing grant or model | The grant and catalog match the model set and are in the paths documented above. |
+| Wrong machine, app, or domain | Match the target binding to the license or request a replacement. |
+| Expired or operation denied | Check the expiry and edition in `getLicenseStatus`. |
+
+## Documentation and support
+
+- [Full project guide](DOCUMENTATION.html)
+- [SDK integration guide](https://docs.identixia.com/face-sdk/integration-guide)
+- [Licensing and support](https://docs.identixia.com/guides/request-a-license-and-support)
