@@ -34,6 +34,16 @@ The model check should report a complete set. It does not validate your license.
 
 ### 2. Activate the sample
 
+**Get your license identifier**
+
+Run this command from the project folder with Python 3.9 or later. On Windows, use `py -3` in place of `python3`.
+
+```sh
+python3 scripts/get_machine_code.py
+```
+
+Run it on the target computer or inside the deployment container. Copy the `IXMC2.` code and send it privately with your license request. The helper uses the native SDK and needs no license or models.
+
 [Request an evaluation license](https://docs.identixia.com/document-sdk-samples-and-support/request-a-license-and-support) for **Windows, Linux and macOS · Liveness · 2.0.4**. Send the `IXMC2.` machine code from the target computer privately. If the app cannot start yet, use the [machine-code command](https://docs.identixia.com/facesdk/products/desktop/desktop-liveness#request-the-license-and-grant) after restoring the runtime.
 
 Place `license.txt` and `grant.json` beside this project’s `config.yaml` before starting or building the app. Keep the matching model catalog and grant together.

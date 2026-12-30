@@ -33,6 +33,16 @@ The model check should report a complete set. It does not validate your license.
 
 ### 2. Activate the sample
 
+**Get your license identifier**
+
+Run this command from the project folder with Python 3.9 or later. On Windows, use `py -3` in place of `python3`.
+
+```sh
+python3 scripts/get_machine_code.py
+```
+
+The helper prints the configured sample ID. Confirm the final iOS bundle identifier for your build, including any debug suffix. Mobile licenses do not use a machine code.
+
 [Request an evaluation license](https://docs.identixia.com/document-sdk-samples-and-support/request-a-license-and-support) for **iOS · Recognition · 2.0.4**. Send the bundle identifier of the signed iOS target.
 
 Place `license.txt` and `grant.json` beside this project’s `config.yaml` before starting or building the app. Keep the matching model catalog and grant together.

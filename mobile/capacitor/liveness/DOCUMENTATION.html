@@ -127,6 +127,12 @@ python3 scripts/fetch_models.py --check
 </code></pre></div>
 <p>The model check should report a complete set. It does not validate your license.</p>
 <h3>2. Activate the sample</h3>
+
+<p><strong>Get your license identifier</strong></p>
+<p>Run this command from the project folder with Python 3.9 or later. On Windows, use <code>py -3</code> in place of <code>python3</code>.</p>
+<pre><code class="language-sh">python3 scripts/get_machine_code.py
+</code></pre>
+<p>The helper prints the configured sample ID. Confirm the final Android <code>applicationId</code> or iOS bundle identifier for your build, including any debug suffix. Mobile licenses do not use a machine code. For a desktop deployment, run <code>python3 scripts/get_machine_code.py --desktop</code> on the target computer with its native SDK installed. Send the resulting <code>IXMC2.</code> code privately.</p>
 <p><a href="https://docs.identixia.com/document-sdk-samples-and-support/request-a-license-and-support">Request an evaluation license</a> for <strong>Capacitor · Liveness · 2.0.4</strong>. Send the final Android application ID or iOS bundle identifier for each target, including debug suffixes.</p>
 <p>Run the license helper <strong>before building</strong> in a private checkout. For Android, use the following command. For iOS, replace <code>--android</code> with <code>--ios</code> and use the iOS key.</p>
 <div class="code"><span class="lang">sh</span><button class="copy" type="button">Copy</button><pre><code class="language-sh">python3 scripts/set_license.py --grant grant.json --android license-android.txt

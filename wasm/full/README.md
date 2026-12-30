@@ -34,6 +34,16 @@ The model check should report a complete set. It does not validate your license.
 
 ### 2. Activate the sample
 
+**Get your license identifier**
+
+Run this command from the project folder with Python 3.9 or later. On Windows, use `py -3` in place of `python3`.
+
+```sh
+python3 scripts/get_machine_code.py
+```
+
+The helper lists configured hostnames. Request a license for the actual browser hostname, including `localhost` for local tests. Browser licenses do not use a machine code.
+
 [Request an evaluation license](https://docs.identixia.com/document-sdk-samples-and-support/request-a-license-and-support) for **WebAssembly · Full · 2.0.4**. Include `localhost` for the development server and any deployment hostnames. A hostname excludes the scheme, port and path.
 
 Place `license.txt` and `grant.json` beside this project’s `config.yaml` before starting or building the app. Keep the matching model catalog and grant together.

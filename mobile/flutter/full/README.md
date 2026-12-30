@@ -33,6 +33,16 @@ The model check should report a complete set. It does not validate your license.
 
 ### 2. Activate the sample
 
+**Get your license identifier**
+
+Run this command from the project folder with Python 3.9 or later. On Windows, use `py -3` in place of `python3`.
+
+```sh
+python3 scripts/get_machine_code.py
+```
+
+The helper prints the configured sample ID. Confirm the final Android `applicationId` or iOS bundle identifier for your build, including any debug suffix. Mobile licenses do not use a machine code. For a desktop deployment, run `python3 scripts/get_machine_code.py --desktop` on the target computer with its native SDK installed. Send the resulting `IXMC2.` code privately.
+
 [Request an evaluation license](https://docs.identixia.com/document-sdk-samples-and-support/request-a-license-and-support) for **Flutter · Full · 2.0.4**. Send the final Android application ID or iOS bundle identifier for each target, including debug suffixes.
 
 Place `grant.json` in `assets/runtime/` and `license.txt` in `assets/runtime/android/` or `assets/runtime/ios/`. Rebuild after changing either file. Keep the matching model catalog and grant together.

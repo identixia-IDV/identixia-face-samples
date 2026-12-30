@@ -18,7 +18,7 @@ Phone and browser keys work on any device running that app or site; there is no 
 
 ## Getting a desktop or server key <a href="#getting-a-desktop-or-server-key" id="getting-a-desktop-or-server-key"></a>
 
-1. On the target machine, use the project guide's `ix_face_machine_code` command to get the code without opening models. If an SDK session is already open, call `getMachineCode` through the library (`sdk.execute(ctx, {"schema":"ix.face/1","operation":"getMachineCode","input":{}})`) or open the License tab of an evaluation product.
+1. On the target machine, run `python3 scripts/get_machine_code.py` from the project folder to get the code without opening models. If an SDK session is already open, call `getMachineCode` through the library (`sdk.execute(ctx, {"schema":"ix.face/1","operation":"getMachineCode","input":{}})`) or open the License tab of an evaluation product.
 2. Send the `IXMC2.` code to Identixia with the product type, the number of processes you will run, and whether the machine is a virtual machine or container.
 3. For the GitHub service and desktop samples, place `license.txt` and `grant.json` beside the project’s `config.yaml`. For the standalone Python service, set `FACE_LICENSE` and `FACE_GRANT` to absolute file paths. Restart the service and verify activation. Installing a key through `activateLicense` still requires the matching grant.
 

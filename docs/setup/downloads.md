@@ -36,7 +36,7 @@ Both paths require your own `license.txt` and `grant.json`. If support sent a ma
 2. Include the binding for the actual deployment. For a server or desktop host, send the `IXMC2.` machine code and specify physical host, VM, or Docker, and the number of SDK processes. For a mobile build, send the final Android application ID or iOS bundle ID, including any staging suffix. For a browser deployment, send the production and test hostnames. Request a binding for `localhost` if needed.
 3. Ask for the matching `license.txt`, `grant.json`, and the catalog or model pack if one is issued. The key authorizes operations for that deployment. The grant and catalog must match the model set. GitHub Packages, npm, and other registry credentials are separate.
 
-Use the **License** page of a running evaluation app to read a machine code. If you have no active license, use the service or desktop project guide to load the native runtime and call `ix_face_machine_code` directly. See the [licensing guide](licensing.md) for binding, activation status, and rejection reasons.
+Use the **License** page of a running evaluation app to read a machine code. If you have no active license, use the service or desktop project guide to load the native runtime and call `python3 scripts/get_machine_code.py` directly. See the [licensing guide](licensing.md) for binding, activation status, and rejection reasons.
 
 ## Put the files in place <a href="#put-the-files-in-place" id="put-the-files-in-place"></a>
 

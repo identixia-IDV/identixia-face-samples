@@ -128,6 +128,12 @@ npm install
 </code></pre></div>
 <p>The model check should report a complete set. It does not validate your license.</p>
 <h3>2. Activate the sample</h3>
+
+<p><strong>Get your license identifier</strong></p>
+<p>Run this command from the project folder with Python 3.9 or later. On Windows, use <code>py -3</code> in place of <code>python3</code>.</p>
+<pre><code class="language-sh">python3 scripts/get_machine_code.py
+</code></pre>
+<p>The helper lists configured hostnames. Request a license for the actual browser hostname, including <code>localhost</code> for local tests. Browser licenses do not use a machine code.</p>
 <p><a href="https://docs.identixia.com/document-sdk-samples-and-support/request-a-license-and-support">Request an evaluation license</a> for <strong>WebAssembly · Full · 2.0.4</strong>. Include <code>localhost</code> for the development server and any deployment hostnames. A hostname excludes the scheme, port and path.</p>
 <p>Place <code>license.txt</code> and <code>grant.json</code> beside this project’s <code>config.yaml</code> before starting or building the app. Keep the matching model catalog and grant together.</p>
 <h3>3. Launch the app</h3>
