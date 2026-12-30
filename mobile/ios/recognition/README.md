@@ -19,7 +19,7 @@ Use a SwiftUI app on an iPhone to compare two portraits and see how the similari
 
 ### 1. Prepare the project
 
-**Project ZIP** — Extract the [2.0.4 revision 2 bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-ios-recognition-2.0.4-docs.2.zip). Keep the bundled models and SDK files. Skip the source download commands below.
+**Project ZIP** — Extract the [2.0.4 project bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-ios-recognition-2.0.4.zip). Keep the bundled models and SDK files. Skip the source download commands below.
 
 **Git checkout** — [Clone the samples repository](https://github.com/identixia-IDV/identixia-face-samples#readme) if you haven’t already. Run these commands from the repository root with Python 3.9+. If support issued a catalog, put it in `mobile/ios/recognition/models/catalog.ixm` before fetching models.
 

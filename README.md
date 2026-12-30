@@ -13,7 +13,7 @@ Try face verification, passive selfie checks and active camera challenges with a
 | Compare two faces on a phone | [Android Recognition](mobile/android/recognition/README.md) or [iOS Recognition](mobile/ios/recognition/README.md) | Compare two photos of one person, then change the second person. |
 | Test a camera for presentation attacks | [Flutter Liveness](mobile/flutter/liveness/README.md) | Compare a live selfie with a printed portrait. |
 
-**Download a sample** from the [2.0.4 release](https://github.com/identixia-IDV/identixia-face-samples/releases/tag/v2.0.4). Choose the project ZIP ending in `-docs.2.zip`. The server also requires both companion model archives. Follow the [download guide](docs/setup/downloads.md) to verify checksums.
+**Download a sample** from the [2.0.4 release](https://github.com/identixia-IDV/identixia-face-samples/releases/tag/v2.0.4). Choose the ZIP for your platform and edition. Native macOS projects are included in Desktop. The server also requires both companion model archives. Follow the [download guide](docs/setup/downloads.md) to verify checksums.
 
 **Or clone the source** and open the README for the project you want to run. The project guide shows how to fetch the matching models and dependencies.
 
