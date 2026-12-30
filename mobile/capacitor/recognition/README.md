@@ -1,4 +1,4 @@
-# Identixia Recognition for Capacitor
+# Capacitor Face Recognition Sample | Identixia Face SDK
 
 **Capacitor Face Recognition Plugin for Android and iOS.** Private, fast, and ready to ship.
 

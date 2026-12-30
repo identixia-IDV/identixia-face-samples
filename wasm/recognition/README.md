@@ -1,4 +1,4 @@
-# Identixia Recognition for Web (WebAssembly)
+# Web and WebAssembly Face Recognition Sample | Identixia Face SDK
 
 **Face Recognition in the Browser (JavaScript, WebAssembly).** Private, fast, and ready to ship.
 

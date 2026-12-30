@@ -1,4 +1,4 @@
-# Identixia Liveness for Web (WebAssembly)
+# Web and WebAssembly Face Liveness Detection Sample | Identixia Face SDK
 
 **Face Liveness Detection in the Browser (JavaScript, WebAssembly).** Private, fast, and ready to ship.
 

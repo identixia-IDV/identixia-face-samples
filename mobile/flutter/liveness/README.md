@@ -1,4 +1,4 @@
-# Identixia Liveness for Flutter
+# Flutter Face Liveness Detection Sample | Identixia Face SDK
 
 **Flutter Face Liveness Detection SDK for Android and iOS.** Private, fast, and ready to ship.
 

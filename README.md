@@ -1,4 +1,4 @@
-# Identixia FaceSDK sample products
+# Face Recognition and Liveness Detection Sample Apps | Identixia Face SDK
 
 Complete apps for Identixia FaceSDK 2.0.4: the web service, desktop apps, the browser app, and mobile apps for Android, iOS, Flutter,
 React Native, Capacitor, Ionic, and .NET MAUI. Each comes as `full`, `liveness`, and `recognition`; the service as `full`.
@@ -6,6 +6,23 @@ React Native, Capacitor, Ionic, and .NET MAUI. Each comes as `full`, `liveness`,
 The SDK comes from the public packages. Models and server or desktop libraries come from `https://downloads.identixia.com/facesdk/2.0.4/`.
 **You need a license from [Identixia](https://identixia.com): `license.txt` and `grant.json`, bound to your computer, app id, or domain.**
 None is included. If Identixia sends a `catalog.ixm` with your license, put it in `models/` before step 1.
+
+## Find a sample by platform
+
+| Platform | Sample editions |
+| --- | --- |
+| Server and REST API | [Full](service/full/README.md) |
+| Desktop | [Full](desktop/full/README.md) · [Recognition](desktop/recognition/README.md) · [Liveness](desktop/liveness/README.md) |
+| WebAssembly | [Full](wasm/full/README.md) · [Recognition](wasm/recognition/README.md) · [Liveness](wasm/liveness/README.md) |
+| Android | [Full](mobile/android/full/README.md) · [Recognition](mobile/android/recognition/README.md) · [Liveness](mobile/android/liveness/README.md) |
+| iOS | [Full](mobile/ios/full/README.md) · [Recognition](mobile/ios/recognition/README.md) · [Liveness](mobile/ios/liveness/README.md) |
+| Flutter | [Full](mobile/flutter/full/README.md) · [Recognition](mobile/flutter/recognition/README.md) · [Liveness](mobile/flutter/liveness/README.md) |
+| React Native | [Full](mobile/react-native/full/README.md) · [Recognition](mobile/react-native/recognition/README.md) · [Liveness](mobile/react-native/liveness/README.md) |
+| Capacitor | [Full](mobile/capacitor/full/README.md) · [Recognition](mobile/capacitor/recognition/README.md) · [Liveness](mobile/capacitor/liveness/README.md) |
+| Ionic | [Full](mobile/ionic/full/README.md) · [Recognition](mobile/ionic/recognition/README.md) · [Liveness](mobile/ionic/liveness/README.md) |
+| .NET MAUI | [Full](mobile/maui/full/README.md) · [Recognition](mobile/maui/recognition/README.md) · [Liveness](mobile/maui/liveness/README.md) |
+
+See [release downloads](https://github.com/identixia-IDV/identixia-face-samples/releases) for project bundles with models and SDK packages.
 
 ## Start
 

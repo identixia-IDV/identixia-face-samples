@@ -1,4 +1,4 @@
-# Identixia Recognition for Flutter
+# Flutter Face Recognition Sample | Identixia Face SDK
 
 **Flutter Face Recognition SDK for Android and iOS.** Private, fast, and ready to ship.
 

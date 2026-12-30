@@ -1,4 +1,4 @@
-# Identixia Face Suite for iOS
+# iOS Face Recognition and Liveness Detection Sample | Identixia Face SDK
 
 **iOS Face Recognition and Liveness Detection SDK (Swift, SwiftUI).** Private, fast, and ready to ship.
 

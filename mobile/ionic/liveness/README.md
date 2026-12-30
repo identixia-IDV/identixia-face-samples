@@ -1,4 +1,4 @@
-# Identixia Liveness for Ionic
+# Ionic Face Liveness Detection Sample | Identixia Face SDK
 
 **Ionic Face Liveness Detection SDK for Android and iOS.** Private, fast, and ready to ship.
 

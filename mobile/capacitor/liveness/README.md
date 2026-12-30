@@ -1,4 +1,4 @@
-# Identixia Liveness for Capacitor
+# Capacitor Face Liveness Detection Sample | Identixia Face SDK
 
 **Capacitor Face Liveness Detection Plugin for Android and iOS.** Private, fast, and ready to ship.
 

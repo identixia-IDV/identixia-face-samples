@@ -1,4 +1,4 @@
-# Identixia Liveness for Android
+# Android Face Liveness Detection Sample | Identixia Face SDK
 
 **Android Face Liveness Detection SDK (Kotlin, Jetpack Compose).** Private, fast, and ready to ship.
 

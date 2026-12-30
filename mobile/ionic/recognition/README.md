@@ -1,4 +1,4 @@
-# Identixia Recognition for Ionic
+# Ionic Face Recognition Sample | Identixia Face SDK
 
 **Ionic Face Recognition SDK for Android and iOS.** Private, fast, and ready to ship.
 

@@ -1,4 +1,4 @@
-# Identixia Liveness for iOS
+# iOS Face Liveness Detection Sample | Identixia Face SDK
 
 **iOS Face Liveness Detection SDK (Swift, SwiftUI).** Private, fast, and ready to ship.
 

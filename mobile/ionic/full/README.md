@@ -1,4 +1,4 @@
-# Identixia Face Suite for Ionic
+# Ionic Face Recognition and Liveness Detection Sample | Identixia Face SDK
 
 **Ionic Face Recognition and Liveness Detection SDK for Android and iOS.** Private, fast, and ready to ship.
 

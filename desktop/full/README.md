@@ -1,4 +1,4 @@
-# Identixia Face Suite for Desktop
+# Windows, macOS, and Linux Face Recognition and Liveness Detection Sample | Identixia Face SDK
 
 **Face Recognition and Liveness Detection SDK for Windows, macOS, and Linux.** Private, fast, and ready to ship.
 

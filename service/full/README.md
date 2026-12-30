@@ -1,4 +1,4 @@
-# Identixia Face Suite for Self-Hosted REST API
+# Server and REST API Face Recognition and Liveness Detection Sample | Identixia Face SDK
 
 **Self-Hosted Face Recognition and Liveness Detection REST API.** Private, fast, and ready to ship.
 

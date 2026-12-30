@@ -1,4 +1,4 @@
-# Identixia Liveness for Desktop
+# Windows, macOS, and Linux Face Liveness Detection Sample | Identixia Face SDK
 
 **Face Liveness Detection SDK for Windows, macOS, and Linux.** Private, fast, and ready to ship.
 

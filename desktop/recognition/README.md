@@ -1,4 +1,4 @@
-# Identixia Recognition for Desktop
+# Windows, macOS, and Linux Face Recognition Sample | Identixia Face SDK
 
 **Face Recognition SDK for Windows, macOS, and Linux.** Private, fast, and ready to ship.
 

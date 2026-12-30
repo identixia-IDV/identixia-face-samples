@@ -1,4 +1,4 @@
-# Identixia Recognition for iOS
+# iOS Face Recognition Sample | Identixia Face SDK
 
 **iOS Face Recognition SDK (Swift, SwiftUI).** Private, fast, and ready to ship.
 

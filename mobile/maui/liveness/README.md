@@ -1,4 +1,4 @@
-# Identixia Liveness for .NET MAUI
+# .NET MAUI Face Liveness Detection Sample | Identixia Face SDK
 
 **.NET MAUI Face Liveness Detection SDK for Android and iOS (C#).** Private, fast, and ready to ship.
 

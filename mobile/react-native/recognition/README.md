@@ -1,4 +1,4 @@
-# Identixia Recognition for React Native
+# React Native Face Recognition Sample | Identixia Face SDK
 
 **React Native Face Recognition SDK for Android and iOS.** Private, fast, and ready to ship.
 

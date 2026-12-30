@@ -1,4 +1,4 @@
-# Identixia Recognition for .NET MAUI
+# .NET MAUI Face Recognition Sample | Identixia Face SDK
 
 **.NET MAUI Face Recognition SDK for Android and iOS (C#).** Private, fast, and ready to ship.
 

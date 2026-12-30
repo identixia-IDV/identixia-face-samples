@@ -1,4 +1,4 @@
-# Identixia Recognition for Android
+# Android Face Recognition Sample | Identixia Face SDK
 
 **Android Face Recognition SDK (Kotlin, Jetpack Compose).** Private, fast, and ready to ship.
 
