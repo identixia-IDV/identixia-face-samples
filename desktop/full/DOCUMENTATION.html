@@ -103,9 +103,10 @@ footer{border-top:1px solid var(--edge);color:var(--subtle);font-size:.85rem;pad
 <p><strong>Re-identification.</strong> In a tracking session, a new track is compared with the people already seen. A person who leaves the view and comes back keeps the same <code>personId</code>; the session reports <code>personReturned</code> with the earlier track and the similarity, and each face carries its number of <code>visits</code>.</p>
 <h2 id="quick-start"><a class="anchor" href="#quick-start">#</a>Quick start</h2>
 <p><strong>Requirements.</strong> Python 3.9 or newer. On Windows, use <code>py -3</code> if <code>python3</code> is unavailable.</p>
+<p>The Git checkout contains project source and configuration. It leaves out models, installed SDK packages, and build output. Restore the models and SDK separately before building.</p>
 <p>If support issued a catalog with your grant, place it at <code>models/catalog.ixm</code> first.</p>
-<p>From this project folder, run <code>python3 scripts/fetch_models.py</code> to download the models.</p>
-<p>Run <code>python3 scripts/fetch_sdk.py</code> to download your host's runtime.</p>
+<p>From this project folder, run <code>python3 scripts/fetch_models.py</code> to download the models from <a href="https://downloads.identixia.com/facesdk/2.0.4/FILES.json">Cloudflare R2</a>.</p>
+<p>Download the host's native SDK from R2 with <code>python3 scripts/fetch_sdk.py</code>.</p>
 <p>Complete the <a href="#licensing">Licensing</a> steps before running the project.</p>
 <div class="code"><span class="lang">sh</span><button class="copy" type="button">Copy</button><pre><code class="language-sh">python3 -m pip install -r requirements.txt
 python3 app.py</code></pre></div>

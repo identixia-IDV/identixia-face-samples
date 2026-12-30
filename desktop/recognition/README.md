@@ -12,11 +12,13 @@ Download the SDK and model bundle from [GitHub Releases](https://github.com/iden
 
 
 
+The Git checkout contains project source and configuration. It leaves out models, installed SDK packages, and build output. Restore the models and SDK separately before building.
+
 If support issued a catalog with your grant, place it at `models/catalog.ixm` first.
 
-From this project folder, run `python3 scripts/fetch_models.py` to download the models.
+From this project folder, run `python3 scripts/fetch_models.py` to download the models from [Cloudflare R2](https://downloads.identixia.com/facesdk/2.0.4/FILES.json).
 
-Run `python3 scripts/fetch_sdk.py` to download your host's runtime.
+Download the host's native SDK from R2 with `python3 scripts/fetch_sdk.py`.
 
 Complete the [Licensing](#licensing) steps before running the project.
 

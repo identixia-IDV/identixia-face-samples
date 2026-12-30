@@ -3,9 +3,17 @@
 Complete apps for Identixia FaceSDK 2.0.4: the web service, desktop apps, the browser app, and mobile apps for Android, iOS, Flutter,
 React Native, Capacitor, Ionic, and .NET MAUI. Each comes as `full`, `liveness`, and `recognition`; the service as `full`.
 
-The SDK comes from the public packages. Models and server or desktop libraries come from `https://downloads.identixia.com/facesdk/2.0.4/`.
+## Choose a download path
+
+| Path | What you get | What to do next |
+| --- | --- | --- |
+| [Project ZIPs](https://github.com/identixia-IDV/identixia-face-samples/releases/tag/v2.0.4) | Project source, Identixia SDK artifacts, and models | Extract the ZIP. For the server, extract its companion model ZIPs into the same parent folder. Follow the bundled README for licensing and any build tools or third-party dependencies. |
+| Git clone | Project source, configuration, and setup scripts | Choose a project below. Run `python3 scripts/fetch_models.py` inside it. Server and desktop projects also use `python3 scripts/fetch_sdk.py`. Other projects install their pinned SDK through npm, GitHub Packages Maven, Swift Package Manager, the Flutter Git tag, or NuGet. |
+
+The models and native runtimes come from [Cloudflare R2](https://downloads.identixia.com/facesdk/2.0.4/FILES.json). The R2 manifest also lists individual SDK binaries and bindings. Use the registry or Git tag in the project README for managed packages.
+
 **You need a license from [Identixia](https://identixia.com): `license.txt` and `grant.json`, bound to your computer, app id, or domain.**
-None is included. If Identixia sends a `catalog.ixm` with your license, put it in `models/` before step 1.
+Neither download includes credentials. If Identixia sends a `catalog.ixm` with your license, put it in `models/` before fetching models.
 
 ## Find a sample by platform
 

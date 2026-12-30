@@ -103,8 +103,10 @@ footer{border-top:1px solid var(--edge);color:var(--subtle);font-size:.85rem;pad
 <p>Need face recognition, 1:N identification, and tracking as well? The <strong>Identixia Face Suite</strong> has every capability of both types, on the same API; upgrading is a new license key and the extra models, with no code changes.</p>
 <h2 id="quick-start"><a class="anchor" href="#quick-start">#</a>Quick start</h2>
 <p><strong>Requirements.</strong> Node.js and npm, Android Studio for Android, and Xcode for iOS.</p>
+<p>The Git checkout contains project source and configuration. It leaves out models, installed SDK packages, and build output. Restore the models and SDK separately before building.</p>
 <p>If support issued a catalog with your grant, place it at <code>models/catalog.ixm</code> first.</p>
-<p>From this project folder, run <code>python3 scripts/fetch_models.py</code> to download the models.</p>
+<p>From this project folder, run <code>python3 scripts/fetch_models.py</code> to download the models from <a href="https://downloads.identixia.com/facesdk/2.0.4/FILES.json">Cloudflare R2</a>.</p>
+<p>The <code>npm run setup</code> step below installs the pinned <code>@identixia/capacitor-face-sdk</code> from npm.</p>
 <p>Complete the <a href="#licensing">Licensing</a> steps before running the project.</p>
 <div class="code"><span class="lang">sh</span><button class="copy" type="button">Copy</button><pre><code class="language-sh">npm run setup
 npx cap run android  # or npx cap run ios on macOS</code></pre></div>

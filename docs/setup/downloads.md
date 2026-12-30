@@ -1,6 +1,24 @@
 # Get a license, grant, packages, and models
 
-Use the [Face SDK sample repository](https://github.com/identixia-IDV/identixia-face-samples) to choose your platform and edition. A source checkout gets its packages from their registries and its models and native desktop runtimes from Cloudflare R2. The [2.0.4 release ZIPs](https://github.com/identixia-IDV/identixia-face-samples/releases/tag/v2.0.4) include the Identixia runtime and model files. The server project uses companion model ZIPs. Extract them into the same parent folder as the server ZIP.
+## Choose a download path
+
+| Path | Included | Setup |
+| --- | --- | --- |
+| [2.0.4 project ZIP](https://github.com/identixia-IDV/identixia-face-samples/releases/tag/v2.0.4) | Project source, Identixia SDK artifacts, and its model set | Extract the ZIP. For the server, extract its companion model ZIPs in the same parent folder. Follow the bundled README for licensing and any build tools or third-party dependencies. |
+| [Git source checkout](https://github.com/identixia-IDV/identixia-face-samples) | Project source, configuration, and setup scripts | Fetch the models and any server or desktop SDK runtimes from Cloudflare R2. Install the managed SDK packages from the registry or Git tag named in the project README. Then build or run the project. |
+
+To start from source, clone the samples repository and enter the project you want. This example selects the Full browser project:
+
+```sh
+git clone https://github.com/identixia-IDV/identixia-face-samples.git
+cd identixia-face-samples/wasm/full
+python3 scripts/fetch_models.py
+npm install
+```
+
+For a server or desktop project, run `python3 scripts/fetch_sdk.py` in that project to download the native runtime. The [R2 manifest](https://downloads.identixia.com/facesdk/2.0.4/FILES.json) lists the exact model, runtime, binary, and binding paths available on R2. Managed packages use npm, GitHub Packages Maven, Swift Package Manager, the pinned Flutter Git tag, or NuGet. The project README tells you which one to use.
+
+Both paths require your own `license.txt` and `grant.json`. If support sent a matching `catalog.ixm`, place it in the project's `models/` folder **before** running the model downloader.
 
 ## Request your deployment files
 
