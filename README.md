@@ -8,6 +8,10 @@ Use the current 2.0.4 revision 5 downloads for Windows startup fixes. Keep the d
 
 **Run the Full REST API in Docker** — [Setup and command reference](service/full/DOCKER.md) · [Docker Hub](https://hub.docker.com/r/identixia/face-sdk)
 
+## Try the Face SDK API
+
+[Open the interactive reference](tools/face-api/README.md) to compare request bodies, responses and native function calls. Run the explorer locally to test Server Full with your own images.
+
 ## Get your license identifier
 
 From a sample folder, run `python3 scripts/get_machine_code.py` (Windows: `py -3 scripts/get_machine_code.py`). Desktop and server samples use the native SDK to print an `IXMC2.` code without loading models. Send it privately to Identixia. Mobile and browser samples show the configured app ID or hostnames. For hybrid desktop builds, add `--desktop`.
