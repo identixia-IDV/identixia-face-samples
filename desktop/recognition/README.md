@@ -15,13 +15,16 @@ Use a local desktop application on Windows, Linux or macOS to compare two portra
 
 ## Quick start
 
-**Startup check.** Keep the terminal open while you use the workspace in Edge, Chrome or another external browser. Press Ctrl+C to stop the server. If no window appears, run `python app.py --no-window` and open the complete private URL printed in the terminal. If the Windows SDK cannot read a custom models or grant path, use the default project folders or a short ASCII-only location such as `C:\Identixia`.
+**First test** — Compare two photos of the same person, then replace one with a different person’s portrait. Check the score and match decision. Use photos from consenting testers. [See expected results](#evaluate-the-results).
 
 **What you need** — Python 3.9+ with pip for the source app. Match the native runtime to your OS and CPU. On Windows, replace `python3` with `py -3` if needed.
 
-### 1. Prepare the project
+### 1. Download the sample
 
-**Project ZIP** — Extract the [2.0.4 project bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-desktop-recognition-2.0.4.zip). Keep the bundled models and SDK files. Skip the source download commands below.
+**Project ZIP** — Extract the [2.0.4 project bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-desktop-recognition-2.0.4.zip). Keep the bundled models and SDK files. Continue to step 2.
+
+<details>
+<summary>Developer setup from a Git clone</summary>
 
 **Git checkout** — [Clone the samples repository](https://github.com/identixia-IDV/identixia-face-samples#readme) if you haven’t already. Run these commands from the repository root with Python 3.9+. If support issued a catalog, put it in `desktop/recognition/models/catalog.ixm` before fetching models.
 
@@ -33,6 +36,8 @@ python3 scripts/fetch_sdk.py
 ```
 
 The model check should report a complete set. It does not validate your license.
+
+</details>
 
 ### 2. Activate the sample
 
@@ -77,6 +82,8 @@ Open **License** and confirm the edition is active. Use photos of consenting tes
 **How to evaluate** — Record the device, edition, lighting, input type, threshold, expected outcome, actual outcome and elapsed time. Separate first-load time from repeat runs. Count accepted mismatches and rejected matches separately. A small trial checks the workflow. Use representative test data before setting production thresholds.
 
 ## Troubleshooting
+
+**Startup check.** Keep the terminal open while you use the workspace in Edge, Chrome or another external browser. Press Ctrl+C to stop the server. If no window appears, run `python app.py --no-window` and open the complete private URL printed in the terminal. If the Windows SDK cannot read a custom models or grant path, use the default project folders or a short ASCII-only location such as `C:\Identixia`.
 
 | Symptom | Check first |
 | --- | --- |

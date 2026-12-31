@@ -15,15 +15,18 @@ Use a Flutter app on Android or iOS to compare two portraits and check whether a
 
 ## Quick start
 
-**Startup check.** For Windows development, keep the supplied path settings. If a build tool or native SDK cannot open a path containing non-ASCII characters, retry from a short folder such as `C:\Identixia`. For a desktop build, install the Windows runtime before requesting a machine code. Mobile builds use the final application identifier.
+**First test** — Detect a face in a portrait, compare two photos of the same person and try a live selfie. Use photos from consenting testers. [See expected results](#evaluate-the-results).
 
 **Flutter desktop.** On Windows, Flutter plugins need symbolic link support. If Flutter reports a symlink error, enable Developer Mode in Windows Settings or use a build machine that supports symlinks. From the project folder, run `python3 scripts/fetch_sdk.py` on the target computer. Keep the models and `catalog.ixm` together in `models/`. Put the desktop `license.txt` and `grant.json` in `assets/runtime/windows/`, `assets/runtime/linux/` or `assets/runtime/macos/`. Run `flutter pub get` and then `flutter run -d windows` or `flutter run -d linux`. For macOS, build with `flutter build macos`, then run `bash macos/bundle_sdk.sh "/path/to/built.app"` with the actual app path before opening it.
 
 **What you need** — Flutter with Dart 3.6+, plus JDK 17 and Android SDK 35 for Android or macOS, Xcode and CocoaPods for iOS. Use Python 3.9+ for setup scripts. On Windows, replace `python3` with `py -3` if needed.
 
-### 1. Prepare the project
+### 1. Download the sample
 
-**Project ZIP** — Extract the [2.0.4 project bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-flutter-full-2.0.4.zip). Keep the bundled models and SDK files. Skip the source download commands below.
+**Project ZIP** — Extract the [2.0.4 project bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-flutter-full-2.0.4.zip). Keep the bundled models and SDK files. Continue to step 2.
+
+<details>
+<summary>Developer setup from a Git clone</summary>
 
 **Git checkout** — [Clone the samples repository](https://github.com/identixia-IDV/identixia-face-samples#readme) if you haven’t already. Run these commands from the repository root with Python 3.9+. If support issued a catalog, put it in `mobile/flutter/full/models/catalog.ixm` before fetching models.
 
@@ -34,6 +37,8 @@ python3 scripts/fetch_models.py --check
 ```
 
 The model check should report a complete set. It does not validate your license.
+
+</details>
 
 ### 2. Activate the sample
 
@@ -82,6 +87,8 @@ Open **License** and confirm the edition is active. Use photos of consenting tes
 **How to evaluate** — Record the device, edition, lighting, input type, threshold, expected outcome, actual outcome and elapsed time. Separate first-load time from repeat runs. Count accepted mismatches and rejected matches separately. A small trial checks the workflow. Use representative test data before setting production thresholds.
 
 ## Troubleshooting
+
+**Startup check.** For Windows development, keep the supplied path settings. If a build tool or native SDK cannot open a path containing non-ASCII characters, retry from a short folder such as `C:\Identixia`. For a desktop build, install the Windows runtime before requesting a machine code. Mobile builds use the final application identifier.
 
 | Symptom | Check first |
 | --- | --- |

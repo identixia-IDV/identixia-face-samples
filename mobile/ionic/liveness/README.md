@@ -15,13 +15,16 @@ Use an Ionic app using the Capacitor FaceSDK plugin to compare a live selfie wit
 
 ## Quick start
 
-**Startup check.** For Windows development, keep the supplied path settings. If a build tool or native SDK cannot open a path containing non-ASCII characters, retry from a short folder such as `C:\Identixia`. For a desktop build, install the Windows runtime before requesting a machine code. Mobile builds use the final application identifier.
+**First test** — Try a live selfie, then repeat with a printed portrait. Compare the liveness decisions. Use photos from consenting testers. [See expected results](#evaluate-the-results).
 
 **What you need** — Node.js, npm and the Android toolchain, or macOS and Xcode for iOS. Use Python 3.9+ for setup scripts. On Windows, replace `python3` with `py -3` if needed.
 
-### 1. Prepare the project
+### 1. Download the sample
 
-**Project ZIP** — Extract the [2.0.4 project bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-ionic-liveness-2.0.4.zip). Keep the bundled models and SDK files. Skip the source download commands below.
+**Project ZIP** — Extract the [2.0.4 project bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-ionic-liveness-2.0.4.zip). Keep the bundled models and SDK files. Continue to step 2.
+
+<details>
+<summary>Developer setup from a Git clone</summary>
 
 **Git checkout** — [Clone the samples repository](https://github.com/identixia-IDV/identixia-face-samples#readme) if you haven’t already. Run these commands from the repository root with Python 3.9+. If support issued a catalog, put it in `mobile/ionic/liveness/models/catalog.ixm` before fetching models.
 
@@ -32,6 +35,8 @@ python3 scripts/fetch_models.py --check
 ```
 
 The model check should report a complete set. It does not validate your license.
+
+</details>
 
 ### 2. Activate the sample
 
@@ -82,6 +87,8 @@ Open **License** and confirm the edition is active. Use photos of consenting tes
 **How to evaluate** — Record the device, edition, lighting, input type, threshold, expected outcome, actual outcome and elapsed time. Separate first-load time from repeat runs. Count rejected live captures and accepted presentations separately. A small trial checks the workflow. Use representative test data before setting production thresholds.
 
 ## Troubleshooting
+
+**Startup check.** For Windows development, keep the supplied path settings. If a build tool or native SDK cannot open a path containing non-ASCII characters, retry from a short folder such as `C:\Identixia`. For a desktop build, install the Windows runtime before requesting a machine code. Mobile builds use the final application identifier.
 
 | Symptom | Check first |
 | --- | --- |

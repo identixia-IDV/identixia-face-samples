@@ -15,13 +15,16 @@ Use a native SwiftUI app on your Mac to compare a live selfie with a printed por
 
 ## Quick start
 
-**Startup check.** Before opening Xcode, run `python3 scripts/fetch_models.py --check` from this project. If the build cannot bundle models, confirm that `config.yaml` points to the folder containing `catalog.ixm` and all model files for this edition.
+**First test** — Try a live selfie, then repeat with a printed portrait. Compare the liveness decisions. Use photos from consenting testers. [See expected results](#evaluate-the-results).
 
 **What you need** — A Mac with Xcode and a signing team. Install XcodeGen if you need to regenerate the project. Use Python 3.9+ for setup scripts. On Windows, replace `python3` with `py -3` if needed.
 
-### 1. Prepare the project
+### 1. Download the sample
 
-**Project ZIP** — Extract the [2.0.4 project bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-desktop-liveness-2.0.4.zip). Open the `macos/` subfolder of the Desktop edition. Keep the bundled models and SDK files. Skip the source download commands below.
+**Project ZIP** — Extract the [2.0.4 project bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-desktop-liveness-2.0.4.zip). Open the `macos/` subfolder of the Desktop edition. Keep the bundled models and SDK files. Continue to step 2.
+
+<details>
+<summary>Developer setup from a Git clone</summary>
 
 **Git checkout** — [Clone the samples repository](https://github.com/identixia-IDV/identixia-face-samples#readme) if you haven’t already. Run these commands from the repository root with Python 3.9+. If support issued a catalog, put it in `desktop/liveness/macos/models/catalog.ixm` before fetching models.
 
@@ -32,6 +35,8 @@ python3 scripts/fetch_models.py --check
 ```
 
 The model check should report a complete set. It does not validate your license.
+
+</details>
 
 ### 2. Activate the sample
 
@@ -76,6 +81,8 @@ Open **License** and confirm the edition is active. Use photos of consenting tes
 **How to evaluate** — Record the device, edition, lighting, input type, threshold, expected outcome, actual outcome and elapsed time. Separate first-load time from repeat runs. Count rejected live captures and accepted presentations separately. A small trial checks the workflow. Use representative test data before setting production thresholds.
 
 ## Troubleshooting
+
+**Startup check.** Before opening Xcode, run `python3 scripts/fetch_models.py --check` from this project. If the build cannot bundle models, confirm that `config.yaml` points to the folder containing `catalog.ixm` and all model files for this edition.
 
 | Symptom | Check first |
 | --- | --- |

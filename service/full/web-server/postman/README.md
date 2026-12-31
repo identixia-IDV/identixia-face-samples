@@ -1,6 +1,8 @@
-# Postman — Identixia web server
+# Test the Identixia face recognition REST API in Postman
 
-Import these files into Postman to call the self-hosted workspace server (`python3 app.py`).
+[Start the Face SDK server](../../DOCKER.md) and keep your API token private. Use the collection below to test authenticated requests.
+
+Import these files into Postman to call the self-hosted workspace server (Docker or Python).
 
 | File | Purpose |
 |------|---------|
@@ -9,11 +11,13 @@ Import these files into Postman to call the self-hosted workspace server (`pytho
 
 ## Setup
 
-1. Start the service: `python3 app.py` from the product folder (`projects/service/full` or your deployment).
+1. Start [Docker](../../DOCKER.md) or run `python3 app.py` from the Python service folder. Use one server at a time.
 2. In Postman: **Import** both JSON files. Select the **Identixia Face Suite (local)** environment.
 3. Set **`imageBase64`**: paste the output of `base64 < selfie.jpg | tr -d '\n'` (macOS/Linux), or set **`imagePath`** to a local file path and use the collection pre-request script (enabled on image requests).
-4. If `config.yaml` sets `server.token`, set **`faceToken`** in the environment (or export `FACE_TOKEN` on the server).
+4. Set `faceToken` to the bearer token your server uses. For the Docker quick start, read `FACE_TOKEN` in the terminal that started the container. Keep it in a private local environment.
 
 Every API call is one JSON body to **`POST {{baseUrl}}/execute`** with `"schema": "ix.face/1"` and an `operation` name. Images use `input.media.image.base64` unless the request notes another shape (probe/reference subjects).
 
 Gallery requests use **`galleryId`** (`smoke-gallery` by default). Change it or delete the gallery between runs if you hit conflicts.
+
+[Face SDK API reference](https://docs.identixia.com/facesdk/index-reference) · [Request a license](https://docs.identixia.com/document-sdk-samples-and-support/request-a-license-and-support)

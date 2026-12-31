@@ -117,11 +117,12 @@ main th,main td{vertical-align:top}
 <h1>Face Liveness Detection SDK for Windows, Linux and macOS</h1><p>Use a local desktop application on Windows, Linux or macOS to compare a live selfie with a printed portrait and try a guided camera challenge. Images are processed on this computer.</p>
 <div class="cta"><a href="#quick-start">Run the sample</a><a class="ghost" href="#evaluate-the-results">Test cases</a><a class="ghost" href="#screenshots">Preview</a><a class="ghost" href="#integrate-the-sdk">Integration code</a></div></section><section class="trial"><h2 id="quick-start"><a class="anchor" href="#quick-start">#</a>Quick start</h2>
 
-<p><strong>Startup check.</strong> Keep the terminal open while you use the workspace in Edge, Chrome or another external browser. Press Ctrl+C to stop the server. If no window appears, run <code>python app.py --no-window</code> and open the complete private URL printed in the terminal. If the Windows SDK cannot read a custom models or grant path, use the default project folders or a short ASCII-only location such as <code>C:\Identixia</code>.</p>
+<details><summary>Startup tips and common issues</summary><p><strong>Startup check.</strong> Keep the terminal open while you use the workspace in Edge, Chrome or another external browser. Press Ctrl+C to stop the server. If no window appears, run <code>python app.py --no-window</code> and open the complete private URL printed in the terminal. If the Windows SDK cannot read a custom models or grant path, use the default project folders or a short ASCII-only location such as <code>C:\Identixia</code>.</p></details>
 <p><a href="https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-desktop-liveness-2.0.4.zip">Project ZIP</a> · <a href="https://github.com/identixia-IDV/identixia-face-samples/tree/main/desktop/liveness">Source on GitHub</a> · <a href="https://docs.identixia.com/facesdk/products/desktop/desktop-liveness">Online guide</a> · <a href="#licensing">Licensing</a></p>
 <p><strong>What you need</strong> — Python 3.9+ with pip for the source app. Match the native runtime to your OS and CPU. On Windows, replace <code>python3</code> with <code>py -3</code> if needed.</p>
 <h3>1. Prepare the project</h3>
-<p><strong>Project ZIP</strong> — Extract the <a href="https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-desktop-liveness-2.0.4.zip">2.0.4 project bundle</a>. Keep the bundled models and SDK files. Skip the source download commands below.</p>
+<p><strong>Project ZIP</strong> — Extract the <a href="https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-desktop-liveness-2.0.4.zip">2.0.4 project bundle</a>. Keep the bundled models and SDK files. Continue to step 2.</p>
+<details><summary>Developer setup from a Git clone</summary>
 <p><strong>Git checkout</strong> — Run these commands from the repository root with Python 3.9+. If support issued a catalog, put it in <code>desktop/liveness/models/catalog.ixm</code> before fetching models.</p>
 <div class="code"><span class="lang">sh</span><button class="copy" type="button">Copy</button><pre><code class="language-sh">cd desktop/liveness
 python3 scripts/fetch_models.py
@@ -129,6 +130,7 @@ python3 scripts/fetch_models.py --check
 python3 scripts/fetch_sdk.py
 </code></pre></div>
 <p>The model check should report a complete set. It does not validate your license.</p>
+</details>
 <h3>2. Activate the sample</h3>
 
 <p><strong>Get your license identifier</strong></p>

@@ -15,13 +15,16 @@ Use a JavaScript app in your browser using WebAssembly to compare two portraits 
 
 ## Quick start
 
-**Startup check.** Start the local server and keep its terminal open. Open the licensed hostname in the browser, usually `localhost`. If startup stalls, check that the browser can load `/identixia/face-kit/src/index.js`, `/models/catalog.ixm` and the matching credentials from this server.
+**First test** — Detect a face in a portrait, compare two photos of the same person and try a live selfie. Use photos from consenting testers. [See expected results](#evaluate-the-results).
 
 **What you need** — Python 3.9+ and a modern browser. A source checkout also needs Node.js and npm. On Windows, replace `python3` with `py -3` if needed.
 
-### 1. Prepare the project
+### 1. Download the sample
 
-**Project ZIP** — Extract the [2.0.4 project bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-wasm-full-2.0.4.zip). If the web kit is missing, restore the bundled package and run `npm install`. Keep the bundled models and SDK files. Skip the source download commands below.
+**Project ZIP** — Extract the [2.0.4 project bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-wasm-full-2.0.4.zip). If the web kit is missing, restore the bundled package and run `npm install`. Keep the bundled models and SDK files. Continue to step 2.
+
+<details>
+<summary>Developer setup from a Git clone</summary>
 
 **Git checkout** — [Clone the samples repository](https://github.com/identixia-IDV/identixia-face-samples#readme) if you haven’t already. Run these commands from the repository root with Python 3.9+. If support issued a catalog, put it in `wasm/full/models/catalog.ixm` before fetching models.
 
@@ -33,6 +36,8 @@ npm install
 ```
 
 The model check should report a complete set. It does not validate your license.
+
+</details>
 
 ### 2. Activate the sample
 
@@ -79,6 +84,8 @@ Open **License** and confirm the edition is active. Use photos of consenting tes
 **How to evaluate** — Record the device, edition, lighting, input type, threshold, expected outcome, actual outcome and elapsed time. Separate first-load time from repeat runs. Count accepted mismatches and rejected matches separately. A small trial checks the workflow. Use representative test data before setting production thresholds.
 
 ## Troubleshooting
+
+**Startup check.** Start the local server and keep its terminal open. Open the licensed hostname in the browser, usually `localhost`. If startup stalls, check that the browser can load `/identixia/face-kit/src/index.js`, `/models/catalog.ixm` and the matching credentials from this server.
 
 | Symptom | Check first |
 | --- | --- |

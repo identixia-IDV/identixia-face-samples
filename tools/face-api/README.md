@@ -1,4 +1,6 @@
-# Interactive Face SDK reference
+# Interactive face recognition and liveness API examples
+
+[Start Server Full with Docker](../../service/full/DOCKER.md) for live calls or browse the examples offline.
 
 Open `index.html` directly to browse examples without a server. Search by operation or C function. Select **Device SDK** for local SDK pseudocode or **C function** for signatures and call fragments where available.
 
@@ -21,3 +23,5 @@ If the response is `401`, check that both processes use the same token. A `502` 
 `getLicenseStatus`, `detectFaces`, `assessFaceQuality`, `detectPresentationAttack`, `estimateHeadPose`, `getFaceLandmarks`, `compareFaces`, `verifyFace`, `analyzeFaces`, `estimateAge`, `getFaceAttributes`, `detectDeepfake`.
 
 Other calls are reference examples. Sample values, policies and IDs may differ from your installation. [Read the API reference](https://docs.identixia.com/facesdk/index-reference).
+
+[Face SDK API reference](https://docs.identixia.com/facesdk/index-reference) · [Request a license](https://docs.identixia.com/document-sdk-samples-and-support/request-a-license-and-support)

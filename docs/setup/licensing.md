@@ -1,5 +1,7 @@
 # Licensing <a href="#licensing" id="licensing"></a>
 
+[Start the Docker server](https://docs.identixia.com/facesdk/deployment/docker) · [Explore face API examples](https://docs.identixia.com/facesdk/index-reference) · [Find a platform sample](https://github.com/identixia-IDV/identixia-face-samples#where-should-i-start)
+
 The license check runs offline inside the SDK. A key is bound to where it may run, and the SDK refuses to work until a matching key is active. The full format is in [the license reference](https://docs.identixia.com/facesdk/index-reference/license).
 
 [Request a license or renewal](https://docs.identixia.com/document-sdk-samples-and-support/request-a-license-and-support) · [Install the license and grant](downloads.md#put-the-files-in-place) · [Contact support](https://docs.identixia.com/document-sdk-samples-and-support/contact-us)

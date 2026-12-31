@@ -1,8 +1,10 @@
 # Get a license, grant, packages, and models <a href="#get-a-license-grant-packages-and-models" id="get-a-license-grant-packages-and-models"></a>
 
+[Start the Docker server](https://docs.identixia.com/facesdk/deployment/docker) · [Explore face API examples](https://docs.identixia.com/facesdk/index-reference) · [Find a platform sample](https://github.com/identixia-IDV/identixia-face-samples#where-should-i-start)
+
 Choose your platform and edition for **FaceSDK 2.0.4**. The [release](https://github.com/identixia-IDV/identixia-face-samples/releases/tag/v2.0.4) provides one project ZIP per platform and edition, ending in `-2.0.4.zip`. Native macOS projects are inside the corresponding Desktop download.
 
-For the service, download [identixia-service-full-2.0.4.zip](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-service-full-2.0.4.zip), [identixia-service-full-2.0.4-models-1.zip](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-service-full-2.0.4-models-1.zip) and [identixia-service-full-2.0.4-models-2.zip](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-service-full-2.0.4-models-2.zip). Extract into one parent folder and retain the directory structure.
+For the Python service ZIP, download [identixia-service-full-2.0.4.zip](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-service-full-2.0.4.zip), [identixia-service-full-2.0.4-models-1.zip](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-service-full-2.0.4-models-1.zip) and [identixia-service-full-2.0.4-models-2.zip](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-service-full-2.0.4-models-2.zip). Extract into one parent folder and retain the directory structure.
 
 Compare each archive with its entry in [SHA256SUMS.txt](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/SHA256SUMS.txt) before extraction. Use `sha256sum FILE.zip` on Linux, `shasum -a 256 FILE.zip` on macOS or `Get-FileHash FILE.zip -Algorithm SHA256` in PowerShell. If a digest differs, discard that download and retrieve the matching revision again.
 

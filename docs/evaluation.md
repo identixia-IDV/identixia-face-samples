@@ -1,5 +1,7 @@
 # Evaluate face recognition and liveness detection
 
+[Start the Docker server](https://docs.identixia.com/facesdk/deployment/docker) · [Explore face API examples](https://docs.identixia.com/facesdk/index-reference) · [Find a platform sample](https://github.com/identixia-IDV/identixia-face-samples#where-should-i-start)
+
 Use this worksheet to compare runs of Identixia FaceSDK on the devices you intend to support. Start with the [platform samples](https://docs.identixia.com/facesdk/products) and an active evaluation license. Use consenting testers and synthetic case IDs. Keep raw images and biometric templates out of shared reports.
 
 ## Set up a repeatable test

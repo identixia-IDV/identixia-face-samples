@@ -117,17 +117,19 @@ main th,main td{vertical-align:top}
 <h1>Android Face Liveness Detection SDK</h1><p>Use an Android app built with Kotlin and Jetpack Compose to compare a live selfie with a printed portrait and try a guided camera challenge. Inference runs on the device.</p>
 <div class="cta"><a href="#quick-start">Run the sample</a><a class="ghost" href="#evaluate-the-results">Test cases</a><a class="ghost" href="#screenshots">Preview</a><a class="ghost" href="#integrate-the-sdk">Integration code</a></div></section><section class="trial"><h2 id="quick-start"><a class="anchor" href="#quick-start">#</a>Quick start</h2>
 
-<p><strong>Startup check.</strong> On Windows, keep the Gradle settings supplied with this sample for localized paths. If an external build tool rejects the path, extract the project under <code>C:\Identixia</code> and sync Gradle again. Confirm the configured application ID matches your license before testing.</p>
+<details><summary>Startup tips and common issues</summary><p><strong>Startup check.</strong> On Windows, keep the Gradle settings supplied with this sample for localized paths. If an external build tool rejects the path, extract the project under <code>C:\Identixia</code> and sync Gradle again. Confirm the configured application ID matches your license before testing.</p></details>
 <p><a href="https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-android-liveness-2.0.4.zip">Project ZIP</a> · <a href="https://github.com/identixia-IDV/identixia-face-samples/tree/main/mobile/android/liveness">Source on GitHub</a> · <a href="https://docs.identixia.com/facesdk/products/android/android-liveness">Online guide</a> · <a href="#licensing">Licensing</a></p>
 <p><strong>What you need</strong> — Android Studio, JDK 17, Android SDK 35 and a connected Android device. Use a physical device for camera tests. Use Python 3.9+ for setup scripts. On Windows, replace <code>python3</code> with <code>py -3</code> if needed.</p>
 <h3>1. Prepare the project</h3>
-<p><strong>Project ZIP</strong> — Extract the <a href="https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-android-liveness-2.0.4.zip">2.0.4 project bundle</a>. The ZIP includes a local Maven repository. Leave both registry variables unset to use it. Keep the bundled models and SDK files. Skip the source download commands below.</p>
+<p><strong>Project ZIP</strong> — Extract the <a href="https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-android-liveness-2.0.4.zip">2.0.4 project bundle</a>. The ZIP includes a local Maven repository. Leave both registry variables unset to use it. Keep the bundled models and SDK files. Continue to step 2.</p>
+<details><summary>Developer setup from a Git clone</summary>
 <p><strong>Git checkout</strong> — Run these commands from the repository root with Python 3.9+. If support issued a catalog, put it in <code>mobile/android/liveness/models/catalog.ixm</code> before fetching models.</p>
 <div class="code"><span class="lang">sh</span><button class="copy" type="button">Copy</button><pre><code class="language-sh">cd mobile/android/liveness
 python3 scripts/fetch_models.py
 python3 scripts/fetch_models.py --check
 </code></pre></div>
 <p>For a source build, set <code>IDENTIXIA_MAVEN_USER</code> and <code>IDENTIXIA_MAVEN_TOKEN</code> with GitHub Packages <code>read:packages</code> access. The model check should report a complete set. It does not validate your license.</p>
+</details>
 <h3>2. Activate the sample</h3>
 
 <p><strong>Get your license identifier</strong></p>

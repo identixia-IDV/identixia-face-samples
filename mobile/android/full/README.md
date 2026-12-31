@@ -15,13 +15,16 @@ Use an Android app built with Kotlin and Jetpack Compose to compare two portrait
 
 ## Quick start
 
-**Startup check.** On Windows, keep the Gradle settings supplied with this sample for localized paths. If an external build tool rejects the path, extract the project under `C:\Identixia` and sync Gradle again. Confirm the configured application ID matches your license before testing.
+**First test** — Detect a face in a portrait, compare two photos of the same person and try a live selfie. Use photos from consenting testers. [See expected results](#evaluate-the-results).
 
 **What you need** — Android Studio, JDK 17, Android SDK 35 and a connected Android device. Use a physical device for camera tests. Use Python 3.9+ for setup scripts. On Windows, replace `python3` with `py -3` if needed.
 
-### 1. Prepare the project
+### 1. Download the sample
 
-**Project ZIP** — Extract the [2.0.4 project bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-android-full-2.0.4.zip). The ZIP includes a local Maven repository. Leave both registry variables unset to use it. Keep the bundled models and SDK files. Skip the source download commands below.
+**Project ZIP** — Extract the [2.0.4 project bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-android-full-2.0.4.zip). The ZIP includes a local Maven repository. Leave both registry variables unset to use it. Keep the bundled models and SDK files. Continue to step 2.
+
+<details>
+<summary>Developer setup from a Git clone</summary>
 
 **Git checkout** — [Clone the samples repository](https://github.com/identixia-IDV/identixia-face-samples#readme) if you haven’t already. Run these commands from the repository root with Python 3.9+. If support issued a catalog, put it in `mobile/android/full/models/catalog.ixm` before fetching models.
 
@@ -32,6 +35,8 @@ python3 scripts/fetch_models.py --check
 ```
 
 For a source build, set `IDENTIXIA_MAVEN_USER` and `IDENTIXIA_MAVEN_TOKEN` with GitHub Packages `read:packages` access. The model check should report a complete set. It does not validate your license.
+
+</details>
 
 ### 2. Activate the sample
 
@@ -78,6 +83,8 @@ Open **License** and confirm the edition is active. Use photos of consenting tes
 **How to evaluate** — Record the device, edition, lighting, input type, threshold, expected outcome, actual outcome and elapsed time. Separate first-load time from repeat runs. Count accepted mismatches and rejected matches separately. A small trial checks the workflow. Use representative test data before setting production thresholds.
 
 ## Troubleshooting
+
+**Startup check.** On Windows, keep the Gradle settings supplied with this sample for localized paths. If an external build tool rejects the path, extract the project under `C:\Identixia` and sync Gradle again. Confirm the configured application ID matches your license before testing.
 
 | Symptom | Check first |
 | --- | --- |

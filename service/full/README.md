@@ -1,29 +1,45 @@
 # Face Recognition and Liveness Detection REST API
 
-**Identixia FaceSDK 2.0.4 · Full edition**
+Run face verification and selfie liveness checks on your own server. Images stay on the host you choose.
 
-Use a Python HTTP service on your own computer to compare two portraits and check whether a live selfie passes a liveness challenge. Images are processed on the server you start.
-
-[Run the sample](#quick-start) · [Try the tests](#evaluate-the-results) · [Troubleshooting](#troubleshooting) · [Integration guide](https://docs.identixia.com/facesdk/products/service-full)
-
-**Docker on Linux x86-64** — [Docker installation and commands](DOCKER.md) · [GitBook deployment guide](https://docs.identixia.com/facesdk/deployment/docker) · [Docker Hub](https://hub.docker.com/r/identixia/face-sdk). The full image includes the encrypted models. Get the machine code inside the container and request Docker rights.
+**Try the REST API in Docker** · [Pull and run the prebuilt image](DOCKER.md) on Linux x86-64 or WSL2. The models are included. [Get a Docker license](DOCKER.md#get-a-trial-license) or [preview API examples](https://github.com/identixia-IDV/identixia-face-samples/tree/main/tools/face-api) before installing.
 
 <details>
-<summary>Preview the Python REST API sample workspace</summary>
+<summary>Already licensed? Show the Docker run command</summary>
 
-<img src="docs/screenshot.jpg" width="650" alt="Identixia Full sample workspace with face detection controls" />
+Save `license.txt` and `grant.json` in the same folder. Open a terminal there as a regular user and paste this block. It pulls the full image, creates private access tokens and starts a local server.
+
+```bash
+docker pull identixia/face-sdk:2.0.4
+export FACE_TOKEN="$(openssl rand -hex 32)"
+docker run -d --name identixia-face \
+  --user "$(id -u):$(id -g)" --read-only --cap-drop ALL \
+  -p 127.0.0.1:9470:9470 \
+  -v /etc/machine-id:/etc/machine-id:ro \
+  --mount "type=bind,src=$PWD/license.txt,dst=/app/license.txt,readonly" \
+  --mount "type=bind,src=$PWD/grant.json,dst=/app/grant.json,readonly" \
+  -e FACE_TOKEN -e IDENTIXIA_LIVENESS_SECRET="$(openssl rand -hex 32)" \
+  identixia/face-sdk:2.0.4
+```
+
+Wait for `docker logs -f identixia-face` to show **listening on port 9470**. Open [the local workspace](http://127.0.0.1:9470/) and use [these sign-in instructions](DOCKER.md#try-a-selfie).
 
 </details>
 
+**Prefer Python?** Follow the [Python sample setup](#quick-start) below. [View the integration guide](https://docs.identixia.com/facesdk/products/service-full).
+
 ## Quick start
 
-**Startup check.** Check the startup message and the License tab before testing. An inactive license or locked grant means the workspace is reachable but inference is unavailable. Confirm the license is for this host and the grant matches the model catalog. On Windows, keep the model and grant files in the project or use a short ASCII-only folder if the native runtime cannot open custom paths.
+**First test** — Detect a face in a portrait, compare two photos of the same person and try a live selfie. Use photos from consenting testers. [See expected results](#evaluate-the-results).
 
-**What you need** — Python 3.9+ with pip and a compatible native runtime. Use a private terminal on the licensed machine. On Windows, replace `python3` with `py -3` if needed.
+**Python sample requirements** — Python 3.9+ with pip and a compatible native runtime. Use a private terminal on the licensed machine. On Windows, replace `python3` with `py -3` if needed.
 
-### 1. Prepare the project
+### 1. Download the sample
 
-**Project ZIP** — Extract the [2.0.4 project bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-service-full-2.0.4.zip). Also download [model archive 1](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-service-full-2.0.4-models-1.zip) and [model archive 2](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-service-full-2.0.4-models-2.zip). Extract all three archives into the same parent directory. Keep the bundled models and SDK files. Skip the source download commands below.
+**Project ZIP** — Extract the [2.0.4 project bundle](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-service-full-2.0.4.zip). Also download [model archive 1](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-service-full-2.0.4-models-1.zip) and [model archive 2](https://github.com/identixia-IDV/identixia-face-samples/releases/download/v2.0.4/identixia-service-full-2.0.4-models-2.zip). Extract all three archives into the same parent directory. Keep the bundled models and SDK files. Continue to step 2.
+
+<details>
+<summary>Developer setup from a Git clone</summary>
 
 **Git checkout** — [Clone the samples repository](https://github.com/identixia-IDV/identixia-face-samples#readme) if you haven’t already. Run these commands from the repository root with Python 3.9+. If support issued a catalog, put it in `service/full/models/catalog.ixm` before fetching models.
 
@@ -35,6 +51,8 @@ python3 scripts/fetch_sdk.py
 ```
 
 The model check should report a complete set. It does not validate your license.
+
+</details>
 
 ### 2. Activate the sample
 
@@ -83,6 +101,8 @@ Open **License** and confirm the edition is active. Use photos of consenting tes
 **How to evaluate** — Record the device, edition, lighting, input type, threshold, expected outcome, actual outcome and elapsed time. Separate first-load time from repeat runs. Count accepted mismatches and rejected matches separately. A small trial checks the workflow. Use representative test data before setting production thresholds.
 
 ## Troubleshooting
+
+**Startup check.** Check the startup message and the License tab before testing. An inactive license or locked grant means the workspace is reachable but inference is unavailable. Confirm the license is for this host and the grant matches the model catalog. On Windows, keep the model and grant files in the project or use a short ASCII-only folder if the native runtime cannot open custom paths.
 
 | Symptom | Check first |
 | --- | --- |
