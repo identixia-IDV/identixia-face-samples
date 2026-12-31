@@ -6,6 +6,8 @@ Use a Python HTTP service on your own computer to compare two portraits and chec
 
 [Run the sample](#quick-start) · [Try the tests](#evaluate-the-results) · [Troubleshooting](#troubleshooting) · [Integration guide](https://docs.identixia.com/facesdk/products/service-full)
 
+**Docker on Linux x86-64** — [Docker installation and commands](DOCKER.md) · [Docker Hub](https://hub.docker.com/r/identixia/face-sdk). Get the machine code inside the container and request Docker rights.
+
 <details>
 <summary>Preview the Python REST API sample workspace</summary>
 
