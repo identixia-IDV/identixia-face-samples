@@ -18,7 +18,7 @@ The first two commands create and enter a dedicated deployment folder. `IMAGE` p
 
 ### Pull a published image
 
-Check the [Docker Hub tags](https://hub.docker.com/r/identixia/face-sdk/tags). If `2.0.4` is listed, download it with the following command. If the tag is unavailable, use the local build below.
+Use `2.0.4` to pin the image or `identixia/face-sdk:latest` to follow new releases. `docker pull` downloads your selected image. See [available tags](https://hub.docker.com/r/identixia/face-sdk/tags).
 
 ```bash
 docker pull "$IMAGE"
@@ -106,7 +106,7 @@ docker compose up -d
 docker compose logs -f --tail 30
 ```
 
-`curl` downloads the Compose file. Inspect it and confirm the image tag before running. `config --quiet` validates the configuration. `up -d` starts the service in the background. `logs -f` follows startup. Press Ctrl+C to leave the log viewer. Model loading can take several minutes.
+`curl` downloads the Compose file. Inspect it and confirm the image tag before running. `config --quiet` validates the configuration. `up -d` starts the service in the background. `logs -f` follows startup. Press Ctrl+C to leave the log viewer. Model loading took about 13 minutes on our WSL2 test host. Timing varies by CPU and memory.
 
 ### Docker CLI
 
