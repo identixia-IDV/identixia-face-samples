@@ -1,10 +1,18 @@
 # Identixia Face SDK for Docker
 
-Run face detection, verification, identification, quality checks and active or passive liveness on your Linux server. The image includes the REST API, browser workspace, Python runtime and native SDK. Inference runs on the server. You do not need Python on the host.
+Run face detection, verification, identification, quality checks and active or passive liveness on your Linux server. The image includes the REST API, browser workspace, Python runtime, native SDK, 59 encrypted models and the standard catalog. Inference runs on the server. You do not need Python on the host.
 
 [Docker Hub](https://hub.docker.com/r/identixia/face-sdk) · [Source and Compose file](https://github.com/identixia-IDV/identixia-face-samples/tree/main/service/full) · [REST API examples](https://docs.identixia.com/facesdk/api/index) · [Request a license](https://docs.identixia.com/document-sdk-samples-and-support/request-a-license-and-support)
 
-**Before you start** — Use a Linux x86-64 host with Docker Engine, Bash, curl and OpenSSL. These commands also work in Ubuntu under WSL2 with Docker Engine running there. Use the same Linux shell and directory throughout. Allow space for about 2.2 GB of models plus the image and temporary downloads. Start with 8 GB of available memory and measure your workload. This is the commercial Full server edition. It requires a Docker-enabled license and matching grant.
+**Before you start** — Use a Linux x86-64 host with Docker Engine, Bash, curl and OpenSSL. These commands also work in Ubuntu under WSL2 with Docker Engine running there. Use the same Linux shell and directory throughout. Allow at least 6 GB of free disk space for pulling and unpacking the full image. Start with 8 GB of available memory and measure your workload. This is the commercial Full server edition. It requires a Docker-enabled license and matching grant.
+
+| Image | Models | When to use it |
+| --- | --- | --- |
+| `identixia/face-sdk:2.0.4` | Included | Pin this release |
+| `identixia/face-sdk:latest` | Included | Follow the current full release |
+| `identixia/face-sdk:slim` | External | Manage a separate model directory |
+
+**Upgrading from the original 64 MB image?** Pull the image again and use the updated Compose file. Remove the old `/app/models` directory mount to use the bundled files. Preserve any custom catalog and follow step 3 before restarting.
 
 ## 1. Prepare the image
 
@@ -33,7 +41,7 @@ git clone --depth 1 https://github.com/identixia-IDV/identixia-face-samples.git 
 docker build -t "$IMAGE" samples/service/full
 ```
 
-`git clone` gets the public sample source. `docker build` uses its Dockerfile to install the Python package and the matching Linux runtime. Use the clean checkout as the build context. Keep deployment inputs outside it. For Compose, use `cp samples/service/full/compose.yaml compose.yaml` instead of downloading the file again. Run `docker compose up -d --pull never` to use the local build.
+`git clone` gets the public sample source. `docker build` uses its Dockerfile to install the Python package and the matching Linux runtime, then downloads and checks the release models during the build. Use the clean checkout as the build context. Keep deployment inputs outside it. For Compose, use `cp samples/service/full/compose.yaml compose.yaml` instead of downloading the file again. Run `docker compose up -d --pull never` to use the local build.
 
 ## 2. Get the machine code
 
@@ -43,33 +51,20 @@ docker run --rm --network none \
   "$IMAGE" machine-code
 ```
 
-This one-time command prints an `IXMC2.` identifier for the target host without downloading models. `--rm` removes the temporary container. `--network none` disables networking for this step. The read-only mount gives the SDK a stable host identity. Do not generate the code on a different computer.
+This one-time command prints an `IXMC2.` identifier for the target host without loading models. `--rm` removes the temporary container. `--network none` disables networking for this step. The read-only mount gives the SDK a stable host identity. Do not generate the code on a different computer.
 
 Send the code privately with your [evaluation request](https://docs.identixia.com/document-sdk-samples-and-support/request-a-license-and-support). Specify Face SDK Full 2.0.4, Docker, whether the host is a VM and the number of concurrent SDK processes. One container here runs one SDK process. Obtain `license.txt`, `grant.json` and any separately issued `catalog.ixm`.
 
-## 3. Download or verify models
+## 3. Verify the bundled models
 
 ```bash
-mkdir -p models deploy
+mkdir -p deploy
+docker run --rm --network none "$IMAGE" check-models
 ```
 
-If you received a custom catalog, copy it to `models/catalog.ixm` now.
+`mkdir` prepares a private deployment directory. The offline check verifies the hashes of all 59 encrypted models and confirms that `catalog.ixm` exists. The SDK validates the catalog against the grant at startup. The full image needs no model download or host model directory.
 
-```bash
-docker run --rm --user "$(id -u):$(id -g)" \
-  --mount "type=bind,src=$PWD/models,dst=/app/models" \
-  "$IMAGE" fetch-models
-```
-
-`mkdir` prepares host directories. The `fetch-models` command downloads missing or damaged files from Identixia, checks SHA-256 and keeps an existing catalog. The writable mount saves the files after the container exits. `--user` writes as your Linux user. Rerun the command after an interrupted download. Stop running instances before updating models.
-
-```bash
-docker run --rm --network none --user "$(id -u):$(id -g)" \
-  --mount "type=bind,src=$PWD/models,dst=/app/models,readonly" \
-  "$IMAGE" check-models
-```
-
-This optional offline check verifies the 59 model files against the image manifest and checks that a catalog exists. The SDK checks the grant and catalog together at startup. For air-gapped servers, transfer the matching model directory and image from a connected staging system.
+**Custom catalog only** — If support issued a replacement, store it as `deploy/catalog.ixm` and make it readable by group 10001. Add `--mount "type=bind,src=$PWD/deploy/catalog.ixm,dst=/app/models/catalog.ixm,readonly"` before `"$IMAGE" serve` in the CLI command. For Compose, add `- ./deploy/catalog.ixm:/app/models/catalog.ixm:ro` under `volumes`. Mount only that file so the bundled models remain visible.
 
 ## 4. Prepare private files
 
@@ -81,10 +76,9 @@ test -s deploy/license.txt && test -s deploy/grant.json && echo "Both files pres
  for key in FACE_TOKEN IDENTIXIA_LIVENESS_SECRET; do
    if [ ! -e "deploy/$key" ]; then openssl rand -hex 32 > "deploy/$key"; fi
  done)
-sudo chgrp -R 10001 deploy models
+sudo chgrp -R 10001 deploy
 chmod 750 deploy
 chmod 640 deploy/license.txt deploy/grant.json deploy/FACE_TOKEN deploy/IDENTIXIA_LIVENESS_SECRET
-chmod -R g+rX models
 ```
 
 The first command checks for nonempty files. Continue only if both are present. `openssl` generates two independent random secrets without overwriting existing ones. `umask` restricts new file permissions. `chgrp` and `chmod` grant the container's group (10001) read access. Use a dedicated group and verify that unrelated users do not belong to it.
@@ -115,13 +109,12 @@ docker run -d --name identixia-face \
   --read-only --cap-drop ALL --security-opt no-new-privileges \
   -p 127.0.0.1:9470:9470 \
   --mount type=bind,src=/etc/machine-id,dst=/etc/machine-id,readonly \
-  --mount "type=bind,src=$PWD/models,dst=/app/models,readonly" \
   --mount "type=bind,src=$PWD/deploy,dst=/run/identixia,readonly" \
   "$IMAGE" serve
 docker logs -f --tail 30 identixia-face
 ```
 
-`-d` detaches the container. `--name` gives it a stable name for logs and shutdown. The next three flags restrict filesystem writes and process privileges. `-p` maps the host's loopback port to the service. The mounts expose only the machine ID, model directory and deployment files, all read-only. `serve` validates the inputs, activates the SDK, loads models and opens the HTTP listener. It is the default command. The final command follows logs.
+`-d` detaches the container. `--name` gives it a stable name for logs and shutdown. The next three flags restrict filesystem writes and process privileges. `-p` maps the host's loopback port to the service. The mounts expose only the machine ID and deployment files, all read-only. `serve` validates the inputs, activates the SDK, loads models and opens the HTTP listener. It is the default command. The final command follows logs.
 
 ## 6. Verify the deployment
 
@@ -148,7 +141,29 @@ This sends an authenticated POST request. Confirm `result.active` is true. Keep 
 | Restart after replacing credentials | `docker compose restart` | `docker restart identixia-face` |
 | Stop and remove the container | `docker compose down` | `docker stop identixia-face && docker rm identixia-face` |
 
-Removing these containers leaves the host files intact. Update credentials on the host. In-container license activation is disabled. To upgrade, stage a matching image, model set, catalog and grant separately. Change the image tag in Compose or `IMAGE`, recreate the container and repeat the checks. Keep the previous files for rollback.
+Removing these containers leaves the host files intact. Update credentials on the host. In-container license activation is disabled. To upgrade, stage the updated image and matching license files. Change the image tag in Compose or `IMAGE`, recreate the container and repeat the checks. Keep the previous files for rollback.
+
+## Optional slim image
+
+Use this alternative only if you manage the models on the host. The `slim` tag tracks the current runtime. Keep the model set and grant matched to its SDK version. Use a separate deployment folder for this variant.
+
+```bash
+export IMAGE=identixia/face-sdk:slim
+docker pull "$IMAGE"
+mkdir -p models deploy
+docker run --rm --user "$(id -u):$(id -g)" \
+  --mount "type=bind,src=$PWD/models,dst=/app/models" \
+  "$IMAGE" fetch-models
+sudo chgrp -R 10001 models
+chmod -R g+rX models
+docker run --rm --network none \
+  --mount "type=bind,src=$PWD/models,dst=/app/models,readonly" \
+  "$IMAGE" check-models
+```
+
+`fetch-models` downloads missing files into the writable host directory and checks them against the release. If support provided a custom catalog, place it in `models/catalog.ixm` before downloading. The permission commands allow the container group to read the files. The last command verifies the mounted models offline.
+
+Follow steps 2 and 4 for licensing and secrets. For Compose, download `compose.slim.yaml` in place of `compose.yaml` in step 5, keeping `-o compose.yaml`. For Docker CLI, add `--mount "type=bind,src=$PWD/models,dst=/app/models,readonly"` before `"$IMAGE" serve`. To build slim from the sample source, use `docker build --target slim -t "$IMAGE" samples/service/full`.
 
 ## Troubleshooting
 

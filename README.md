@@ -6,7 +6,7 @@ Try face verification, passive selfie checks and active camera challenges with a
 
 Use the current 2.0.4 revision 5 downloads for Windows startup fixes. Keep the desktop terminal open while using an external browser. Press Ctrl+C to stop it.
 
-**Run the Full REST API in Docker** — [Setup and command reference](service/full/DOCKER.md) · [Docker Hub](https://hub.docker.com/r/identixia/face-sdk)
+**Run the Full REST API in Docker with bundled models** — [Setup and command reference](service/full/DOCKER.md) · [Docker Hub](https://hub.docker.com/r/identixia/face-sdk)
 
 ## Try the Face SDK API
 

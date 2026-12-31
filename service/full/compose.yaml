@@ -14,12 +14,6 @@ services:
         bind:
           create_host_path: false
       - type: bind
-        source: ./models
-        target: /app/models
-        read_only: true
-        bind:
-          create_host_path: false
-      - type: bind
         source: ./deploy
         target: /run/identixia
         read_only: true

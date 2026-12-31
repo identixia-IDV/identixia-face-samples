@@ -1,0 +1,28 @@
+services:
+  face-sdk:
+    image: identixia/face-sdk:slim
+    ports:
+      - "127.0.0.1:9470:9470"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - type: bind
+        source: /etc/machine-id
+        target: /etc/machine-id
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./models
+        target: /app/models
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./deploy
+        target: /run/identixia
+        read_only: true
+        bind:
+          create_host_path: false
+    stop_grace_period: 30s
