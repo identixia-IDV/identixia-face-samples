@@ -1,0 +1,1945 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Identixia Face Recognition and Liveness API",
+    "version": "2.0.4",
+    "description": "Face detection, quality, verification and passive liveness. Submit permitted JPEG or PNG files as raw Base64. A successful HTTP call can contain a negative decision. This provider definition targets the included adapter."
+  },
+  "servers": [
+    {
+      "url": "https://your-origin.example.com",
+      "description": "Replace with your HTTPS adapter origin before import"
+    }
+  ],
+  "paths": {
+    "/v1/detect-faces": {
+      "post": {
+        "operationId": "detectFaces",
+        "summary": "Detect faces",
+        "tags": [
+          "Face analysis"
+        ],
+        "description": "Submit a single JPEG or PNG image.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DetectFacesRequest"
+              },
+              "example": {
+                "imageBase64": "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCADwAUADASIAAhEBAxEB/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAAAAAAAAAAAAAAAAAAAAD/xAAUAQEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/9k="
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SDK execution completed. Read the decision or faces array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "detectFaces"
+                      ]
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/DetectFacesResult"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "result"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin authentication failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Image or request too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "SDK could not process this input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Unexpected service response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/estimate-head-pose": {
+      "post": {
+        "operationId": "estimateHeadPose",
+        "summary": "Estimate head pose",
+        "tags": [
+          "Face analysis"
+        ],
+        "description": "Submit a single JPEG or PNG image.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstimateHeadPoseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SDK execution completed. Read the decision or faces array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "estimateHeadPose"
+                      ]
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/EstimateHeadPoseResult"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "result"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin authentication failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Image or request too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "SDK could not process this input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Unexpected service response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/get-face-landmarks": {
+      "post": {
+        "operationId": "getFaceLandmarks",
+        "summary": "Get face landmarks",
+        "tags": [
+          "Face analysis"
+        ],
+        "description": "Submit a single JPEG or PNG image.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetFaceLandmarksRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SDK execution completed. Read the decision or faces array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "getFaceLandmarks"
+                      ]
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/GetFaceLandmarksResult"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "result"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin authentication failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Image or request too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "SDK could not process this input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Unexpected service response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/assess-face-quality": {
+      "post": {
+        "operationId": "assessFaceQuality",
+        "summary": "Assess face quality",
+        "tags": [
+          "Face analysis"
+        ],
+        "description": "Submit a single JPEG or PNG image.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssessFaceQualityRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SDK execution completed. Read the decision or faces array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "assessFaceQuality"
+                      ]
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/AssessFaceQualityResult"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "result"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin authentication failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Image or request too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "SDK could not process this input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Unexpected service response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/estimate-age": {
+      "post": {
+        "operationId": "estimateAge",
+        "summary": "Estimate age",
+        "tags": [
+          "Face analysis"
+        ],
+        "description": "Submit a single JPEG or PNG image.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstimateAgeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SDK execution completed. Read the decision or faces array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "estimateAge"
+                      ]
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/EstimateAgeResult"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "result"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin authentication failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Image or request too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "SDK could not process this input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Unexpected service response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/analyze-faces": {
+      "post": {
+        "operationId": "analyzeFaces",
+        "summary": "Analyze faces",
+        "tags": [
+          "Face analysis"
+        ],
+        "description": "Submit a single JPEG or PNG image.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeFacesRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SDK execution completed. Read the decision or faces array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "analyzeFaces"
+                      ]
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/AnalyzeFacesResult"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "result"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin authentication failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Image or request too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "SDK could not process this input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Unexpected service response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/get-face-attributes": {
+      "post": {
+        "operationId": "getFaceAttributes",
+        "summary": "Get face attributes",
+        "tags": [
+          "Face analysis"
+        ],
+        "description": "Submit a single JPEG or PNG image.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetFaceAttributesRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SDK execution completed. Read the decision or faces array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "getFaceAttributes"
+                      ]
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/GetFaceAttributesResult"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "result"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin authentication failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Image or request too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "SDK could not process this input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Unexpected service response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/crop-face": {
+      "post": {
+        "operationId": "cropFace",
+        "summary": "Crop face",
+        "tags": [
+          "Face analysis"
+        ],
+        "description": "Submit a single JPEG or PNG image.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CropFaceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SDK execution completed. Read the decision or faces array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "cropFace"
+                      ]
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/CropFaceResult"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "result"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin authentication failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Image or request too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "SDK could not process this input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Unexpected service response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/detect-presentation-attack": {
+      "post": {
+        "operationId": "detectPresentationAttack",
+        "summary": "Detect presentation attack",
+        "tags": [
+          "Passive liveness"
+        ],
+        "description": "Submit a single JPEG or PNG image.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DetectPresentationAttackRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SDK execution completed. Read the decision or faces array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "detectPresentationAttack"
+                      ]
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/DetectPresentationAttackResult"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "result"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin authentication failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Image or request too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "SDK could not process this input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Unexpected service response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/detect-deepfake": {
+      "post": {
+        "operationId": "detectDeepfake",
+        "summary": "Detect deepfake",
+        "tags": [
+          "Passive liveness"
+        ],
+        "description": "Submit a single JPEG or PNG image.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DetectDeepfakeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SDK execution completed. Read the decision or faces array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "detectDeepfake"
+                      ]
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/DetectDeepfakeResult"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "result"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin authentication failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Image or request too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "SDK could not process this input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Unexpected service response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/assess-liveness": {
+      "post": {
+        "operationId": "assessLiveness",
+        "summary": "Assess liveness",
+        "tags": [
+          "Passive liveness"
+        ],
+        "description": "Submit a single JPEG or PNG image.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssessLivenessRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SDK execution completed. Read the decision or faces array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "assessLiveness"
+                      ]
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/AssessLivenessResult"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "result"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin authentication failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Image or request too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "SDK could not process this input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Unexpected service response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/compare-faces": {
+      "post": {
+        "operationId": "compareFaces",
+        "summary": "Compare faces",
+        "tags": [
+          "Verification"
+        ],
+        "description": "Submit a probe and a reference portrait.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareFacesRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SDK execution completed. Read the decision or faces array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "compareFaces"
+                      ]
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/CompareFacesResult"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "result"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin authentication failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Image or request too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "SDK could not process this input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Unexpected service response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/verify-face": {
+      "post": {
+        "operationId": "verifyFace",
+        "summary": "Verify face",
+        "tags": [
+          "Verification"
+        ],
+        "description": "Submit a probe and a reference portrait.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyFaceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SDK execution completed. Read the decision or faces array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "operation": {
+                      "type": "string",
+                      "enum": [
+                        "verifyFace"
+                      ]
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/VerifyFaceResult"
+                    }
+                  },
+                  "required": [
+                    "operation",
+                    "result"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or image",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Origin authentication failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Image or request too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "SDK could not process this input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Unexpected service response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Image": {
+        "type": "string",
+        "format": "byte",
+        "minLength": 4,
+        "maxLength": 5592408,
+        "description": "JPEG or PNG, up to 4 MiB decoded. No data URI prefix."
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "DetectFacesRequest": {
+        "type": "object",
+        "required": [
+          "imageBase64"
+        ],
+        "properties": {
+          "imageBase64": {
+            "$ref": "#/components/schemas/Image"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DetectFacesResult": {
+        "type": "object",
+        "properties": {
+          "orientation": {
+            "type": "string"
+          },
+          "faces": {
+            "type": "array",
+            "items": {}
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      },
+      "EstimateHeadPoseRequest": {
+        "type": "object",
+        "required": [
+          "imageBase64"
+        ],
+        "properties": {
+          "imageBase64": {
+            "$ref": "#/components/schemas/Image"
+          }
+        },
+        "additionalProperties": false
+      },
+      "EstimateHeadPoseResult": {
+        "type": "object",
+        "properties": {
+          "orientation": {
+            "type": "string"
+          },
+          "faces": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "additionalProperties": true
+      },
+      "GetFaceLandmarksRequest": {
+        "type": "object",
+        "required": [
+          "imageBase64"
+        ],
+        "properties": {
+          "imageBase64": {
+            "$ref": "#/components/schemas/Image"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetFaceLandmarksResult": {
+        "type": "object",
+        "properties": {
+          "faces": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "additionalProperties": true
+      },
+      "AssessFaceQualityRequest": {
+        "type": "object",
+        "required": [
+          "imageBase64"
+        ],
+        "properties": {
+          "imageBase64": {
+            "$ref": "#/components/schemas/Image"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AssessFaceQualityResult": {
+        "type": "object",
+        "properties": {
+          "orientation": {
+            "type": "string"
+          },
+          "faces": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "additionalProperties": true
+      },
+      "EstimateAgeRequest": {
+        "type": "object",
+        "required": [
+          "imageBase64"
+        ],
+        "properties": {
+          "imageBase64": {
+            "$ref": "#/components/schemas/Image"
+          }
+        },
+        "additionalProperties": false
+      },
+      "EstimateAgeResult": {
+        "type": "object",
+        "properties": {
+          "estimatedAgeYears": {
+            "description": "SDK output for this measurement."
+          },
+          "usedFrames": {
+            "description": "SDK output for this measurement."
+          },
+          "faces": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "additionalProperties": true
+      },
+      "AnalyzeFacesRequest": {
+        "type": "object",
+        "required": [
+          "imageBase64"
+        ],
+        "properties": {
+          "imageBase64": {
+            "$ref": "#/components/schemas/Image"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AnalyzeFacesResult": {
+        "type": "object",
+        "properties": {
+          "orientation": {
+            "type": "string"
+          },
+          "faces": {
+            "type": "array",
+            "items": {}
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      },
+      "GetFaceAttributesRequest": {
+        "type": "object",
+        "required": [
+          "imageBase64"
+        ],
+        "properties": {
+          "imageBase64": {
+            "$ref": "#/components/schemas/Image"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetFaceAttributesResult": {
+        "type": "object",
+        "properties": {
+          "orientation": {
+            "type": "string"
+          },
+          "faces": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "additionalProperties": true
+      },
+      "CropFaceRequest": {
+        "type": "object",
+        "required": [
+          "imageBase64"
+        ],
+        "properties": {
+          "imageBase64": {
+            "$ref": "#/components/schemas/Image"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CropFaceResult": {
+        "type": "object",
+        "properties": {
+          "faceId": {
+            "type": "string"
+          },
+          "croppedImage": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "width": {
+            "description": "SDK output for this measurement."
+          },
+          "height": {
+            "description": "SDK output for this measurement."
+          },
+          "toInput": {
+            "description": "SDK output for this measurement."
+          }
+        },
+        "additionalProperties": true
+      },
+      "DetectPresentationAttackRequest": {
+        "type": "object",
+        "required": [
+          "imageBase64"
+        ],
+        "properties": {
+          "imageBase64": {
+            "$ref": "#/components/schemas/Image"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DetectPresentationAttackResult": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "score": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "faceId": {
+            "type": "string"
+          },
+          "faces": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "additionalProperties": true
+      },
+      "DetectDeepfakeRequest": {
+        "type": "object",
+        "required": [
+          "imageBase64"
+        ],
+        "properties": {
+          "imageBase64": {
+            "$ref": "#/components/schemas/Image"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DetectDeepfakeResult": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "description": "SDK output for this measurement."
+          },
+          "decision": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "AssessLivenessRequest": {
+        "type": "object",
+        "required": [
+          "imageBase64"
+        ],
+        "properties": {
+          "imageBase64": {
+            "$ref": "#/components/schemas/Image"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AssessLivenessResult": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "checks": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "additionalProperties": true
+      },
+      "CompareFacesRequest": {
+        "type": "object",
+        "required": [
+          "imageBase64",
+          "referenceBase64"
+        ],
+        "properties": {
+          "imageBase64": {
+            "$ref": "#/components/schemas/Image"
+          },
+          "referenceBase64": {
+            "$ref": "#/components/schemas/Image"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CompareFacesResult": {
+        "type": "object",
+        "properties": {
+          "similarityScore": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "probeFaceId": {
+            "type": "string"
+          },
+          "referenceFaceId": {
+            "type": "string"
+          },
+          "faces": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "pairs": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "additionalProperties": true
+      },
+      "VerifyFaceRequest": {
+        "type": "object",
+        "required": [
+          "imageBase64",
+          "referenceBase64"
+        ],
+        "properties": {
+          "imageBase64": {
+            "$ref": "#/components/schemas/Image"
+          },
+          "referenceBase64": {
+            "$ref": "#/components/schemas/Image"
+          }
+        },
+        "additionalProperties": false
+      },
+      "VerifyFaceResult": {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "similarityScore": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "probeFaceId": {
+            "type": "string"
+          },
+          "referenceFaceId": {
+            "type": "string"
+          },
+          "faces": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "pairs": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

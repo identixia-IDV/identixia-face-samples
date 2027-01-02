@@ -1,0 +1,259 @@
+{
+  "/v1/detect-faces": {
+    "template": {
+      "schema": "ix.face/1",
+      "operation": "detectFaces",
+      "input": {
+        "media": {
+          "image": {
+            "base64": "{{imageBase64}}"
+          }
+        }
+      }
+    },
+    "inputs": [
+      "imageBase64"
+    ]
+  },
+  "/v1/estimate-head-pose": {
+    "template": {
+      "schema": "ix.face/1",
+      "operation": "estimateHeadPose",
+      "input": {
+        "media": {
+          "image": {
+            "base64": "{{imageBase64}}"
+          }
+        }
+      }
+    },
+    "inputs": [
+      "imageBase64"
+    ]
+  },
+  "/v1/get-face-landmarks": {
+    "template": {
+      "schema": "ix.face/1",
+      "operation": "getFaceLandmarks",
+      "input": {
+        "media": {
+          "image": {
+            "base64": "{{imageBase64}}"
+          }
+        }
+      }
+    },
+    "inputs": [
+      "imageBase64"
+    ]
+  },
+  "/v1/assess-face-quality": {
+    "template": {
+      "schema": "ix.face/1",
+      "operation": "assessFaceQuality",
+      "input": {
+        "media": {
+          "image": {
+            "base64": "{{imageBase64}}"
+          }
+        }
+      }
+    },
+    "inputs": [
+      "imageBase64"
+    ]
+  },
+  "/v1/estimate-age": {
+    "template": {
+      "schema": "ix.face/1",
+      "operation": "estimateAge",
+      "input": {
+        "media": {
+          "image": {
+            "base64": "{{imageBase64}}"
+          }
+        }
+      }
+    },
+    "inputs": [
+      "imageBase64"
+    ]
+  },
+  "/v1/analyze-faces": {
+    "template": {
+      "schema": "ix.face/1",
+      "operation": "analyzeFaces",
+      "input": {
+        "media": {
+          "image": {
+            "base64": "{{imageBase64}}"
+          }
+        }
+      },
+      "fields": [
+        "faces.boundingBox",
+        "faces.quality"
+      ]
+    },
+    "inputs": [
+      "imageBase64"
+    ]
+  },
+  "/v1/get-face-attributes": {
+    "template": {
+      "schema": "ix.face/1",
+      "operation": "getFaceAttributes",
+      "input": {
+        "media": {
+          "image": {
+            "base64": "{{imageBase64}}"
+          }
+        }
+      },
+      "fields": [
+        "faces.boundingBox",
+        "faces.attributes.glasses"
+      ]
+    },
+    "inputs": [
+      "imageBase64"
+    ]
+  },
+  "/v1/crop-face": {
+    "template": {
+      "schema": "ix.face/1",
+      "operation": "cropFace",
+      "input": {
+        "subject": {
+          "image": {
+            "base64": "{{imageBase64}}"
+          }
+        }
+      },
+      "options": {
+        "crop": {
+          "padding": 0.2
+        }
+      }
+    },
+    "inputs": [
+      "imageBase64"
+    ]
+  },
+  "/v1/detect-presentation-attack": {
+    "template": {
+      "schema": "ix.face/1",
+      "operation": "detectPresentationAttack",
+      "input": {
+        "media": {
+          "image": {
+            "base64": "{{imageBase64}}"
+          }
+        }
+      },
+      "options": {
+        "policy": "liveness.passive.v1",
+        "faceSelection": "largest"
+      }
+    },
+    "inputs": [
+      "imageBase64"
+    ]
+  },
+  "/v1/detect-deepfake": {
+    "template": {
+      "schema": "ix.face/1",
+      "operation": "detectDeepfake",
+      "input": {
+        "media": {
+          "image": {
+            "base64": "{{imageBase64}}"
+          }
+        }
+      },
+      "options": {
+        "policy": "deepfake.v1",
+        "captureSource": "upload"
+      }
+    },
+    "inputs": [
+      "imageBase64"
+    ]
+  },
+  "/v1/assess-liveness": {
+    "template": {
+      "schema": "ix.face/1",
+      "operation": "assessLiveness",
+      "input": {
+        "media": {
+          "image": {
+            "base64": "{{imageBase64}}"
+          }
+        }
+      }
+    },
+    "inputs": [
+      "imageBase64"
+    ]
+  },
+  "/v1/compare-faces": {
+    "template": {
+      "schema": "ix.face/1",
+      "operation": "compareFaces",
+      "input": {
+        "probe": {
+          "subject": {
+            "image": {
+              "base64": "{{imageBase64}}"
+            }
+          }
+        },
+        "reference": {
+          "subject": {
+            "image": {
+              "base64": "{{referenceBase64}}"
+            }
+          }
+        }
+      },
+      "options": {
+        "faceSelection": "largest"
+      }
+    },
+    "inputs": [
+      "imageBase64",
+      "referenceBase64"
+    ]
+  },
+  "/v1/verify-face": {
+    "template": {
+      "schema": "ix.face/1",
+      "operation": "verifyFace",
+      "input": {
+        "probe": {
+          "subject": {
+            "image": {
+              "base64": "{{imageBase64}}"
+            }
+          }
+        },
+        "reference": {
+          "subject": {
+            "image": {
+              "base64": "{{referenceBase64}}"
+            }
+          }
+        }
+      },
+      "options": {
+        "faceSelection": "largest",
+        "policy": "verify.selfie.v1",
+        "threshold": 0.7
+      }
+    },
+    "inputs": [
+      "imageBase64",
+      "referenceBase64"
+    ]
+  }
+}

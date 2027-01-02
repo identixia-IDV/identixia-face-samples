@@ -26,6 +26,8 @@ Wait for `docker logs -f identixia-face` to show **listening on port 9470**. Ope
 
 </details>
 
+**Test the API** · [Postman collection](web-server/postman/README.md) · [RapidAPI and OpenAPI files](web-server/rapidapi/README.md)
+
 **Prefer Python?** Follow the [Python sample setup](#quick-start) below. [View the integration guide](https://docs.identixia.com/facesdk/products/service-full).
 
 ## Quick start

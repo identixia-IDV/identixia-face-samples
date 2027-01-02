@@ -6,6 +6,8 @@ Compare two faces, check a selfie for spoofing or try the REST API on your own s
 
 **Mobile, desktop or browser** · [Choose your platform](#choose-a-platform-and-edition) and download its ZIP. [Request a trial license](https://docs.identixia.com/document-sdk-samples-and-support/request-a-license-and-support) before running inference.
 
+**API tools** · [Postman collection](service/full/web-server/postman/README.md) · [RapidAPI and OpenAPI files](service/full/web-server/rapidapi/README.md)
+
 ## Where should I start?
 
 | Goal | Open this sample | First result |
